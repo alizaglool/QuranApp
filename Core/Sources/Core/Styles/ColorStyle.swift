@@ -78,6 +78,31 @@ public enum ColorStyle {
     case hadithGreen
     case hadithRed
     case hadithOrange
+
+    // Adhkar
+    case adhkarSurface
+    case adhkarSurfaceTranslucent
+    case adhkarHairline
+    case adhkarRingTrack
+    case adhkarShadow
+    case adhkarWatermark
+    
+    // Shared Tokens
+    case cardBorder
+    case washPrimary
+    case washSecondary
+    case washSecondaryCard
+    case washSecondarySubtle
+    case brandActive
+    case resumeLabel
+
+    // Hadith Library
+    case downloadStroke
+    case downloadSurface
+    case downloadIcon
+    case downloadStrokeOnDark
+    case downloadSurfaceOnDark
+    case downloadIconOnDark
     
     public var color: Color {
         switch self {
@@ -194,6 +219,31 @@ public enum ColorStyle {
         case .hadithGreen:      return .hadithGreen
         case .hadithRed:        return .hadithRed
         case .hadithOrange:     return .hadithOrange
+
+        // Adhkar
+        case .adhkarSurface:            return .adhkarSurface
+        case .adhkarSurfaceTranslucent: return .adhkarSurfaceTranslucent
+        case .adhkarHairline:           return .adhkarHairline
+        case .adhkarRingTrack:          return .adhkarRingTrack
+        case .adhkarShadow:             return .adhkarShadow
+        case .adhkarWatermark:          return .adhkarWatermark
+
+        // Shared Tokens
+        case .cardBorder:          return .cardBorder
+        case .washPrimary:         return .washPrimary
+        case .washSecondary:       return .washSecondary
+        case .washSecondaryCard:   return .washSecondaryCard
+        case .washSecondarySubtle: return .washSecondarySubtle
+        case .brandActive:         return .brandActive
+        case .resumeLabel:         return .resumeLabel
+
+        // Hadith Library
+        case .downloadStroke:  return .downloadStroke
+        case .downloadSurface: return .downloadSurface
+        case .downloadIcon:    return .downloadIcon
+        case .downloadStrokeOnDark:  return .downloadStrokeOnDark
+        case .downloadSurfaceOnDark: return .downloadSurfaceOnDark
+        case .downloadIconOnDark:    return .downloadIconOnDark
         }
     }
     
