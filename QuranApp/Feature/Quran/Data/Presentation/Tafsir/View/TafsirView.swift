@@ -18,6 +18,12 @@ struct TafsirView: View {
     @State private var isBookPickerPresenting = false
     @Environment(\.dismiss) private var dismiss
 
+    @State private var tafsirFontScale: CGFloat = {
+        let v = UserDefaults.standard.double(forKey: "tafsirFontScale")
+        return v > 0 ? CGFloat(v) : 1.0
+    }()
+    @GestureState private var livePinchScale: CGFloat = 1.0
+
     // MARK: - Init
 
     /// Multi-verse mode: used from TodayView with navigable verse list.
@@ -238,16 +244,39 @@ struct TafsirView: View {
         let isRTL = vm.selectedBook.language.isRTL
         let alignment: TextAlignment = isRTL ? .leading : .trailing
         let frameAlignment: Alignment = isRTL ? .leading : .trailing
+        let baseSize: CGFloat = isRTL ? 20 : 16
+        let effectiveScale = min(2.0, max(0.8, tafsirFontScale * livePinchScale))
+        let fontSize = (baseSize * effectiveScale).rounded()
+        let textContent = vm.text.isEmpty ? "لا يوجد تفسير لهذه الآية" : vm.text
 
-        return Text(vm.text.isEmpty ? "لا يوجد تفسير لهذه الآية" : vm.text)
-            .customStyle(isRTL ? .kitab(size: 20) : .bodyMedium, .onSurface)
-            .multilineTextAlignment(alignment)
-            .lineSpacing(8)
-            .frame(maxWidth: .infinity, alignment: frameAlignment)
-            .padding(16)
-            .background(Color.background)
-            .customCornerRadius(14)
-            .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        return Group {
+            if isRTL {
+                Text(textContent)
+                    .customStyle(.kitab(size: fontSize), .onSurface)
+            } else {
+                Text(textContent)
+                    .font(.system(size: fontSize, weight: .medium))
+                    .customForeground(.onSurface)
+            }
+        }
+        .multilineTextAlignment(alignment)
+        .lineSpacing(8)
+        .frame(maxWidth: .infinity, alignment: frameAlignment)
+        .padding(16)
+        .background(Color.background)
+        .customCornerRadius(14)
+        .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
+        .gesture(
+            MagnificationGesture()
+                .updating($livePinchScale) { value, state, _ in
+                    state = value
+                }
+                .onEnded { value in
+                    let newScale = min(2.0, max(0.8, tafsirFontScale * value))
+                    tafsirFontScale = newScale
+                    UserDefaults.standard.set(Double(newScale), forKey: "tafsirFontScale")
+                }
+        )
     }
 
     // MARK: - Bottom Nav Bar

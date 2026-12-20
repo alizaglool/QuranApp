@@ -293,6 +293,8 @@ final class GlobalSearchViewModel: MainViewModel {
 
     func highlightedSnippet(_ hit: GlobalSearchHit) -> AttributedString {
         var attributed = AttributedString(hit.snippet)
+        attributed.foregroundColor = Color.onSurface
+
         guard !hit.snippet.isEmpty, !outcome.query.isEmpty else { return attributed }
 
         for range in QuranSearchService.highlightRanges(in: hit.snippet, query: outcome.query) {

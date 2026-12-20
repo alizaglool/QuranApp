@@ -156,6 +156,11 @@
 "appearance" = "المظهر";
 "arabicTafsirSection" = "التفسير العربي";
 "translationsSection" = "الترجمات";
+"textSizeSection" = "حجم النص";
+"tashkilSection" = "التشكيل";
+"tashkilFull" = "كامل";
+"tashkilPartial" = "جزئي";
+"tashkilNone" = "بدون";
 
 // MARK: - Reciter / Audio Library
 "reciters" = "القراء";
@@ -166,6 +171,10 @@
 "selectedLabel" = "مختار";
 "cancelDownload" = "إلغاء التحميل";
 "deleteButton" = "حذف";
+"reciterPinToTop" = "تثبيت في الأعلى";
+"reciterUnpin" = "إلغاء التثبيت";
+"bookPinToTop" = "تثبيت في الأعلى";
+"bookUnpin" = "إلغاء التثبيت";
 "tafsirAudioTitle" = "المختصر الصوتي";
 "tafsirAudioSubtitle" = "عبدالله الأسمري وصابر عبدالحكم";
 "surahFallback" = "سورة %d";
@@ -890,3 +899,22 @@
 "widgetScheduleGalleryDescription" = "مواقيت صلوات اليوم في لمحة.";
 "widgetDateGalleryTitle" = "التاريخ الهجري";
 "widgetDateGalleryDescription" = "تاريخ اليوم الهجري مع الصلاة القادمة.";
+
+// MARK: - Recitation Tracking
+"recitationTrackingTitle" = "تتبّع التلاوة";
+"recitationTrackingIdleHint" = "اضغط على الميكروفون وابدأ التلاوة من الآية %@";
+"recitationTrackingListening" = "جارٍ الاستماع…";
+"recitationTrackingPaused" = "متوقف مؤقتًا";
+"recitationTrackingStart" = "ابدأ الاستماع";
+"recitationTrackingStop" = "إيقاف الاستماع";
+"recitationTrackingPreparing" = "جارٍ التجهيز…";
+"recitationTrackingDownloadTitle" = "تنزيل لمرة واحدة";
+"recitationTrackingDownloadMessage" = "يحتاج تتبّع التلاوة إلى تنزيل نحو ٥٦ ميغابايت مرة واحدة.";
+"recitationTrackingDownloadAction" = "تنزيل";
+"recitationTrackingDownloading" = "جارٍ التنزيل… %@";
+"recitationTrackingMicDeniedMessage" = "اسمح بالوصول إلى الميكروفون من الإعدادات لتتبّع تلاوتك.";
+"recitationTrackingNeedsConnectionMessage" = "اتصل بالإنترنت لتجهيز تتبّع التلاوة.";
+"recitationTrackingUnavailableMessage" = "تتبّع التلاوة غير متاح حاليًا.";
+"recitationTrackingFailedMessage" = "حدث خطأ ما. يرجى المحاولة مرة أخرى.";
+"recitationTrackingSharingSettings" = "مشاركة التسجيلات";
+"recitationTrackingVerseHint" = "انقر مرتين لمتابعة التتبّع من هذه الآية";

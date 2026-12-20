@@ -12,6 +12,25 @@ struct TafsirBookPickerView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var downloader = TafsirDownloadManager.shared
 
+    @State private var pinnedBookIds: Set<String> = {
+        Set(UserDefaults.standard.stringArray(forKey: "pinnedTafsirBookIds") ?? [])
+    }()
+
+    private func sortedBooks(_ books: [TafsirBook]) -> [TafsirBook] {
+        let pinned = books.filter { pinnedBookIds.contains($0.id) }
+        let rest = books.filter { !pinnedBookIds.contains($0.id) }
+        return pinned + rest
+    }
+
+    private func togglePin(_ book: TafsirBook) {
+        if pinnedBookIds.contains(book.id) {
+            pinnedBookIds.remove(book.id)
+        } else {
+            pinnedBookIds.insert(book.id)
+        }
+        UserDefaults.standard.set(Array(pinnedBookIds), forKey: "pinnedTafsirBookIds")
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             header
@@ -20,11 +39,11 @@ struct TafsirBookPickerView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     bookSection(
                         title: AppLocalizedKeys.arabicTafsirSection.value,
-                        books: TafsirBook.arabicTafsirs
+                        books: sortedBooks(TafsirBook.arabicTafsirs)
                     )
                     bookSection(
                         title: AppLocalizedKeys.translationsSection.value,
-                        books: TafsirBook.translations
+                        books: sortedBooks(TafsirBook.translations)
                     )
                 }
                 .padding(.horizontal, 16)
@@ -95,6 +114,7 @@ struct TafsirBookPickerView: View {
     private func bookRow(_ book: TafsirBook) -> some View {
         let state: TafsirDownloadState = book.canDownload ? downloader.state(for: book.id) : .downloaded
         let isSelected = selectedBook == book
+        let isPinned = pinnedBookIds.contains(book.id)
 
         return Button {
             handleTap(book: book, state: state)
@@ -115,6 +135,12 @@ struct TafsirBookPickerView: View {
                     }
                 }
 
+                if isPinned {
+                    Image(systemName: "pin.fill")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.primaryColor.opacity(0.6))
+                }
+
                 statusIcon(book: book, state: state, isSelected: isSelected)
                     .frame(width: 28, height: 28)
             }
@@ -123,6 +149,16 @@ struct TafsirBookPickerView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            Button {
+                togglePin(book)
+            } label: {
+                Label(
+                    isPinned ? AppLocalizedKeys.bookUnpin.value : AppLocalizedKeys.bookPinToTop.value,
+                    systemImage: isPinned ? "pin.slash" : "pin"
+                )
+            }
+        }
     }
 
     // MARK: - Status Icon

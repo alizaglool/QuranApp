@@ -17,6 +17,11 @@ enum AppConfig {
         return key
     }
 
+    static var quranLabKey: String {
+        let key = Bundle.main.infoDictionary?["QuranLabKey"] as? String ?? ""
+        return key.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     /// Base URL of the GitHub-hosted remote config, injected from
     /// `REMOTE_CONFIG_BASE_URL` in Secrets.xcconfig via Info.plist.
     static var remoteConfigBaseURL: URL? {

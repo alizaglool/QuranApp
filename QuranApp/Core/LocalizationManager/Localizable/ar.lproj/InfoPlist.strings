@@ -13,3 +13,6 @@
 
 /* Location Access */
 "NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.";
+
+/* Microphone Access */
+"NSMicrophoneUsageDescription" = "يُستخدم الميكروفون لمتابعة تلاوتك وإبراز موضعك في الآيات.";

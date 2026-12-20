@@ -99,10 +99,37 @@ struct VerseActionSheet: View {
         localization.currentLanguage.direction
     }
 
+    // MARK: - Glass helpers
+
+    @ViewBuilder
+    private var glassCardBackground: some View {
+        if #available(iOS 26, *) {
+            Color.clear.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        } else {
+            RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.ultraThinMaterial)
+        }
+    }
+
+    @ViewBuilder
+    private var sheetBackground: some View {
+        if #available(iOS 26, *) {
+            Color.clear.glassEffect(.regular, in: Rectangle())
+        } else {
+            Rectangle().fill(.regularMaterial)
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
                 header
+
+                VerseSnippetView(surahNumber: surahNumber, verseNumber: verseNumber)
+                    .frame(maxHeight: 120)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 6)
+                    .background(glassCardBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 sectionTitle(AppLocalizedKeys.bookmarks.value)
                 bookmarkButtons
@@ -122,7 +149,7 @@ struct VerseActionSheet: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
         }
-        .background(Color.background)
+        .background(sheetBackground)
         .environment(\.layoutDirection, layoutDirection)
         .alert(VerseImageRenderer.shareFailureMessage, isPresented: $isImageShareFailurePresenting) {
             Button(VerseImageRenderer.shareFailureDismissTitle, role: .cancel) { }
@@ -261,10 +288,8 @@ struct VerseActionSheet: View {
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(minHeight: 48)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.surfaceContainerLow)
-            )
+            .background(glassCardBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -340,7 +365,8 @@ struct VerseActionSheet: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(14)
-            .background(Color.surfaceContainerLow, in: RoundedRectangle(cornerRadius: 14))
+            .background(glassCardBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .environment(\.layoutDirection, .rightToLeft)
 
             // Library row — opens the full tafsir picker
@@ -512,7 +538,7 @@ struct VerseActionSheet: View {
 
                 if hasChevron {
                     Spacer()
-                    Image(systemName: "chevron.backward")
+                    Image(systemName: "chevron.forward")
                         .font(.system(size: 12, weight: .medium))
                         .customForeground(.primary)
                 }
@@ -520,10 +546,8 @@ struct VerseActionSheet: View {
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 48)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.surfaceContainerLow)
-            )
+            .background(glassCardBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 
@@ -535,10 +559,8 @@ struct VerseActionSheet: View {
                 .font(.system(size: 18))
                 .customForeground(.primary)
                 .frame(width: 48, height: 48)
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color.surfaceContainerLow)
-                )
+                .background(glassCardBackground)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
     }
 }

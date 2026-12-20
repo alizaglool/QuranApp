@@ -25,7 +25,6 @@ struct GlobalSearchResultRow: View {
                     if !hit.snippet.isEmpty {
                         Text(snippet)
                             .customStyle(snippetStyle)
-                            .customForeground(.onSurface)
                             .lineLimit(3)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

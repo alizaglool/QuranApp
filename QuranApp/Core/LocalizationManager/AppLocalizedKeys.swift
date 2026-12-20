@@ -236,6 +236,10 @@ enum AppLocalizedKeys: String {
     case selectedLabel
     case cancelDownload
     case deleteButton
+    case reciterPinToTop
+    case reciterUnpin
+    case bookPinToTop
+    case bookUnpin
     case tafsirAudioTitle
     case tafsirAudioSubtitle
     case surahFallback
@@ -336,6 +340,11 @@ enum AppLocalizedKeys: String {
     case appearance
     case arabicTafsirSection
     case translationsSection
+    case textSizeSection
+    case tashkilSection
+    case tashkilFull
+    case tashkilPartial
+    case tashkilNone
 
     // MARK: - Surah List Sheet
     case surahIndex
@@ -871,6 +880,26 @@ enum AppLocalizedKeys: String {
     case widgetScheduleGalleryDescription
     case widgetDateGalleryTitle
     case widgetDateGalleryDescription
+
+    // MARK: - Recitation Tracking
+
+    case recitationTrackingTitle
+    case recitationTrackingIdleHint
+    case recitationTrackingListening
+    case recitationTrackingPaused
+    case recitationTrackingStart
+    case recitationTrackingStop
+    case recitationTrackingPreparing
+    case recitationTrackingDownloadTitle
+    case recitationTrackingDownloadMessage
+    case recitationTrackingDownloadAction
+    case recitationTrackingDownloading
+    case recitationTrackingMicDeniedMessage
+    case recitationTrackingNeedsConnectionMessage
+    case recitationTrackingUnavailableMessage
+    case recitationTrackingFailedMessage
+    case recitationTrackingSharingSettings
+    case recitationTrackingVerseHint
 
     static func prayerCalculationMethodKey(forMethodId methodId: Int) -> AppLocalizedKeys? {
         let keysByMethodId: [Int: AppLocalizedKeys] = [

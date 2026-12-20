@@ -22,6 +22,16 @@
 		5ABAC30287B4E688F8838B47 /* MiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 801A93FD480AA2E4CD4CE921 /* MiniPlayerView.swift */; };
 		6C94842686446A51C0D3F65C /* ReciterLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79584A2647054BD4F800B003 /* ReciterLibrary.swift */; };
 		738C6A8F289449B0A7F0270B /* SheikhListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F808A68C98A9446AA043E310 /* SheikhListView.swift */; };
+		7A1E0D000000000000000003 /* TajweedFormer in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1E0D000000000000000002 /* TajweedFormer */; };
+		7A1E0D000000000000000031 /* RecitationTrackingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000021 /* RecitationTrackingModels.swift */; };
+		7A1E0D000000000000000032 /* PhoneticWordMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000022 /* PhoneticWordMap.swift */; };
+		7A1E0D000000000000000033 /* RecitationPositionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000023 /* RecitationPositionTracker.swift */; };
+		7A1E0D000000000000000034 /* TajweedModelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000024 /* TajweedModelProvider.swift */; };
+		7A1E0D000000000000000035 /* RecitationAudioFocus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000025 /* RecitationAudioFocus.swift */; };
+		7A1E0D000000000000000036 /* RecitationTrackingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000026 /* RecitationTrackingViewModel.swift */; };
+		7A1E0D000000000000000037 /* RecitationTrackingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000027 /* RecitationTrackingView.swift */; };
+		7A1E0D000000000000000038 /* RecitationAyahCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000028 /* RecitationAyahCard.swift */; };
+		7A1E0D000000000000000039 /* RecitationControlBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1E0D000000000000000029 /* RecitationControlBar.swift */; };
 		874DC48EBDDD347E9BF9E6D0 /* SurahDownloadSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464512F40072C32DC4A66D1F /* SurahDownloadSheet.swift */; };
 		8AA23B868D6540E99D298541 /* LessonPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88367D341E614F228C2DC47A /* LessonPlayerView.swift */; };
 		9D399669B8D24A4BB7B1C3D7 /* SheikhDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4A2F4D7B59413CA3C1A5DB /* SheikhDetailView.swift */; };
@@ -490,6 +500,15 @@
 		7571D0775518B7FA72F71D9A /* AudioModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioModels.swift; sourceTree = "<group>"; };
 		7709D829B39A4829A7DF833E /* LessonPlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPlayerViewModel.swift; sourceTree = "<group>"; };
 		79584A2647054BD4F800B003 /* ReciterLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReciterLibrary.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000021 /* RecitationTrackingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationTrackingModels.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000022 /* PhoneticWordMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneticWordMap.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000023 /* RecitationPositionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationPositionTracker.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000024 /* TajweedModelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TajweedModelProvider.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000025 /* RecitationAudioFocus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationAudioFocus.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000026 /* RecitationTrackingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationTrackingViewModel.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000027 /* RecitationTrackingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationTrackingView.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000028 /* RecitationAyahCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationAyahCard.swift; sourceTree = "<group>"; };
+		7A1E0D000000000000000029 /* RecitationControlBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationControlBar.swift; sourceTree = "<group>"; };
 		7BB8D5A9704A46E7A4000278 /* SheikhListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheikhListViewModel.swift; sourceTree = "<group>"; };
 		801A93FD480AA2E4CD4CE921 /* MiniPlayerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
 		88367D341E614F228C2DC47A /* LessonPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPlayerView.swift; sourceTree = "<group>"; };
@@ -940,6 +959,7 @@
 				E91210AF2E1E6230007EE3E0 /* Core in Frameworks */,
 				B8F58AE72E6C5A9B002673AB /* Core in Frameworks */,
 				FE2A3B4C5D6E7F8901234ABE /* YouTubePlayerKit in Frameworks */,
+				7A1E0D000000000000000003 /* TajweedFormer in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1023,6 +1043,78 @@
 				03B4FEE2D7E14284A2A02F42 /* FeaturedSheikhsCache.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000010 /* RecitationTracking */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000011 /* Data */,
+				7A1E0D000000000000000014 /* Presentation */,
+			);
+			path = RecitationTracking;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000011 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000012 /* Models */,
+				7A1E0D000000000000000013 /* Service */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000012 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000021 /* RecitationTrackingModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000013 /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000022 /* PhoneticWordMap.swift */,
+				7A1E0D000000000000000023 /* RecitationPositionTracker.swift */,
+				7A1E0D000000000000000024 /* TajweedModelProvider.swift */,
+				7A1E0D000000000000000025 /* RecitationAudioFocus.swift */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000014 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000015 /* ViewModel */,
+				7A1E0D000000000000000016 /* View */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000015 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000026 /* RecitationTrackingViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000016 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000017 /* Components */,
+				7A1E0D000000000000000027 /* RecitationTrackingView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		7A1E0D000000000000000017 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7A1E0D000000000000000028 /* RecitationAyahCard.swift */,
+				7A1E0D000000000000000029 /* RecitationControlBar.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		A1B2C3D4E5F6A7B8C9D0E1F6 /* Bookmarks */ = {
@@ -1269,6 +1361,7 @@
 				F8F500202FE0000100F50020 /* Search */,
 				F8F600202FE1000100F60020 /* HijriCalendar */,
 				F8F700202FE2000100F70020 /* Insights */,
+				7A1E0D000000000000000010 /* RecitationTracking */,
 			);
 			path = Feature;
 			sourceTree = "<group>";
@@ -3175,6 +3268,7 @@
 				E91210AE2E1E6230007EE3E0 /* Core */,
 				B8F58AE62E6C5A9B002673AB /* Core */,
 				FE2A3B4C5D6E7F8901234ABD /* YouTubePlayerKit */,
+				7A1E0D000000000000000002 /* TajweedFormer */,
 			);
 			productName = QuranApp;
 			productReference = C88166BC2DB662BA00EDECB8 /* QuranApp.app */;
@@ -3235,6 +3329,7 @@
 				C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */,
 				FE2A3B4C5D6E7F8901234ABC /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */,
+				7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */,
 			);
 			productRefGroup = C88166BD2DB662BA00EDECB8 /* Products */;
 			projectDirPath = "";
@@ -3323,6 +3418,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A1E0D000000000000000031 /* RecitationTrackingModels.swift in Sources */,
+				7A1E0D000000000000000032 /* PhoneticWordMap.swift in Sources */,
+				7A1E0D000000000000000033 /* RecitationPositionTracker.swift in Sources */,
+				7A1E0D000000000000000034 /* TajweedModelProvider.swift in Sources */,
+				7A1E0D000000000000000035 /* RecitationAudioFocus.swift in Sources */,
+				7A1E0D000000000000000036 /* RecitationTrackingViewModel.swift in Sources */,
+				7A1E0D000000000000000037 /* RecitationTrackingView.swift in Sources */,
+				7A1E0D000000000000000038 /* RecitationAyahCard.swift in Sources */,
+				7A1E0D000000000000000039 /* RecitationControlBar.swift in Sources */,
 				FDE1000100000000000E0012 /* PrayerWidgetSnapshot.swift in Sources */,
 				FDE1000100000000000E0013 /* PrayerWidgetSharedStore.swift in Sources */,
 				FDE1000100000000000E0014 /* PrayerWidgetSnapshotWriter.swift in Sources */,
@@ -3955,6 +4059,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to let you take photos for your profile picture.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need access to your location at all times to provide location-based services even when the app is in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "يُستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to follow your recitation and highlight where you are in the verses.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to save images to your photo library when you download or save content.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photos to let you choose a profile picture and upload images.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -3992,6 +4097,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need access to your camera to let you take photos for your profile picture.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "We need access to your location at all times to provide location-based services even when the app is in the background.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "يُستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "The microphone is used to follow your recitation and highlight where you are in the verses.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "We need access to save images to your photo library when you download or save content.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photos to let you choose a profile picture and upload images.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -4109,6 +4215,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Quran-Lab/tajweedformer-apple";
+			requirement = {
+				kind = exactVersion;
+				version = 4.1.0;
+			};
+		};
 		B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SVGKit/SVGKit";
@@ -4136,6 +4250,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		7A1E0D000000000000000002 /* TajweedFormer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */;
+			productName = TajweedFormer;
+		};
 		B8F58AE62E6C5A9B002673AB /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */;

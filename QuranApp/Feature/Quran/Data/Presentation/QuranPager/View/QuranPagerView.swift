@@ -25,6 +25,7 @@ struct QuranPagerView: View {
     @State private var didApplyInitialVerse = false
     @State private var overlayHideTask: Task<Void, Never>? = nil
     @State private var isMiniPlayerSheetOpen = false
+    @State private var isRecitationTrackingPresented = false
 
     @State private var playingVerse: PlayingVerse?
 
@@ -76,9 +77,36 @@ struct QuranPagerView: View {
                 horizontalPager
             }
 
+            TwoFingerTapOverlay {
+                if !viewModel.showOverlay {
+                    withAnimation(.easeInOut(duration: 0.25)) { viewModel.showOverlay = true }
+                }
+                openSearch()
+            }
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+
             if viewModel.showOverlay {
                 overlayContent
             }
+        }
+        .background {
+            Group {
+                Button("") { withAnimation { viewModel.goToPage(viewModel.currentPage - 1) } }
+                    .keyboardShortcut(.leftArrow, modifiers: [])
+                Button("") { withAnimation { viewModel.goToPage(viewModel.currentPage + 1) } }
+                    .keyboardShortcut(.rightArrow, modifiers: [])
+                Button("") {
+                    if !viewModel.showOverlay {
+                        withAnimation(.easeInOut(duration: 0.25)) { viewModel.showOverlay = true }
+                    }
+                    openSearch()
+                }
+                .keyboardShortcut("f", modifiers: .command)
+            }
+            .opacity(0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
         }
         .navigationBarHidden(true)
         .statusBar(hidden: !viewModel.showOverlay)
@@ -117,6 +145,12 @@ struct QuranPagerView: View {
                 onSelectPage: { page in
                     withAnimation { viewModel.goToPage(page) }
                 }
+            )
+        }
+        .fullScreenCover(isPresented: $isRecitationTrackingPresented) {
+            RecitationTrackingView(
+                surahNumber: viewModel.currentSurahNumber,
+                startAyah: viewModel.recitationStartVerseNumber
             )
         }
         .customSheet(isPresented: $isPageSettingsPresenting, detents: [.medium, .large]) {
@@ -314,6 +348,37 @@ private struct VisiblePageKey: PreferenceKey {
     }
 }
 
+// MARK: - Two-finger tap overlay
+
+private struct TwoFingerTapOverlay: UIViewRepresentable {
+
+    let onTap: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onTap: onTap) }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        view.isUserInteractionEnabled = true
+        let recognizer = UITapGestureRecognizer(target: context.coordinator,
+                                                action: #selector(Coordinator.handle))
+        recognizer.numberOfTouchesRequired = 2
+        recognizer.numberOfTapsRequired = 1
+        view.addGestureRecognizer(recognizer)
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        context.coordinator.onTap = onTap
+    }
+
+    final class Coordinator: NSObject {
+        var onTap: () -> Void
+        init(onTap: @escaping () -> Void) { self.onTap = onTap }
+        @objc func handle() { onTap() }
+    }
+}
+
 // MARK: - Overlay
 
 extension QuranPagerView {
@@ -397,64 +462,116 @@ extension QuranPagerView {
     // MARK: - Top Bar
 
     private var topBar: some View {
-        HStack(spacing: 16) {
-            
-            if let onBack {
-                Button(action: { onBack() }) {
-                    Image(systemName: "chevron.backward")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Color.playerControls)
-                }
-            } else {
-                Button(action: { isPageSettingsPresenting = true }) {
-                    Image(systemName: "gearshape")
-                        .font(.system(size: 20))
-                        .foregroundColor(Color.playerControls)
-                }
-            }
+        ZStack {
+            surahNamePill
 
-            Button(action: { isSurahListPresenting = true }) {
-                Image(systemName: "list.bullet")
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundColor(Color.playerControls)
-                    .frame(width: 24, height: 24)
-            }
+            HStack(spacing: 16) {
 
-            Spacer()
-            
-            Button(action: { openSearch() }) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundColor(Color.playerControls)
-            }
-            .accessibilityLabel(AppLocalizedKeys.searchQuran.value)
-            
-            Button(action: { isTodaySheetPresenting = true }) {
-                ZStack {
-                    Image("todayButton")
+                if let onBack {
+                    Button(action: { onBack() }) {
+                        Image(systemName: "chevron.backward")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(Color.playerControls)
+                    }
+                    .contextMenu {
+                        ForEach(viewModel.pageHistory, id: \.self) { page in
+                            Button {
+                                withAnimation { viewModel.goToPage(page) }
+                            } label: {
+                                Label(viewModel.pageHistoryLabel(for: page),
+                                      systemImage: "book.pages")
+                            }
+                        }
+                    }
+                } else {
+                    Button(action: { isPageSettingsPresenting = true }) {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 20))
+                            .foregroundColor(Color.playerControls)
+                    }
+                }
+
+                Button(action: { isSurahListPresenting = true }) {
+                    Image(systemName: "list.bullet")
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
                         .foregroundColor(Color.playerControls)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 24, height: 24)
+                }
 
-                    Text(hijriDay.arabicNumerals)
-                        .customStyle(.kitab(size: 14, bold: true))
+                Spacer()
+
+                if viewModel.isRecitationTrackingAvailable {
+                    Button(action: { isRecitationTrackingPresented = true }) {
+                        Image(systemName: "mic")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(Color.playerControls)
+                    }
+                    .accessibilityLabel(viewModel.recitationTrackingTitle)
+                }
+
+                Button(action: { openSearch() }) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 18, weight: .medium))
                         .foregroundColor(Color.playerControls)
-                        .offset(y: 3)
+                }
+                .accessibilityLabel(AppLocalizedKeys.searchQuran.value)
+
+                Button(action: { isTodaySheetPresenting = true }) {
+                    ZStack {
+                        Image("todayButton")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundColor(Color.playerControls)
+                            .frame(width: 28, height: 28)
+
+                        Text(hijriDay.arabicNumerals)
+                            .customStyle(.kitab(size: 14, bold: true))
+                            .foregroundColor(Color.playerControls)
+                            .offset(y: 3)
+                    }
                 }
             }
-
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .safeAreaPadding(.horizontal)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .safeAreaPadding(.horizontal)
+        .background(glassBarBackground)
         // Mushaf reading order, not app language: back + menu hug the right edge,
         // search + today hug the left, in ar and en alike.
         .environment(\.layoutDirection, .rightToLeft)
-        .background(backgroundColor.opacity(0.95))
+    }
+
+    private var surahNamePill: some View {
+        Text(viewModel.currentSurahName)
+            .customStyle(.kitab(size: 15))
+            .foregroundColor(Color.playerControls)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(glassPillBackground)
+            .clipShape(Capsule())
+            .environment(\.layoutDirection, .rightToLeft)
+            .accessibilityLabel(viewModel.currentSurahName)
+    }
+
+    @ViewBuilder
+    private var glassPillBackground: some View {
+        if #available(iOS 26, *) {
+            Color.clear.glassEffect(.regular, in: Capsule())
+        } else {
+            Capsule().fill(.ultraThinMaterial)
+        }
+    }
+
+    @ViewBuilder
+    private var glassBarBackground: some View {
+        if #available(iOS 26, *) {
+            Color.clear.glassEffect(.regular, in: Rectangle())
+        } else {
+            Rectangle().fill(.ultraThinMaterial)
+        }
     }
 
     // MARK: - Bottom Bar
@@ -538,12 +655,6 @@ extension QuranPagerView {
         // left. The scrubber's own GeometryReader re-pins itself .leftToRight below
         // and is unaffected.
         .environment(\.layoutDirection, .rightToLeft)
-        .background(backgroundColor.opacity(0.95))
-        .overlay(
-            Rectangle()
-                .fill(Color.playerControls.opacity(0.15))
-                .frame(height: 0.5),
-            alignment: .top
-        )
+        .background(glassBarBackground)
     }
 }

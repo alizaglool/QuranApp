@@ -156,6 +156,11 @@
 "appearance" = "Appearance";
 "arabicTafsirSection" = "Arabic Tafsir";
 "translationsSection" = "Translations";
+"textSizeSection" = "Text Size";
+"tashkilSection" = "Tashkil";
+"tashkilFull" = "Full";
+"tashkilPartial" = "Partial";
+"tashkilNone" = "None";
 
 // MARK: - Reciter / Audio Library
 "reciters" = "Reciters";
@@ -166,6 +171,10 @@
 "selectedLabel" = "Selected";
 "cancelDownload" = "Cancel Download";
 "deleteButton" = "Delete";
+"reciterPinToTop" = "Pin to Top";
+"reciterUnpin" = "Unpin";
+"bookPinToTop" = "Pin to Top";
+"bookUnpin" = "Unpin";
 "tafsirAudioTitle" = "Audio Tafsir";
 "tafsirAudioSubtitle" = "Al-Asmari & Abdul-Hakam";
 "surahFallback" = "Surah %d";
@@ -890,3 +899,22 @@
 "widgetScheduleGalleryDescription" = "Today's prayer timings at a glance.";
 "widgetDateGalleryTitle" = "Hijri Date";
 "widgetDateGalleryDescription" = "Today's Hijri date with the next prayer.";
+
+// MARK: - Recitation Tracking
+"recitationTrackingTitle" = "Recitation Tracking";
+"recitationTrackingIdleHint" = "Tap the microphone and start reciting from verse %@";
+"recitationTrackingListening" = "Listening…";
+"recitationTrackingPaused" = "Paused";
+"recitationTrackingStart" = "Start Listening";
+"recitationTrackingStop" = "Stop Listening";
+"recitationTrackingPreparing" = "Preparing…";
+"recitationTrackingDownloadTitle" = "One-time download";
+"recitationTrackingDownloadMessage" = "Recitation tracking needs to download about 56 MB once.";
+"recitationTrackingDownloadAction" = "Download";
+"recitationTrackingDownloading" = "Downloading… %@";
+"recitationTrackingMicDeniedMessage" = "Allow microphone access in Settings to track your recitation.";
+"recitationTrackingNeedsConnectionMessage" = "Connect to the internet to set up recitation tracking.";
+"recitationTrackingUnavailableMessage" = "Recitation tracking isn't available right now.";
+"recitationTrackingFailedMessage" = "Something went wrong. Please try again.";
+"recitationTrackingSharingSettings" = "Recording Sharing";
+"recitationTrackingVerseHint" = "Double tap to continue tracking from this verse";

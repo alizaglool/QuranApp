@@ -32,21 +32,32 @@ private extension GlobalSearchView {
     var mainContent: some View {
         VStack(spacing: 0) {
             navBar
+            phaseContent
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .customBackground(.background)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            bottomBar
+        }
+        .onAppear { isSearchFieldFocused = true }
+    }
 
-            searchField
-                .padding(.bottom, .sm)
+    var bottomBar: some View {
+        VStack(spacing: 0) {
+            Divider()
+                .overlay(Color.outlineVariant.opacity(0.12))
 
             GlobalSearchScopeChips(scopes: viewModel.scopes,
                                    selectedScope: viewModel.scope,
                                    title: viewModel.scopeTitle,
                                    onSelect: viewModel.selectScope)
-                .padding(.bottom, .xSm)
+                .padding(.top, .xSm)
+                .padding(.bottom, .xxSm)
 
-            phaseContent
+            searchField
+                .padding(.bottom, .sm)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .customBackground(.background)
-        .onAppear { isSearchFieldFocused = true }
+        .background(ColorStyle.background.color)
     }
 
     var navBar: some View {

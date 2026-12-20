@@ -19,6 +19,10 @@ struct QuranTafsirPageView: View {
 
     private let quranDB = QuranDatabase.shared
 
+    @AppStorage("mushafTextFontSize") private var textFontSize: Double = 26
+    @AppStorage("mushafTashkilLevel") private var tashkilRaw: String = TashkilLevel.full.rawValue
+    private var tashkilLevel: TashkilLevel { TashkilLevel(rawValue: tashkilRaw) ?? .full }
+
 
     private var bookId: String {
         if case .tafsir(let id) = storage.getSettings()?.mushafDisplayType {
@@ -218,7 +222,8 @@ struct QuranTafsirPageView: View {
 
     private func verseText(_ text: String, entry: VerseEntry) -> some View {
         let theme = storage.getSettings()?.selectedTheme ?? .tinted
-        let fontSize: CGFloat = 26
+        let fontSize: CGFloat = textFontSize > 0 ? CGFloat(textFontSize) : 26
+        let text = tashkilLevel.apply(to: text)
         let badgeImage = QuranGlyphRenderer.verseMarkerImage(
             entry.verseNumber,
             lineHeight: fontSize * 1.8,

@@ -7,6 +7,7 @@
 
 import UIKit
 import Core
+import TajweedFormer
 import UserNotifications
 
 @main
@@ -47,6 +48,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, AppDelegateProtocol {
         handleEventsForBackgroundURLSession identifier: String,
         completionHandler: @escaping () -> Void
     ) {
+        if TajweedClient.handleBackgroundEvents(identifier: identifier, completionHandler: completionHandler) {
+            return
+        }
         backgroundSessionCompletionHandler = completionHandler
         // Accessing shared recreates the session if needed so its delegate
         // is live and can receive the pending callbacks from the OS.

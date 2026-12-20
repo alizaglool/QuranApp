@@ -11,15 +11,38 @@ struct ReciterLibraryView: View {
     @EnvironmentObject private var audio: AudioEngine
     @StateObject private var downloads = DownloadManager.shared
     @State private var showDeleteAlert: ReciterInfo? = nil
+    @State private var pinnedIds: Set<String> = {
+        Set(UserDefaults.standard.stringArray(forKey: "pinnedReciterIds") ?? [])
+    }()
     @Environment(\.dismiss) private var dismiss
+
+    private var sortedReciters: [ReciterInfo] {
+        let pinned = ReciterLibrary.all.filter { pinnedIds.contains($0.id) }
+        let rest = ReciterLibrary.all.filter { !pinnedIds.contains($0.id) }
+        return pinned + rest
+    }
+
+    private func togglePin(_ reciter: ReciterInfo) {
+        if pinnedIds.contains(reciter.id) {
+            pinnedIds.remove(reciter.id)
+        } else {
+            pinnedIds.insert(reciter.id)
+        }
+        UserDefaults.standard.set(Array(pinnedIds), forKey: "pinnedReciterIds")
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                ForEach(ReciterLibrary.all) { reciter in
-                    ReciterRow(reciter: reciter, onDelete: { showDeleteAlert = reciter })
-                        .environmentObject(audio)
-                        .environmentObject(downloads)
+                ForEach(sortedReciters) { reciter in
+                    ReciterRow(
+                        reciter: reciter,
+                        isPinned: pinnedIds.contains(reciter.id),
+                        onDelete: { showDeleteAlert = reciter },
+                        onTogglePin: { togglePin(reciter) }
+                    )
+                    .environmentObject(audio)
+                    .environmentObject(downloads)
                 }
             }
             .listStyle(.plain)
@@ -61,7 +84,9 @@ struct ReciterLibraryView: View {
 private struct ReciterRow: View {
 
     let reciter: ReciterInfo
+    let isPinned: Bool
     let onDelete: () -> Void
+    let onTogglePin: () -> Void
     @EnvironmentObject private var audio: AudioEngine
     @EnvironmentObject private var downloads: DownloadManager
     @State private var storage = StorageManager.shared
@@ -95,6 +120,12 @@ private struct ReciterRow: View {
 
                 Spacer()
 
+                if isPinned {
+                    Image(systemName: "pin.fill")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.primaryColor.opacity(0.6))
+                }
+
                 trailingView
             }
             .padding(.vertical, 12)
@@ -112,6 +143,7 @@ private struct ReciterRow: View {
         }
         .listRowSeparator(.hidden)
         .listRowBackground(Color.background)
+        .contextMenu { reciterContextMenu }
     }
 
     @ViewBuilder
@@ -179,6 +211,50 @@ private struct ReciterRow: View {
                 )
             }
             .accessibilityLabel(reciter.arabicName)
+        }
+    }
+
+    @ViewBuilder
+    private var reciterContextMenu: some View {
+        Button {
+            onTogglePin()
+        } label: {
+            Label(isPinned ? AppLocalizedKeys.reciterUnpin.value : AppLocalizedKeys.reciterPinToTop.value,
+                  systemImage: isPinned ? "pin.slash" : "pin")
+        }
+
+        Divider()
+
+        if isDownloaded {
+            Button {
+                audio.currentReciter = reciter
+                storage.updateSettings {
+                    $0.selectedReciterId = reciter.id
+                    $0.selectedReciterName = reciter.arabicName
+                }
+            } label: {
+                Label(AppLocalizedKeys.selectedLabel.value,
+                      systemImage: isSelected ? "checkmark.circle.fill" : "checkmark.circle")
+            }
+
+            if !isSelected {
+                Divider()
+                Button(role: .destructive, action: onDelete) {
+                    Label(AppLocalizedKeys.deleteButton.value, systemImage: "trash")
+                }
+            }
+        } else if isDownloading {
+            Button(role: .destructive) {
+                downloads.cancelDownload(for: reciter.id)
+            } label: {
+                Label(AppLocalizedKeys.cancelDownload.value, systemImage: "xmark.circle")
+            }
+        } else {
+            Button {
+                downloads.downloadAllSurahs(for: reciter)
+            } label: {
+                Label(AppLocalizedKeys.downloadRecitersAction.value, systemImage: "arrow.down.circle.fill")
+            }
         }
     }
 

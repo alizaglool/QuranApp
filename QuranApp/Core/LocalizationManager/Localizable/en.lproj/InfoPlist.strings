@@ -13,3 +13,6 @@
 
 /* Location Access */
 "NSLocationWhenInUseUsageDescription" = "Your location is used to calculate accurate prayer times and the Qibla direction.";
+
+/* Microphone Access */
+"NSMicrophoneUsageDescription" = "The microphone is used to follow your recitation and highlight where you are in the verses.";

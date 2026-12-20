@@ -17,6 +17,10 @@ struct QuranTextPageView: View {
 
     private let quranDB = QuranDatabase.shared
 
+    @AppStorage("mushafTextFontSize") private var textFontSize: Double = 26
+    @AppStorage("mushafTashkilLevel") private var tashkilRaw: String = TashkilLevel.full.rawValue
+    private var tashkilLevel: TashkilLevel { TashkilLevel(rawValue: tashkilRaw) ?? .full }
+
 
     private var pageSurahName: String {
         let surahNumber = quranDB.getSurahsForPage(pageNumber).first?.id
@@ -172,7 +176,8 @@ struct QuranTextPageView: View {
 
     private func verseText(_ text: String, entry: VerseEntry) -> some View {
         let theme      = storage.getSettings()?.selectedTheme ?? .tinted
-        let fontSize: CGFloat = 26
+        let fontSize: CGFloat = textFontSize > 0 ? CGFloat(textFontSize) : 26
+        let displayText = tashkilLevel.apply(to: text)
         let badgeImage = QuranGlyphRenderer.verseMarkerImage(
             entry.verseNumber,
             lineHeight: fontSize * 1.8,
@@ -180,7 +185,7 @@ struct QuranTextPageView: View {
             theme: theme
         )
 
-        return (Text(text) + Text("\u{00A0}") + Text(Image(uiImage: badgeImage)))
+        return (Text(displayText) + Text("\u{00A0}") + Text(Image(uiImage: badgeImage)))
             .font(QuranFont.hafs.font(size: fontSize))
             .lineSpacing(10)
             .multilineTextAlignment(.center)

@@ -18,6 +18,7 @@ final class QuranViewModel: MainViewModel {
     @Published var currentSurahNumber: Int = 1
     @Published var currentJuz: Int = 1
     @Published var lastVisitedPage: Int = 1
+    @Published private(set) var pageHistory: [Int] = []
     @Published var selectedVerseID: Int? = nil
     @Published var highlightRects: [VerseHighlightRect] = []
     @Published var selectedPage: Int? = nil
@@ -41,6 +42,7 @@ final class QuranViewModel: MainViewModel {
         let page = startPage ?? savedPage
         self.currentPage = page
         self.lastVisitedPage = savedVisited
+        self.pageHistory = (UserDefaults.standard.array(forKey: "quranPageHistory") as? [Int]) ?? []
         updatePageInfo(page: page)
     }
     
@@ -86,8 +88,22 @@ final class QuranViewModel: MainViewModel {
                 progress.lastVisitedPage = previousPage
             }
 
+            pushHistory(previousPage)
             updatePageInfo(page: page)
         }
+    }
+
+    private func pushHistory(_ page: Int) {
+        var history = pageHistory.filter { $0 != page }
+        history.insert(page, at: 0)
+        if history.count > 10 { history = Array(history.prefix(10)) }
+        pageHistory = history
+        UserDefaults.standard.set(history, forKey: "quranPageHistory")
+    }
+
+    func pageHistoryLabel(for page: Int) -> String {
+        let surahName = quranDB.getSurahsForPage(page).first?.arabicTitle ?? ""
+        return surahName.isEmpty ? page.arabicNumerals : "\(page.arabicNumerals) · \(surahName)"
     }
     
     func goToSurah(_ surahNumber: Int) {
@@ -128,11 +144,24 @@ final class QuranViewModel: MainViewModel {
             progress.lastVisitedPage = temp
         }
 
+        pushHistory(temp)
         updatePageInfo(page: target)
     }
     
     var currentFirstVerseNumber: Int {
         quranDB.getVersesForPage(currentPage).first?.number ?? 1
+    }
+
+    var recitationStartVerseNumber: Int {
+        quranDB.getVersesForPage(currentPage).first(where: { $0.chapterNumber == currentSurahNumber })?.number ?? 1
+    }
+
+    var isRecitationTrackingAvailable: Bool {
+        !AppConfig.quranLabKey.isEmpty
+    }
+
+    var recitationTrackingTitle: String {
+        AppLocalizedKeys.recitationTrackingTitle.value
     }
 
     var progressRatio: CGFloat {

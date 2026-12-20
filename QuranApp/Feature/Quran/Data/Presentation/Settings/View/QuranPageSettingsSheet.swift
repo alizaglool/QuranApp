@@ -20,6 +20,14 @@ struct QuranPageSettingsSheet: View {
     @State private var selectedAppearance: AppearanceMode = .system
     @State private var isBookPickerPresenting = false
 
+    @State private var textFontSize: CGFloat = {
+        let v = UserDefaults.standard.double(forKey: "mushafTextFontSize")
+        return v > 0 ? CGFloat(v) : 26
+    }()
+    @State private var tashkilLevel: TashkilLevel = {
+        TashkilLevel(rawValue: UserDefaults.standard.string(forKey: "mushafTashkilLevel") ?? "") ?? .full
+    }()
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 0) {
@@ -44,6 +52,16 @@ struct QuranPageSettingsSheet: View {
                 sectionLabel(AppLocalizedKeys.appearance.value)
                     .padding(.bottom, 10)
                 appearanceCard
+                    .padding(.bottom, 24)
+
+                sectionLabel(AppLocalizedKeys.textSizeSection.value)
+                    .padding(.bottom, 10)
+                textSizeCard
+                    .padding(.bottom, 24)
+
+                sectionLabel(AppLocalizedKeys.tashkilSection.value)
+                    .padding(.bottom, 10)
+                tashkilCard
                     .padding(.bottom, 28)
 
             }
@@ -293,6 +311,75 @@ struct QuranPageSettingsSheet: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: selected)
     }
 
+    // MARK: - Text Size Card
+
+    private static let fontSizePresets: [CGFloat] = [20, 24, 28, 32]
+
+    private var textSizeCard: some View {
+        HStack(spacing: 12) {
+            Text(verbatim: "أ")
+                .font(QuranFont.hafs.font(size: 18))
+                .foregroundColor(Color.onSurface.opacity(0.5))
+
+            HStack(spacing: 0) {
+                ForEach(Self.fontSizePresets, id: \.self) { size in
+                    let selected = textFontSize == size
+                    Button {
+                        textFontSize = size
+                        UserDefaults.standard.set(Double(size), forKey: "mushafTextFontSize")
+                    } label: {
+                        Text(verbatim: "أ")
+                            .font(QuranFont.hafs.font(size: size * 0.65 + 10))
+                            .foregroundColor(selected ? Color.pickerSelectedLabel : Color.pickerUnselectedLabel.opacity(0.5))
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(selected ? Color.pickerSelection : Color.clear)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.7), value: selected)
+                    .accessibilityLabel("\(AppLocalizedKeys.textSizeSection.value) \(Int(size))")
+                }
+            }
+            .padding(4)
+            .background(Color.pickerContainer, in: RoundedRectangle(cornerRadius: 14))
+
+            Text(verbatim: "أ")
+                .font(QuranFont.hafs.font(size: 26))
+                .foregroundColor(Color.onSurface.opacity(0.5))
+        }
+    }
+
+    // MARK: - Tashkil Card
+
+    private var tashkilCard: some View {
+        HStack(spacing: 4) {
+            ForEach(TashkilLevel.allCases, id: \.self) { level in
+                let selected = tashkilLevel == level
+                Button {
+                    tashkilLevel = level
+                    UserDefaults.standard.set(level.rawValue, forKey: "mushafTashkilLevel")
+                } label: {
+                    Text(level.label)
+                        .customStyle(.kitab(size: 14, bold: selected))
+                        .foregroundColor(selected ? Color.pickerSelectedLabel : Color.pickerUnselectedLabel.opacity(0.5))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                        .background(
+                            RoundedRectangle(cornerRadius: 11)
+                                .fill(selected ? Color.pickerSelection : Color.clear)
+                        )
+                }
+                .buttonStyle(.plain)
+                .animation(.spring(response: 0.35, dampingFraction: 0.7), value: selected)
+            }
+        }
+        .padding(4)
+        .background(Color.pickerContainer, in: RoundedRectangle(cornerRadius: 14))
+    }
+
     // MARK: - Appearance Card
 
     private var appearanceCard: some View {
@@ -332,6 +419,47 @@ struct QuranPageSettingsSheet: View {
     }
 }
 
+
+// MARK: - TashkilLevel
+
+enum TashkilLevel: String, CaseIterable {
+    case full    = "full"
+    case partial = "partial"
+    case none    = "none"
+
+    var label: String {
+        switch self {
+        case .full:    return AppLocalizedKeys.tashkilFull.value
+        case .partial: return AppLocalizedKeys.tashkilPartial.value
+        case .none:    return AppLocalizedKeys.tashkilNone.value
+        }
+    }
+
+    func apply(to text: String) -> String {
+        switch self {
+        case .full:
+            return text
+        case .partial:
+            // Keep shadda (U+0651) only; strip all other harakat and Quranic marks
+            return text.unicodeScalars.filter { scalar in
+                let v = scalar.value
+                let isHarakat = v >= 0x064B && v <= 0x0650
+                let isSukun   = v == 0x0652
+                let isOther   = (v >= 0x0653 && v <= 0x065F) || (v >= 0x0610 && v <= 0x061A) ||
+                                (v >= 0x06D6 && v <= 0x06DC) || (v >= 0x06DF && v <= 0x06E4) ||
+                                v == 0x06E7 || v == 0x06E8 || (v >= 0x06EA && v <= 0x06ED) || v == 0x0670
+                return !(isHarakat || isSukun || isOther)
+            }.reduce(into: "") { $0.unicodeScalars.append($1) }
+        case .none:
+            return text.unicodeScalars.filter { scalar in
+                let v = scalar.value
+                return !((v >= 0x064B && v <= 0x065F) || (v >= 0x0610 && v <= 0x061A) ||
+                         (v >= 0x06D6 && v <= 0x06DC) || (v >= 0x06DF && v <= 0x06E4) ||
+                         v == 0x06E7 || v == 0x06E8 || (v >= 0x06EA && v <= 0x06ED) || v == 0x0670)
+            }.reduce(into: "") { $0.unicodeScalars.append($1) }
+        }
+    }
+}
 
 // MARK: - AppearanceMode
 
