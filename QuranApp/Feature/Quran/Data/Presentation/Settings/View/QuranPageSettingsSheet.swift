@@ -54,10 +54,12 @@ struct QuranPageSettingsSheet: View {
                 appearanceCard
                     .padding(.bottom, 24)
 
-                sectionLabel(AppLocalizedKeys.textSizeSection.value)
-                    .padding(.bottom, 10)
-                textSizeCard
-                    .padding(.bottom, 24)
+                if mushafType != .mushaf {
+                    sectionLabel(AppLocalizedKeys.textSizeSection.value)
+                        .padding(.bottom, 10)
+                    textSizeCard
+                        .padding(.bottom, 24)
+                }
 
                 sectionLabel(AppLocalizedKeys.tashkilSection.value)
                     .padding(.bottom, 10)

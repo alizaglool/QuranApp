@@ -77,15 +77,6 @@ struct QuranPagerView: View {
                 horizontalPager
             }
 
-            TwoFingerTapOverlay {
-                if !viewModel.showOverlay {
-                    withAnimation(.easeInOut(duration: 0.25)) { viewModel.showOverlay = true }
-                }
-                openSearch()
-            }
-            .ignoresSafeArea()
-            .accessibilityHidden(true)
-
             if viewModel.showOverlay {
                 overlayContent
             }
@@ -135,7 +126,7 @@ struct QuranPagerView: View {
             TodayView()
                 .presentationDragIndicator(.visible)
         }
-        .fullScreenCover(isPresented: $isSurahListPresenting) {
+        .customSheet(isPresented: $isSurahListPresenting, fraction: 1.0, detents: [.large]) {
             SurahListSheet(
                 currentSurahNumber: viewModel.currentSurahNumber,
                 currentPage: viewModel.currentPage,
@@ -146,6 +137,7 @@ struct QuranPagerView: View {
                     withAnimation { viewModel.goToPage(page) }
                 }
             )
+            .presentationDragIndicator(.visible)
         }
         .fullScreenCover(isPresented: $isRecitationTrackingPresented) {
             RecitationTrackingView(
@@ -348,37 +340,6 @@ private struct VisiblePageKey: PreferenceKey {
     }
 }
 
-// MARK: - Two-finger tap overlay
-
-private struct TwoFingerTapOverlay: UIViewRepresentable {
-
-    let onTap: () -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onTap: onTap) }
-
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView()
-        view.backgroundColor = .clear
-        view.isUserInteractionEnabled = true
-        let recognizer = UITapGestureRecognizer(target: context.coordinator,
-                                                action: #selector(Coordinator.handle))
-        recognizer.numberOfTouchesRequired = 2
-        recognizer.numberOfTapsRequired = 1
-        view.addGestureRecognizer(recognizer)
-        return view
-    }
-
-    func updateUIView(_ uiView: UIView, context: Context) {
-        context.coordinator.onTap = onTap
-    }
-
-    final class Coordinator: NSObject {
-        var onTap: () -> Void
-        init(onTap: @escaping () -> Void) { self.onTap = onTap }
-        @objc func handle() { onTap() }
-    }
-}
-
 // MARK: - Overlay
 
 extension QuranPagerView {
@@ -462,98 +423,66 @@ extension QuranPagerView {
     // MARK: - Top Bar
 
     private var topBar: some View {
-        ZStack {
-            surahNamePill
+        HStack(spacing: 0) {
+            Button(action: { isSurahListPresenting = true }) {
+                Image(systemName: "list.bullet")
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundColor(Color.playerControls)
+                    .frame(width: 44, height: 44)
+                    .background(glassCircleBackground)
+                    .clipShape(Circle())
+            }
 
-            HStack(spacing: 16) {
+            Spacer()
+
+            mushafNamePill
+
+            Spacer()
+
+            HStack(spacing: 8) {
+                Button(action: { isPageSettingsPresenting = true }) {
+                    Image(systemName: "gearshape")
+                        .font(.system(size: 19))
+                        .foregroundColor(Color.playerControls)
+                        .frame(width: 44, height: 44)
+                        .background(glassCircleBackground)
+                        .clipShape(Circle())
+                }
 
                 if let onBack {
                     Button(action: { onBack() }) {
-                        Image(systemName: "chevron.backward")
-                            .font(.system(size: 18, weight: .medium))
+                        Image(systemName: "house")
+                            .font(.system(size: 17, weight: .medium))
                             .foregroundColor(Color.playerControls)
-                    }
-                    .contextMenu {
-                        ForEach(viewModel.pageHistory, id: \.self) { page in
-                            Button {
-                                withAnimation { viewModel.goToPage(page) }
-                            } label: {
-                                Label(viewModel.pageHistoryLabel(for: page),
-                                      systemImage: "book.pages")
-                            }
-                        }
-                    }
-                } else {
-                    Button(action: { isPageSettingsPresenting = true }) {
-                        Image(systemName: "gearshape")
-                            .font(.system(size: 20))
-                            .foregroundColor(Color.playerControls)
-                    }
-                }
-
-                Button(action: { isSurahListPresenting = true }) {
-                    Image(systemName: "list.bullet")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundColor(Color.playerControls)
-                        .frame(width: 24, height: 24)
-                }
-
-                Spacer()
-
-                if viewModel.isRecitationTrackingAvailable {
-                    Button(action: { isRecitationTrackingPresented = true }) {
-                        Image(systemName: "mic")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(Color.playerControls)
-                    }
-                    .accessibilityLabel(viewModel.recitationTrackingTitle)
-                }
-
-                Button(action: { openSearch() }) {
-                    Image(systemName: "magnifyingglass")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Color.playerControls)
-                }
-                .accessibilityLabel(AppLocalizedKeys.searchQuran.value)
-
-                Button(action: { isTodaySheetPresenting = true }) {
-                    ZStack {
-                        Image("todayButton")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(Color.playerControls)
-                            .frame(width: 28, height: 28)
-
-                        Text(hijriDay.arabicNumerals)
-                            .customStyle(.kitab(size: 14, bold: true))
-                            .foregroundColor(Color.playerControls)
-                            .offset(y: 3)
+                            .frame(width: 44, height: 44)
+                            .background(glassCircleBackground)
+                            .clipShape(Circle())
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .safeAreaPadding(.horizontal)
         }
-        .background(glassBarBackground)
-        // Mushaf reading order, not app language: back + menu hug the right edge,
-        // search + today hug the left, in ar and en alike.
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .safeAreaPadding(.horizontal)
         .environment(\.layoutDirection, .rightToLeft)
     }
 
-    private var surahNamePill: some View {
-        Text(viewModel.currentSurahName)
-            .customStyle(.kitab(size: 15))
+    private var mushafNamePill: some View {
+        Text(mushafTypeName)
+            .font(.system(size: 15, weight: .semibold))
             .foregroundColor(Color.playerControls)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 9)
             .background(glassPillBackground)
             .clipShape(Capsule())
-            .environment(\.layoutDirection, .rightToLeft)
-            .accessibilityLabel(viewModel.currentSurahName)
+    }
+
+    private var mushafTypeName: String {
+        switch mushafDisplayType {
+        case .mushaf:   return "Madinah Mushaf"
+        case .text:     return "Text"
+        case .tafsir:   return "Tafsir"
+        }
     }
 
     @ViewBuilder
@@ -574,23 +503,61 @@ extension QuranPagerView {
         }
     }
 
+    @ViewBuilder
+    private var glassCircleBackground: some View {
+        if #available(iOS 26, *) {
+            Color.clear.glassEffect(.regular, in: Circle())
+        } else {
+            Circle().fill(.ultraThinMaterial)
+        }
+    }
+
     // MARK: - Bottom Bar
 
     private var bottomBar: some View {
         HStack(spacing: 0) {
-            Button(action: {
-                withAnimation { viewModel.swapLastVisitedPage() }
-            }) {
-                HStack(spacing: 2) {
-                    Image("arrowUTurnBackward")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 20, height: 20)
-                        .foregroundColor(Color.playerControls)
+            Group {
+                if let onBack {
+                    Button(action: { onBack() }) {
+                        Image("arrowUTurnBackward")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 22, height: 22)
+                            .foregroundColor(Color.playerControls)
+                            .frame(width: 44, height: 44)
+                            .background(glassCircleBackground)
+                            .clipShape(Circle())
+                    }
+                    .contextMenu {
+                        ForEach(viewModel.pageHistory, id: \.self) { page in
+                            Button {
+                                withAnimation { viewModel.goToPage(page) }
+                            } label: {
+                                Label(viewModel.pageHistoryLabel(for: page),
+                                      systemImage: "book.pages")
+                            }
+                        }
+                    }
+                } else {
+                    Button(action: {
+                        withAnimation { viewModel.swapLastVisitedPage() }
+                    }) {
+                        HStack(spacing: 2) {
+                            Image("arrowUTurnBackward")
+                                .renderingMode(.template)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 22, height: 22)
+                                .foregroundColor(Color.playerControls)
 
-                    Text("\(viewModel.lastVisitedPage)")
-                        .customStyle(.kitab(size: 11, bold: true), .primary)
+                            Text("\(viewModel.lastVisitedPage)")
+                                .customStyle(.kitab(size: 11, bold: true), .primary)
+                        }
+                        .frame(width: 44, height: 44)
+                        .background(glassCircleBackground)
+                        .clipShape(Circle())
+                    }
                 }
             }
             .frame(width: 54)
@@ -641,20 +608,20 @@ extension QuranPagerView {
             .frame(height: 30)
             .padding(.horizontal, 8)
 
-            Button(action: { isPageSettingsPresenting = true }) {
-                Image(systemName: "text.book.closed")
-                    .font(.system(size: 20))
+            Button(action: { openSearch() }) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 18, weight: .medium))
                     .foregroundColor(Color.playerControls)
+                    .frame(width: 44, height: 44)
+                    .background(glassCircleBackground)
+                    .clipShape(Circle())
             }
+            .accessibilityLabel(AppLocalizedKeys.searchQuran.value)
             .frame(width: 54)
         }
         .padding(.horizontal, 12)
         .safeAreaPadding(.horizontal)
         .padding(.vertical, 10)
-        // Same mushaf order as topBar: last-visited on the right, settings on the
-        // left. The scrubber's own GeometryReader re-pins itself .leftToRight below
-        // and is unaffected.
         .environment(\.layoutDirection, .rightToLeft)
-        .background(glassBarBackground)
     }
 }

@@ -670,6 +670,11 @@ enum AppLocalizedKeys: String {
     case prayerStepperIncreaseAction
     case verseActionShareAsImage
     case verseImageShareFailed
+    case hadithShareAsText
+    case hadithShareAsImage
+    case hadithShareAction
+    case hadithShareFailed
+    case hadithOpenInLibrary
 
     // MARK: - Adhan Voice
 

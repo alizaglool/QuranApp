@@ -90,15 +90,10 @@ struct SurahListSheet: View {
         VStack(spacing: 0) {
             grabHandle
             header
-            titleView
 
             ScrollViewReader { proxy in
-                // LTR: sidebar on physical LEFT, content on physical RIGHT
+                // LTR: content on physical LEFT, sidebar on physical RIGHT
                 HStack(spacing: 0) {
-                    if selectedTab != bookmarksTabIndex {
-                        juzSidebar(proxy: proxy)
-                    }
-
                     switch selectedTab {
                     case surahsTabIndex:
                         surahListContent(proxy: proxy)
@@ -107,11 +102,15 @@ struct SurahListSheet: View {
                     default:
                         bookmarksContent
                     }
+
+                    if selectedTab != bookmarksTabIndex {
+                        juzSidebar(proxy: proxy)
+                    }
                 }
                 .environment(\.layoutDirection, .leftToRight)
             }
         }
-        .background(Color.background.ignoresSafeArea())
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .all)
         .appDirection()
         .onAppear { reloadStoredBookmarks() }
         .onChange(of: storage.bookmarksRevision) { _, _ in reloadStoredBookmarks() }
@@ -184,7 +183,7 @@ struct SurahListSheet: View {
                     Group {
                         if selectedTab == index {
                             RoundedRectangle(cornerRadius: 9)
-                                .fill(Color(.systemGray3))
+                                .fill(Color(.systemBackground))
                         }
                     }
                     .animation(.easeInOut(duration: 0.15), value: selectedTab)
@@ -193,19 +192,7 @@ struct SurahListSheet: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Title ("الفهرس" right-aligned)
-
-    private var titleView: some View {
-        Text(AppLocalizedKeys.surahIndex.value)
-            .customStyle(.kitab(size: 36, bold: true), .onSurface)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 12)
-            .environment(\.layoutDirection, .rightToLeft)
-    }
-
-    // MARK: - Juz Sidebar (physical LEFT, LTR internal)
+    // MARK: - Juz Sidebar (physical RIGHT, LTR internal)
 
     private func juzSidebar(proxy: ScrollViewProxy) -> some View {
         VStack(spacing: 0) {

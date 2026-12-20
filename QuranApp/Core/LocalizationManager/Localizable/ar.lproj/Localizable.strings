@@ -693,6 +693,11 @@
 "prayerStepperIncreaseAction" = "زيادة";
 "verseActionShareAsImage" = "مشاركة كصورة";
 "verseImageShareFailed" = "تعذّر إنشاء الصورة.";
+"hadithShareAsText" = "مشاركة كنص";
+"hadithShareAsImage" = "مشاركة كصورة";
+"hadithShareAction" = "مشاركة الحديث";
+"hadithShareFailed" = "تعذّر إنشاء صورة المشاركة.";
+"hadithOpenInLibrary" = "فتح في المكتبة";
 
 // MARK: - Adhan Voice
 

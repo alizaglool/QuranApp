@@ -15,8 +15,6 @@ struct HomeContinueReadingCard: View {
     var body: some View {
         if viewModel.lastReadPage != nil {
             card
-        } else {
-            Color.clear.frame(height: 0)
         }
     }
 }
@@ -24,6 +22,8 @@ struct HomeContinueReadingCard: View {
 // MARK: - Layout
 
 private extension HomeContinueReadingCard {
+
+    private var hasProgress: Bool { viewModel.lastReadPage != nil }
 
     var card: some View {
         Button(action: { viewModel.onResumeTapped() }) {
@@ -47,7 +47,7 @@ private extension HomeContinueReadingCard {
                             .foregroundColor(ColorStyle.onPrimaryContainer.color.opacity(0.6))
                             .tracking(viewModel.sectionTitleTracking)
 
-                        Text(viewModel.lastReadSurahName)
+                        Text(hasProgress ? viewModel.lastReadSurahName : AppLocalizedKeys.quran.value)
                             .customStyle(.kitab(size: 18, bold: true))
                             .foregroundColor(.white)
                             .lineLimit(1)
@@ -57,7 +57,7 @@ private extension HomeContinueReadingCard {
 
                     Spacer()
 
-                    resumeButton
+                    actionButton
                 }
                 .padding(.xBig)
             }
@@ -76,7 +76,7 @@ private extension HomeContinueReadingCard {
 
                 RoundedRectangle(cornerRadius: 2)
                     .fill(ColorStyle.secondary.color)
-                    .frame(width: max(4, CGFloat(96 * viewModel.lastReadProgress)), height: 4)
+                    .frame(width: max(0, CGFloat(96 * viewModel.lastReadProgress)), height: 4)
             }
 
             if let page = viewModel.lastReadPage {
@@ -88,8 +88,8 @@ private extension HomeContinueReadingCard {
         }
     }
 
-    var resumeButton: some View {
-        Text(viewModel.resumeTitle)
+    var actionButton: some View {
+        Text(hasProgress ? viewModel.resumeTitle : AppLocalizedKeys.readingStartAction.value)
             .customStyle(.kitab(size: 12, bold: true), .resumeLabel)
             .padding(.horizontal, .md)
             .padding(.vertical, .xSm)

@@ -31,15 +31,15 @@ extension HomeView {
             NoIndicatorsScrollView {
                 VStack(spacing: 16) {
                     HomePrayerDomeHeader(viewModel: viewModel, topInset: windowTopInset)
-                    HomeAthkarNowStrip(viewModel: viewModel)
                     HomeNextPrayerCard(viewModel: viewModel)
                     HomeContinueReadingCard(viewModel: viewModel)
+                    HomeAthkarNowStrip(viewModel: viewModel)
                     HomeToolsCard(viewModel: viewModel)
                     HomeLiveStreamSection(viewModel: viewModel)
-                    HomeTodayCard(viewModel: viewModel)
-                    HomeHadithOfTheDayCard(viewModel: viewModel)
                     HomeFeaturedRecitersSection(viewModel: viewModel)
                     HomeFeaturedLessonsSection(viewModel: viewModel)
+                    HomeHadithOfTheDayCard(viewModel: viewModel)
+                    HomeTodayCard(viewModel: viewModel)
                 }
                 .frame(width: geo.size.width)
                 .padding(.bottom, 32)

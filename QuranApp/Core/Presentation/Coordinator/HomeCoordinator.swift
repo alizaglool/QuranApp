@@ -212,5 +212,6 @@ class HomeCoordinator: MainCoordinator, HomeCoordinating {
         )
         viewController.hidesBottomBarWhenPushed = true
         navigationController.pushViewController(viewController, animated: true)
+        navigationController.interactivePopGestureRecognizer?.isEnabled = false
     }
 }

@@ -443,6 +443,37 @@ extension HomeViewModel {
         hadithArabic = hadith.arabicText
         hadithReference = hadith.reference
     }
+
+    var hadithOfTheDayTitle: String { AppLocalizedKeys.hadith.value }
+
+    var hadithShareText: String {
+        "\(hadithArabic)\n\n— \(hadithReference)"
+    }
+
+    var hadithShareAsTextTitle: String {
+        AppLocalizedKeys.hadithShareAsText.value
+    }
+
+    var hadithShareAsImageTitle: String {
+        AppLocalizedKeys.hadithShareAsImage.value
+    }
+
+    var hadithShareActionTitle: String {
+        AppLocalizedKeys.hadithShareAction.value
+    }
+
+    var hadithOpenInLibraryTitle: String {
+        AppLocalizedKeys.hadithOpenInLibrary.value
+    }
+
+    func onHadithCardTapped() {
+        coordinator.coordinateToHadith()
+    }
+
+    @MainActor
+    func hadithShareImage() -> UIImage? {
+        HadithImageRenderer.image(arabicText: hadithArabic, reference: hadithReference)
+    }
 }
 
 // MARK: - Featured Sheikhs

@@ -4,10 +4,6 @@ import PackageDescription
 
 private let packageDependencies: [Package.Dependency] = [
     .package(
-        url: "https://github.com/pointfreeco/swift-composable-architecture",
-        from: "1.19.0"
-    ),
-    .package(
         url: "https://github.com/pointfreeco/swift-snapshot-testing",
         from: "1.18.3"
     ),
@@ -21,11 +17,6 @@ private let packageDependencies: [Package.Dependency] = [
     ),
     .package(url: "https://github.com/mercari/ShimmerView.git", .upToNextMajor(from: "0.5.1")),
 ]
-
-private let tcaDependency: Target.Dependency = .product(
-    name: "ComposableArchitecture",
-    package: "swift-composable-architecture"
-)
 
 private let snapshotTestingDependency: Target.Dependency = .product(
     name: "SnapshotTesting",
@@ -70,7 +61,6 @@ let package = Package(
         .target(
             name: "Core",
             dependencies: [
-                tcaDependency,
                 phoneNumberDependency,
                 sdWebImageDependency,
                 shimmerDependency

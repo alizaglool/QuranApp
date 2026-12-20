@@ -44,7 +44,8 @@ private extension HomeLiveStreamSection {
     }
 
     var channelsRow: some View {
-        NoIndicatorsScrollView(.horizontal) {
+        GeometryReader { geo in
+            let cardWidth = (geo.size.width - CGFloat.big * 2 - CGFloat.md) / 2
             HStack(alignment: .top, spacing: .md) {
                 ForEach(viewModel.liveStations) { station in
                     Button {
@@ -53,7 +54,8 @@ private extension HomeLiveStreamSection {
                         HomeLiveChannelCard(
                             title: viewModel.name(for: station),
                             thumbnail: station.thumbnail,
-                            badge: viewModel.liveBadge
+                            badge: viewModel.liveBadge,
+                            width: cardWidth
                         )
                     }
                     .buttonStyle(.plain)
@@ -61,6 +63,14 @@ private extension HomeLiveStreamSection {
             }
             .padding(.horizontal, .big)
         }
+        .frame(height: liveCardHeight)
+    }
+
+    private var liveCardHeight: CGFloat {
+        let screenWidth = UIScreen.main.bounds.width
+        let cardWidth = (screenWidth - CGFloat.big * 2 - CGFloat.md) / 2
+        let artworkHeight = cardWidth * (9.0 / 16.0)
+        return artworkHeight + 56
     }
 }
 
@@ -71,8 +81,7 @@ private struct HomeLiveChannelCard: View {
     let title: String
     let thumbnail: String?
     let badge: String
-
-    private static let cardWidth: CGFloat = 260
+    let width: CGFloat
 
     var body: some View {
         VStack(alignment: .leading, spacing: .no) {
@@ -80,7 +89,7 @@ private struct HomeLiveChannelCard: View {
 
             details
         }
-        .frame(width: Self.cardWidth, alignment: .leading)
+        .frame(width: width, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: .cornerXxl, style: .continuous)
                 .fill(Color.cardSurface)
@@ -99,17 +108,23 @@ private struct HomeLiveChannelCard: View {
 private extension HomeLiveChannelCard {
 
     var artwork: some View {
-        Rectangle()
-            .customFill(.surfaceContainerLow)
-            .aspectRatio(16 / 9, contentMode: .fit)
-            .overlay { thumbnailLayer }
+        Color.clear
+            .aspectRatio(16 / 9, contentMode: .fill)
+            .frame(maxWidth: .infinity)
+            .background(ColorStyle.surfaceContainerLow.color)
+            .overlay { thumbnailLayer.clipped() }
             .overlay { scrim }
             .overlay(alignment: .topLeading) {
                 liveBadge
                     .padding(.sm)
             }
             .overlay { playGlyph }
-            .clipped()
+            .clipShape(.rect(cornerRadii: RectangleCornerRadii(
+                topLeading: CGFloat.cornerXxl,
+                bottomLeading: 0,
+                bottomTrailing: 0,
+                topTrailing: CGFloat.cornerXxl
+            )))
     }
 
     @ViewBuilder

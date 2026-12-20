@@ -398,6 +398,8 @@
 		FAC1A0012FD6000100C1A001 /* HomeAthkarNowStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC1A0022FD6000100C1A002 /* HomeAthkarNowStrip.swift */; };
 		FAC1A0032FD6000100C1A003 /* HomeContinueReadingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC1A0042FD6000100C1A004 /* HomeContinueReadingCard.swift */; };
 		FAC1A0052FD6000100C1A005 /* HomeHadithOfTheDayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC1A0062FD6000100C1A006 /* HomeHadithOfTheDayCard.swift */; };
+		DABC9647078A492AAADE003B /* HadithImageCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4177F02E0F804CD4BD083ADA /* HadithImageCard.swift */; };
+		86ADCDB2A2CE4DA6B78C3493 /* HadithImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C7C9766F4AF43F09BB1F790 /* HadithImageRenderer.swift */; };
 		FAC200012FC7A00000C20001 /* ClockWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB200012FC7A00000B20001 /* ClockWindow.swift */; };
 		FAC200022FC7A00000C20002 /* DayPrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB200022FC7A00000B20002 /* DayPrayerTimes.swift */; };
 		FAC200032FC7A00000C20003 /* PrayerTimesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB200032FC7A00000B20003 /* PrayerTimesStore.swift */; };
@@ -897,6 +899,8 @@
 		FAC1A0022FD6000100C1A002 /* HomeAthkarNowStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeAthkarNowStrip.swift; sourceTree = "<group>"; };
 		FAC1A0042FD6000100C1A004 /* HomeContinueReadingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeContinueReadingCard.swift; sourceTree = "<group>"; };
 		FAC1A0062FD6000100C1A006 /* HomeHadithOfTheDayCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHadithOfTheDayCard.swift; sourceTree = "<group>"; };
+		4177F02E0F804CD4BD083ADA /* HadithImageCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithImageCard.swift; sourceTree = "<group>"; };
+		0C7C9766F4AF43F09BB1F790 /* HadithImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithImageRenderer.swift; sourceTree = "<group>"; };
 		FAC200122FC7A00000C20012 /* StatusBarStyleControllers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarStyleControllers.swift; sourceTree = "<group>"; };
 		FADB00012FC5A00000DB0001 /* MyDhikr.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDhikr.swift; sourceTree = "<group>"; };
 		FADB00022FC5A00000DB0002 /* SectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeader.swift; sourceTree = "<group>"; };
@@ -1676,6 +1680,8 @@
 				AA5101022FD5100100AA5102 /* HomeTodayCard.swift */,
 				FAC100272FD6000100C10027 /* HomeToolsCard.swift */,
 				FAC1A0062FD6000100C1A006 /* HomeHadithOfTheDayCard.swift */,
+				4177F02E0F804CD4BD083ADA /* HadithImageCard.swift */,
+				0C7C9766F4AF43F09BB1F790 /* HadithImageRenderer.swift */,
 				FAC1A0042FD6000100C1A004 /* HomeContinueReadingCard.swift */,
 				FAC1A0022FD6000100C1A002 /* HomeAthkarNowStrip.swift */,
 				F8EA20022FD4200100EA2002 /* HomeHeroHeader.swift */,
@@ -3648,6 +3654,8 @@
 				AA5101012FD5100100AA5101 /* HomeTodayCard.swift in Sources */,
 				FAC100172FD6000100C10017 /* HomeToolsCard.swift in Sources */,
 				FAC1A0052FD6000100C1A005 /* HomeHadithOfTheDayCard.swift in Sources */,
+				DABC9647078A492AAADE003B /* HadithImageCard.swift in Sources */,
+				86ADCDB2A2CE4DA6B78C3493 /* HadithImageRenderer.swift in Sources */,
 				FAC1A0032FD6000100C1A003 /* HomeContinueReadingCard.swift in Sources */,
 				FAC1A0012FD6000100C1A001 /* HomeAthkarNowStrip.swift in Sources */,
 				F8EA20012FD4200100EA2001 /* HomeHeroHeader.swift in Sources */,

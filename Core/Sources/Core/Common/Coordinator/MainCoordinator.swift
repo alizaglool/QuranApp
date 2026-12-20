@@ -28,13 +28,14 @@ public extension MainCoordinator {
     
     func coordinateToView(_ view: some View) {
         let manager = LocalizationManager.shared
-        
+
         let hostedView = view
             .environmentObject(manager)
             .environment(\.layoutDirection, manager.currentLanguage.direction)
-        
+
         let hostingController = UIHostingController(rootView: hostedView)
         navigationController.pushViewController(hostingController, animated: true)
+        navigationController.interactivePopGestureRecognizer?.isEnabled = true
     }
     
     func coordinateBack() {
