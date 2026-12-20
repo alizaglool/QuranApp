@@ -132,14 +132,6 @@ struct PrayerTimeChip: View {
             .customForeground(prayer.isPrayed ? .primary : .onSurfaceVariant)
             .frame(width: 26, height: 26)
             .background(Circle().fill(medallionBackground))
-            .overlay(alignment: .bottomTrailing) {
-                if prayer.isPrayed {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 10, weight: .bold))
-                        .symbolRenderingMode(.palette)
-                        .foregroundStyle(ColorStyle.primary.color, chipBackground)
-                }
-            }
             .padding(.bottom, 1)
     }
 
