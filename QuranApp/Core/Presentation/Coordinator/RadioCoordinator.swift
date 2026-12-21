@@ -15,6 +15,7 @@ protocol RadioCoordinating: AnyObject {
     func start()
     func coordinateToLiveChannel(_ station: RadioStation, title: String)
     func coordinateToEgyptianRadio()
+    func coordinateToReciterSurahs(reciter: ReciterInfo)
     func coordinateBack()
 }
 
@@ -30,9 +31,18 @@ class RadioCoordinator: MainCoordinator, RadioCoordinating {
         self.tabBarController = tabBarController
     }
 
+    private lazy var recitationsCoordinator = RecitationsCoordinator(
+        navigationController: navigationController,
+        tabBarController: tabBarController
+    )
+
     func start() {
-        let view = RadioStationsView(coordinator: self)
+        let view = ListenView(coordinator: self)
         coordinateToView(view)
+    }
+
+    func coordinateToReciterSurahs(reciter: ReciterInfo) {
+        recitationsCoordinator.coordinateToReciterSurahs(reciter: reciter)
     }
 
     func coordinateToLiveChannel(_ station: RadioStation, title: String) {

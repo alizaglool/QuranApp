@@ -309,6 +309,16 @@ enum AppLocalizedKeys: String {
     case radioSectionStations
     case radioSectionDownloaded
     case radioNeedsConnection
+    case listenLiveRadios
+    case listenFavorites
+    case listenRecitersCount
+    case listenFilterAll
+    case listenFilterRecent
+    case listenFilterDownloaded
+    case listenNoFavorites
+    case listenNoFavoritesHint
+    case listenBrowseReciters
+    case listenStationsCount
 
     // MARK: - Recitations
     case recitationsSubtitle

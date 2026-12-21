@@ -309,6 +309,16 @@
 "radioSectionStations" = "Stations";
 "radioSectionDownloaded" = "Downloaded";
 "radioNeedsConnection" = "Needs a connection";
+"listenLiveRadios" = "Live Radios";
+"listenFavorites" = "Favorites";
+"listenRecitersCount" = "reciters";
+"listenFilterAll" = "All";
+"listenFilterRecent" = "Recently Played";
+"listenFilterDownloaded" = "Downloaded";
+"listenNoFavorites" = "No favorites yet";
+"listenNoFavoritesHint" = "Browse reciters to add your favorites";
+"listenBrowseReciters" = "Browse Reciters";
+"listenStationsCount" = "stations";
 
 // MARK: - Home Hero
 "homeHeroTitle" = "Wird";

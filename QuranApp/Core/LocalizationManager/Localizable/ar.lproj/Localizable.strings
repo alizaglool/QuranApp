@@ -309,6 +309,16 @@
 "radioSectionStations" = "الإذاعات";
 "radioSectionDownloaded" = "تلاواتي المحمّلة";
 "radioNeedsConnection" = "يحتاج إلى اتصال";
+"listenLiveRadios" = "البث المباشر";
+"listenFavorites" = "المفضلة";
+"listenRecitersCount" = "قارئ";
+"listenFilterAll" = "الكل";
+"listenFilterRecent" = "الأخيرة";
+"listenFilterDownloaded" = "المحملة";
+"listenNoFavorites" = "لا توجد مفضلة بعد";
+"listenNoFavoritesHint" = "تصفّح القراء لإضافة مفضلاتك";
+"listenBrowseReciters" = "تصفّح القراء";
+"listenStationsCount" = "محطة";
 
 // MARK: - Home Hero
 "homeHeroTitle" = "وِرد";

@@ -131,7 +131,7 @@ extension TabBarController {
             navigationController: navigationController,
             tabBarController: self
         )
-        let view = RadioStationsView(coordinator: coordinator)
+        let view = ListenView(coordinator: coordinator)
         let viewController = UIHostingController(
             rootView: view
                 .environmentObject(LocalizationManager.shared)

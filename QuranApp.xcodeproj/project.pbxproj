@@ -195,6 +195,7 @@
 		F8DB00062FD3000100DB1006 /* OfflineRadioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA00062FD3000100DA1006 /* OfflineRadioService.swift */; };
 		F8DB00072FD3000100DB1007 /* RadioStationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA00072FD3000100DA1007 /* RadioStationsViewModel.swift */; };
 		F8DB00082FD3000100DB1008 /* RadioStationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA00082FD3000100DA1008 /* RadioStationsView.swift */; };
+		F8A100022FD9000100A11002 /* ListenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8A100012FD9000100A11001 /* ListenView.swift */; };
 		F8DB000A2FD3000100DB100A /* RadioStationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA000A2FD3000100DA100A /* RadioStationRow.swift */; };
 		F8DB000B2FD3000100DB100B /* RadioMiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA000B2FD3000100DA100B /* RadioMiniPlayer.swift */; };
 		F8DB000C2FD3000100DB100C /* RadioCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8DA000C2FD3000100DA100C /* RadioCoordinator.swift */; };
@@ -681,6 +682,7 @@
 		F8DA00062FD3000100DA1006 /* OfflineRadioService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OfflineRadioService.swift; sourceTree = "<group>"; };
 		F8DA00072FD3000100DA1007 /* RadioStationsViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioStationsViewModel.swift; sourceTree = "<group>"; };
 		F8DA00082FD3000100DA1008 /* RadioStationsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioStationsView.swift; sourceTree = "<group>"; };
+		F8A100012FD9000100A11001 /* ListenView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListenView.swift; sourceTree = "<group>"; };
 		F8DA000A2FD3000100DA100A /* RadioStationRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioStationRow.swift; sourceTree = "<group>"; };
 		F8DA000B2FD3000100DA100B /* RadioMiniPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioMiniPlayer.swift; sourceTree = "<group>"; };
 		F8DA000C2FD3000100DA100C /* RadioCoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioCoordinator.swift; sourceTree = "<group>"; };
@@ -1743,11 +1745,20 @@
 		F8DC00052FD3000100DC1005 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				F8A100032FD9000100A11003 /* Listen */,
 				F8DC00062FD3000100DC1006 /* Stations */,
 				F8DC000A2FD3000100DC100A /* LiveChannel */,
 				F8FB00032FD8000300FB3001 /* EgyptianRadio */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		F8A100032FD9000100A11003 /* Listen */ = {
+			isa = PBXGroup;
+			children = (
+				F8A100012FD9000100A11001 /* ListenView.swift */,
+			);
+			path = Listen;
 			sourceTree = "<group>";
 		};
 		F8DC00062FD3000100DC1006 /* Stations */ = {
@@ -3769,6 +3780,7 @@
 				F8DB00062FD3000100DB1006 /* OfflineRadioService.swift in Sources */,
 				F8DB00072FD3000100DB1007 /* RadioStationsViewModel.swift in Sources */,
 				F8DB00082FD3000100DB1008 /* RadioStationsView.swift in Sources */,
+				F8A100022FD9000100A11002 /* ListenView.swift in Sources */,
 				F8DB000A2FD3000100DB100A /* RadioStationRow.swift in Sources */,
 				F8DB000B2FD3000100DB100B /* RadioMiniPlayer.swift in Sources */,
 				F8DB000E2FD3000100DB100E /* LiveChannelCard.swift in Sources */,
