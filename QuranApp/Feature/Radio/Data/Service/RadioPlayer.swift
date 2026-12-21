@@ -40,11 +40,12 @@ final class RadioPlayer: NSObject, ObservableObject {
     private var didRetryCurrentStation = false
     private var wasPlayingBeforeDropout = false
     private var cancellables = Set<AnyCancellable>()
-    private var sessionConfigured = false
 
     private override init() {
         super.init()
         observeReachability()
+        observeInterruptions()
+        observeRouteChanges()
     }
 
     var hasActiveStation: Bool { currentStation != nil }
@@ -278,11 +279,78 @@ final class RadioPlayer: NSObject, ObservableObject {
 
     private func activateSession() {
         let session = AVAudioSession.sharedInstance()
-        if !sessionConfigured {
-            try? session.setCategory(.playback, mode: .default)
-            sessionConfigured = true
-        }
+        try? session.setCategory(.playback, mode: .default, options: [.allowBluetooth, .allowBluetoothA2DP])
         try? session.setActive(true)
+    }
+
+    // MARK: - Interruptions
+
+    private func observeInterruptions() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleInterruption(_:)),
+            name: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance()
+        )
+    }
+
+    @objc private func handleInterruption(_ notification: Notification) {
+        guard
+            let info = notification.userInfo,
+            let typeValue = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+            let type = AVAudioSession.InterruptionType(rawValue: typeValue)
+        else { return }
+
+        Task { @MainActor in
+            switch type {
+            case .began:
+                if self.isPlaying || self.isLoading {
+                    self.wasPlayingBeforeDropout = true
+                    self.teardownPlayer()
+                    self.isPlaying = false
+                    self.isLoading = false
+                }
+            case .ended:
+                let optionsValue = (info[AVAudioSessionInterruptionOptionKey] as? UInt) ?? 0
+                let options = AVAudioSession.InterruptionOptions(rawValue: optionsValue)
+                if options.contains(.shouldResume), self.wasPlayingBeforeDropout, let station = self.currentStation {
+                    self.wasPlayingBeforeDropout = false
+                    self.didRetryCurrentStation = false
+                    self.play(station: station, title: self.currentTitle)
+                }
+            @unknown default:
+                break
+            }
+        }
+    }
+
+    // MARK: - Route Changes
+
+    private func observeRouteChanges() {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleRouteChange(_:)),
+            name: AVAudioSession.routeChangeNotification,
+            object: AVAudioSession.sharedInstance()
+        )
+    }
+
+    @objc private func handleRouteChange(_ notification: Notification) {
+        guard
+            let info = notification.userInfo,
+            let reasonValue = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
+            let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue)
+        else { return }
+
+        Task { @MainActor in
+            switch reason {
+            case .oldDeviceUnavailable:
+                self.isPlaying = false
+                self.updateNowPlaying()
+            default:
+                break
+            }
+        }
     }
 
     // MARK: - AudioEngine Bridge
@@ -294,6 +362,7 @@ final class RadioPlayer: NSObject, ObservableObject {
         engine.radioRemotePause = { [weak self] in self?.pause() }
         engine.radioStop = { [weak self] in self?.stop() }
         engine.stop()
+        AudioEngine.library.stop()
 
         let center = MPRemoteCommandCenter.shared()
         center.nextTrackCommand.isEnabled = false
