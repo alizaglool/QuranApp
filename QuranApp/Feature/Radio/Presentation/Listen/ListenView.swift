@@ -21,7 +21,6 @@ struct ListenView: View {
     @State private var selectedTab      = 0
     @State private var reciters: [ReciterInfo] = []
     @State private var searchText       = ""
-    @State private var searchExpanded   = false
     @State private var reciterFilter    = 0
 
     private let tabTitles = [
@@ -39,14 +38,12 @@ struct ListenView: View {
             VStack(spacing: 0) {
                 segmentedControl
                     .padding(.top, 10)
-                searchRow
                 tabContent
                 players
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .customBackground(.background)
             .animation(.easeInOut(duration: 0.2), value: selectedTab)
-            .animation(.easeInOut(duration: 0.2), value: searchExpanded)
         }
         .sheet(isPresented: $radioVM.showReciterLibrary) {
             NavigationStack {
@@ -97,35 +94,6 @@ private extension ListenView {
         .padding(.horizontal, .big)
     }
 
-    var searchRow: some View {
-        HStack(spacing: 10) {
-            Button {
-                withAnimation { searchExpanded.toggle() }
-                if !searchExpanded { searchText = "" }
-            } label: {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(ColorStyle.onSurfaceVariant.color)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Color.surfaceContainerHigh))
-            }
-            .buttonStyle(.plain)
-
-            if searchExpanded {
-                TextField(AppLocalizedKeys.search.value, text: $searchText)
-                    .font(.system(size: 15))
-                    .customForeground(.onSurface)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(Color.surfaceContainerHigh))
-                    .transition(.move(edge: .leading).combined(with: .opacity))
-            }
-        }
-        .padding(.horizontal, .big)
-        .padding(.top, 14)
-        .padding(.bottom, 6)
-    }
-
     @ViewBuilder
     var tabContent: some View {
         switch selectedTab {
@@ -143,6 +111,10 @@ private extension ListenView {
     var recitersTab: some View {
         NoIndicatorsScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                reciterSearchField
+                    .padding(.top, 14)
+                    .padding(.bottom, 10)
+
                 filterChips
                     .padding(.bottom, 12)
 
@@ -159,16 +131,31 @@ private extension ListenView {
         }
     }
 
+    var reciterSearchField: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 15))
+                .foregroundColor(ColorStyle.onSurfaceVariant.color)
+            TextField(AppLocalizedKeys.search.value, text: $searchText)
+                .font(.system(size: 15))
+                .customForeground(.onSurface)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.surfaceContainerHigh))
+        .padding(.horizontal, .big)
+    }
+
     var filterChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 filterChip(AppLocalizedKeys.listenFilterAll.value, index: 0)
                 filterChip(AppLocalizedKeys.listenFilterRecent.value, index: 1)
                 filterChip(AppLocalizedKeys.listenFilterDownloaded.value, index: 2)
+                filterChip(AppLocalizedKeys.listenFilterAyahTimings.value, index: 3)
             }
             .padding(.horizontal, .big)
         }
-        .padding(.top, 4)
     }
 
     func filterChip(_ title: String, index: Int) -> some View {
@@ -179,18 +166,16 @@ private extension ListenView {
                 .font(.system(size: 13, weight: reciterFilter == index ? .semibold : .regular))
                 .foregroundColor(
                     reciterFilter == index
-                        ? (index == 0 ? Color.black : ColorStyle.primary.color)
+                        ? .white
                         : ColorStyle.onSurfaceVariant.color
                 )
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background {
-                    if reciterFilter == index {
-                        Capsule().fill(index == 0 ? ColorStyle.primary.color : ColorStyle.primary.color.opacity(0.15))
-                    } else {
-                        Capsule().fill(Color.surfaceContainerHigh)
-                    }
-                }
+                .background(
+                    reciterFilter == index
+                        ? AnyView(Capsule().fill(ColorStyle.primary.color))
+                        : AnyView(Capsule().fill(Color.surfaceContainerHigh))
+                )
         }
         .buttonStyle(.plain)
     }
@@ -198,9 +183,14 @@ private extension ListenView {
     var filteredReciters: [ReciterInfo] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         var list = reciters
-        if reciterFilter == 2 {
+        switch reciterFilter {
+        case 2:
             let downloadedSlugs = Set(offline.stations.map { $0.reciterSlug })
             list = list.filter { downloadedSlugs.contains($0.id) }
+        case 3:
+            list = list.filter { $0.hasAyahTimings }
+        default:
+            break
         }
         guard !query.isEmpty else { return list }
         return list.filter {

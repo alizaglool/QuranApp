@@ -38,6 +38,7 @@ struct RemoteReciter: Decodable {
     let sizeMB: Int
     let bundledIds: [String]?
     let radioIds: [Int]?
+    let hasAyahTimings: Bool?
 }
 
 // MARK: - Mapping
@@ -53,7 +54,8 @@ extension RemoteReciter {
             sizeMB: sizeMB,
             mp3quranId: mp3quranId,
             radioIds: radioIds ?? [],
-            imageURL: url
+            imageURL: url,
+            hasAyahTimings: hasAyahTimings ?? false
         )
     }
 }

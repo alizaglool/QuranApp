@@ -62,9 +62,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1667,
       "bundledIds": [],
-      "radioIds": [
-        79
-      ]
+      "radioIds": [79],
+      "hasAyahTimings": true
     },
     {
       "name": "Abdurrahmaan As-Sudais",
@@ -76,9 +75,8 @@
       "bitrateKbps": 192,
       "sizeMB": 1754,
       "bundledIds": [],
-      "radioIds": [
-        33
-      ]
+      "radioIds": [33],
+      "hasAyahTimings": true
     },
     {
       "name": "Saood ash-Shuraym",
@@ -90,9 +88,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1025,
       "bundledIds": [],
-      "radioIds": [
-        18
-      ]
+      "radioIds": [18],
+      "hasAyahTimings": true
     },
     {
       "name": "Maher Al-Muaiqly",
@@ -104,9 +101,8 @@
       "bitrateKbps": 64,
       "sizeMB": 613,
       "bundledIds": [],
-      "radioIds": [
-        63
-      ]
+      "radioIds": [63],
+      "hasAyahTimings": true
     },
     {
       "name": "Yasser Ad-Dussary",
@@ -118,9 +114,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1459,
       "bundledIds": [],
-      "radioIds": [
-        58
-      ]
+      "radioIds": [58],
+      "hasAyahTimings": true
     },
     {
       "name": "Nasser Al-Qatami",
@@ -132,9 +127,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1132,
       "bundledIds": [],
-      "radioIds": [
-        53
-      ]
+      "radioIds": [53],
+      "hasAyahTimings": true
     },
     {
       "name": "Muhammad Jibreel",
@@ -146,7 +140,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1464,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": true
     },
     {
       "name": "Abu Bakr Ash-Shaatree",
@@ -158,9 +153,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1454,
       "bundledIds": [],
-      "radioIds": [
-        2
-      ]
+      "radioIds": [2],
+      "hasAyahTimings": true
     },
     {
       "name": "Abdul Basit (Murattal)",
@@ -172,12 +166,8 @@
       "bitrateKbps": 192,
       "sizeMB": 2692,
       "bundledIds": [],
-      "radioIds": [
-        30,
-        31,
-        32,
-        109039
-      ]
+      "radioIds": [30, 31, 32, 109039],
+      "hasAyahTimings": true
     },
     {
       "name": "Mahmoud Khalil Al-Husary",
@@ -189,11 +179,8 @@
       "bitrateKbps": 128,
       "sizeMB": 2424,
       "bundledIds": [],
-      "radioIds": [
-        74,
-        75,
-        76
-      ]
+      "radioIds": [74, 75, 76],
+      "hasAyahTimings": true
     },
     {
       "name": "Al-Minshawi (Murattal)",
@@ -205,10 +192,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1617,
       "bundledIds": [],
-      "radioIds": [
-        69,
-        70
-      ]
+      "radioIds": [69, 70],
+      "hasAyahTimings": true
     },
     {
       "name": "Hani Rifai",
@@ -220,9 +205,8 @@
       "bitrateKbps": 192,
       "sizeMB": 2104,
       "bundledIds": [],
-      "radioIds": [
-        56
-      ]
+      "radioIds": [56],
+      "hasAyahTimings": true
     },
     {
       "name": "Abdullah Basfar",
@@ -234,7 +218,8 @@
       "bitrateKbps": 192,
       "sizeMB": 2557,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Ahmad Al-Ajamy",
@@ -246,9 +231,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1481,
       "bundledIds": [],
-      "radioIds": [
-        3
-      ]
+      "radioIds": [3],
+      "hasAyahTimings": true
     },
     {
       "name": "Ibrahim Al-Akhdar",
@@ -260,7 +244,8 @@
       "bitrateKbps": 32,
       "sizeMB": 480,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Ali Al-Huthaifi",
@@ -272,7 +257,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1714,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Sahl Yassin",
@@ -284,11 +270,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1408,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
-      "name": "Omar Al-Qazabri",
-      "nameAr": "عمر القزابري",
+      "name": "Omar Al-Qazabri (Warsh)",
+      "nameAr": "عمر القزابري (ورش)",
       "file": null,
       "url": null,
       "everyayahSlug": "Omar_Qazabri_warsh_128kbps",
@@ -296,7 +283,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1250,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Khalid Al-Qahtani",
@@ -308,7 +296,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1540,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Fares Abbad",
@@ -320,7 +309,8 @@
       "bitrateKbps": 64,
       "sizeMB": 710,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Salah Bukhatir",
@@ -332,7 +322,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1430,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Waleed Al-Dughaither",
@@ -344,7 +335,8 @@
       "bitrateKbps": 192,
       "sizeMB": 2100,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Tawfeeq As-Sayegh",
@@ -356,7 +348,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1320,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Al-Minshawi (Mujawwad)",
@@ -368,7 +361,8 @@
       "bitrateKbps": 128,
       "sizeMB": 2200,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": true
     },
     {
       "name": "Abdul Basit (Mujawwad)",
@@ -380,9 +374,8 @@
       "bitrateKbps": 128,
       "sizeMB": 2890,
       "bundledIds": [],
-      "radioIds": [
-        34
-      ]
+      "radioIds": [34],
+      "hasAyahTimings": true
     },
     {
       "name": "Mustafa Ismail",
@@ -394,7 +387,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1560,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": true
     },
     {
       "name": "Saad Al-Ghamdi",
@@ -406,9 +400,8 @@
       "bitrateKbps": 128,
       "sizeMB": 1310,
       "bundledIds": [],
-      "radioIds": [
-        16
-      ]
+      "radioIds": [16],
+      "hasAyahTimings": true
     },
     {
       "name": "Bandar Baleela",
@@ -420,7 +413,8 @@
       "bitrateKbps": 192,
       "sizeMB": 1980,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
       "name": "Al-Hussayni Al-Azazy",
@@ -432,10 +426,11 @@
       "bitrateKbps": 128,
       "sizeMB": 1150,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
     },
     {
-      "name": "Saud Ash-Shuraym (Murattal)",
+      "name": "Saud Ash-Shuraym (Tahajjud)",
       "nameAr": "سعود الشريم (تهجّد)",
       "file": null,
       "url": null,
@@ -444,7 +439,619 @@
       "bitrateKbps": 128,
       "sizeMB": 980,
       "bundledIds": [],
-      "radioIds": []
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Muhammad Al-Tablawi",
+      "nameAr": "محمد الطبلاوي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Tablawi_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1620,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": true
+    },
+    {
+      "name": "Muhammad Ayyoub",
+      "nameAr": "محمد أيوب",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Muhammad_Ayyoub_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1540,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": true
+    },
+    {
+      "name": "Al-Husary (Mujawwad)",
+      "nameAr": "محمود خليل الحصري (المجوّد)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Husary_Mujawwad_64kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 64,
+      "sizeMB": 1800,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": true
+    },
+    {
+      "name": "Nabil Ar-Rifai",
+      "nameAr": "نبيل الرفاعي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Nabil_Ar-Rifai_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1480,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Ali Jaber",
+      "nameAr": "علي جابر",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Ali_Jaber_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1550,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": true
+    },
+    {
+      "name": "Abdullah Al-Matrood",
+      "nameAr": "عبدالله الماجد",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdullah_Al_Matrood_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1430,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Muhsin Al-Qasim",
+      "nameAr": "محسن القاسم",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Muhsin_Al_Qasim_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2100,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdullah Al-Juhany",
+      "nameAr": "عبدالله الجهني",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdullah_Al-Juhany_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2200,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Hamad Sinan",
+      "nameAr": "حمد سنان",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Hamad_Sinan_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1900,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Muhammad Al-Luhaidan",
+      "nameAr": "محمد اللحيدان",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Muhammad_Al_Luhaidan_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1650,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Majed Al-Zamil",
+      "nameAr": "ماجد الزامل",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Majed_Al_Zamil_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1750,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Muhammad Raad Al-Kurdi",
+      "nameAr": "محمد رعد الكردي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Muhamed_Raad_Al-Kurdi_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1400,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdul Bari Mohamed",
+      "nameAr": "عبد الباري محمد",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "AbdulBari_Mohammed_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2000,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khalid Al-Khashti",
+      "nameAr": "خالد الخشتي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khalid_Al_Khashti_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2050,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Waleed Al-Shaate",
+      "nameAr": "وليد الشاطئ",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Waleed_Al_Shaate_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1980,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Arafat Al-Muhammadi",
+      "nameAr": "عرفات المحمدي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Arafat_Al-Muhammadi_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1360,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khaled Abdulkafi",
+      "nameAr": "خالد عبد الكافي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khaled_Abdulkafi_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1870,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khaled Al-Mukhallalati",
+      "nameAr": "خالد المخللاتي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khalifa_Al_Tunaiji_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1920,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Yasser Al-Qurashi",
+      "nameAr": "ياسر القرشي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Yaser_Qureshi_40kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 40,
+      "sizeMB": 460,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Zaki Daghistani",
+      "nameAr": "زكي داغستاني",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Zaki_Daghistani_32kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 32,
+      "sizeMB": 380,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Sudais and Shuraym",
+      "nameAr": "السديس والشريم",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Sudais_and_Shuraim_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1900,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khalifa Al-Tunaiji",
+      "nameAr": "خليفة الطنيجي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khalefa_Al_Tunaiji_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1980,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Yassine Al-Jazairi",
+      "nameAr": "ياسين الجزائري",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Yassine_Al-Jazairi_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Hazza Al-Balushi",
+      "nameAr": "هزاع البلوشي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Hazza_Al-Balushi_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1850,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Muhmmad Hassan",
+      "nameAr": "محمد حسان",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Muhammad_Hassan_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1750,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Salah Al-Budair",
+      "nameAr": "صلاح البدير",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Salah_AlBudair_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2000,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khaled Al-Ghamdi",
+      "nameAr": "خالد الغامدي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khaled_Alghemdi_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2100,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdulah Al-Ghamdi",
+      "nameAr": "عبدالله الغامدي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdullah_Al_Ghamdi_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1650,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Faisal Al-Shaybani",
+      "nameAr": "فيصل الشيباني",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Faisal_Bin_Khalid_Al-Shaybani_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1900,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Hassan Al-Dossary",
+      "nameAr": "حسن الدوسري",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Hassan_Al_Dossary_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2050,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Nasir Al-Qutami",
+      "nameAr": "ناصر القطامي (تهجّد)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Nasser_Alqatami_64kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 64,
+      "sizeMB": 740,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Mazhar Khalil",
+      "nameAr": "مظهر خليل",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Mazhar_Khalil_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1380,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Mohammed Ibrahim Al-Jibreen",
+      "nameAr": "محمد إبراهيم الجبرين",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Ibrahim_Jibreen_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1450,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdurrahman Al-Ausy",
+      "nameAr": "عبدالرحمن العوسي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdurrahman_Al-Ausy_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1550,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Shaykh Sudais (Taraweeh)",
+      "nameAr": "السديس (تراويح)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Sudais_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1800,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Saud Al-Shuraim (High Quality)",
+      "nameAr": "سعود الشريم (جودة عالية)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Saud_Al-Shuraim_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2100,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Maher Al-Muaiqly (High Quality)",
+      "nameAr": "ماهر المعيقلي (جودة عالية)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Maher_AlMuaiqly_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1540,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Mohammed Al-Mohaisany",
+      "nameAr": "محمد المحيسني",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Mohammed_Al-Mohaisany_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1980,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdulaziz Al-Ahmad",
+      "nameAr": "عبدالعزيز الأحمد",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdulaziz_Al-Ahmad_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2000,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Nouri Al-Khalifa",
+      "nameAr": "نوري الخليفة",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Nouri_Al-Khalifa_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1420,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Omar Hisham Al-Arabi",
+      "nameAr": "عمر هشام العربي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Omar_Hisham_Al_Arabi_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2200,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Tariq Mohammed Al-Maarri",
+      "nameAr": "طارق محمد المعرّي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Tariq_Mohammed_Al-Maarri_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1860,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Salim Bahanan",
+      "nameAr": "سالم بهنان",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Salim_Bahanan_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1550,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Jamal Shakar",
+      "nameAr": "جمال شاكر",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Jamal_Shakar_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1350,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Badr Mubarak",
+      "nameAr": "بدر مبارك",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Badr_Mubarak_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 1900,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Khaled Al-Qahtani (High Quality)",
+      "nameAr": "خالد القحطاني (جودة عالية)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Khalid_Qahtani_192kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 192,
+      "sizeMB": 2200,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
+    },
+    {
+      "name": "Abdurrahmaan As-Sudais (Low)",
+      "nameAr": "عبدالرحمن السديس (مضغوط)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Abdurrahmaan_As-Sudais_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false
     }
   ]
 }

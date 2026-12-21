@@ -315,6 +315,7 @@
 "listenFilterAll" = "الكل";
 "listenFilterRecent" = "الأخيرة";
 "listenFilterDownloaded" = "المحملة";
+"listenFilterAyahTimings" = "توقيتات الآيات";
 "listenNoFavorites" = "لا توجد مفضلة بعد";
 "listenNoFavoritesHint" = "تصفّح القراء لإضافة مفضلاتك";
 "listenBrowseReciters" = "تصفّح القراء";

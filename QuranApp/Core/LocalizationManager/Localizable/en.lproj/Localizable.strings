@@ -315,6 +315,7 @@
 "listenFilterAll" = "All";
 "listenFilterRecent" = "Recently Played";
 "listenFilterDownloaded" = "Downloaded";
+"listenFilterAyahTimings" = "Ayah Timings";
 "listenNoFavorites" = "No favorites yet";
 "listenNoFavoritesHint" = "Browse reciters to add your favorites";
 "listenBrowseReciters" = "Browse Reciters";

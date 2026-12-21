@@ -315,6 +315,7 @@ enum AppLocalizedKeys: String {
     case listenFilterAll
     case listenFilterRecent
     case listenFilterDownloaded
+    case listenFilterAyahTimings
     case listenNoFavorites
     case listenNoFavoritesHint
     case listenBrowseReciters

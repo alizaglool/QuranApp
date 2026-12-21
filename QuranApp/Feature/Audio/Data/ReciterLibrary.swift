@@ -14,6 +14,7 @@ struct ReciterInfo: Identifiable, Hashable, Codable {
     let mp3quranId: Int?
     let radioIds: [Int]
     let imageURL: String?
+    var hasAyahTimings: Bool = false
 
     var estimatedSizeMB: Int { sizeMB }
 }
