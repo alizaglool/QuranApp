@@ -54,6 +54,8 @@ final class HomeViewModel: MainViewModel {
     @Published var dateLine: String = ""
     @Published var hadithArabic: String = ""
     @Published var hadithReference: String = ""
+    private var dailyHadithBook: HadithBook?
+    private var dailyHadithEntry: HadithEntry?
     @Published var hijriDate: String = ""
     @Published var gregorianDate: String = ""
     @Published var loadingState: LoadingState = .loading
@@ -442,6 +444,8 @@ extension HomeViewModel {
         let hadith = DailyHadithService.hadithForToday()
         hadithArabic = hadith.arabicText
         hadithReference = hadith.reference
+        dailyHadithBook = hadith.book
+        dailyHadithEntry = hadith.entry
     }
 
     var hadithOfTheDayTitle: String { AppLocalizedKeys.hadith.value }
@@ -467,7 +471,11 @@ extension HomeViewModel {
     }
 
     func onHadithCardTapped() {
-        coordinator.coordinateToHadith()
+        if let book = dailyHadithBook, let entry = dailyHadithEntry {
+            coordinator.coordinateToHadithEntry(book: book, entry: entry)
+        } else {
+            coordinator.coordinateToHadith()
+        }
     }
 
     @MainActor

@@ -16,6 +16,7 @@ protocol HomeCoordinating: AnyObject {
     func coordinateToQuran(startPage: Int?)
     func coordinateToAdhkar()
     func coordinateToHadith()
+    func coordinateToHadithEntry(book: HadithBook, entry: HadithEntry)
     func coordinateToLessons()
     func coordinateToRadio()
     func coordinateToRecitations()
@@ -49,6 +50,11 @@ class HomeCoordinator: MainCoordinator, HomeCoordinating {
     )
 
     private lazy var adhkarCoordinator = AdhkarCoordinator(
+        navigationController: navigationController,
+        tabBarController: tabBarController
+    )
+
+    private lazy var hadithCoordinator = HadithCoordinator(
         navigationController: navigationController,
         tabBarController: tabBarController
     )
@@ -135,6 +141,20 @@ class HomeCoordinator: MainCoordinator, HomeCoordinating {
 
     func coordinateToHadith() {
         tabBarController.selectedTabItem = TabBarItem.hadith
+    }
+
+    func coordinateToHadithEntry(book: HadithBook, entry: HadithEntry) {
+        let db = HadithDatabaseService.shared
+        let chapters = db.fetchChapters(bookId: book.id)
+        guard let chapter = chapters.first(where: { $0.id == entry.chapterId }) else {
+            coordinateToHadith()
+            return
+        }
+        let hadiths = db.fetchHadiths(bookId: book.id, chapterId: chapter.id)
+        let startIndex = hadiths.firstIndex(where: { $0.id == entry.id }) ?? 0
+        hadithCoordinator.coordinateToChapters(book: book)
+        hadithCoordinator.coordinateToReading(hadiths: hadiths, startIndex: startIndex,
+                                              book: book, chapter: chapter, chapters: chapters)
     }
 
     func coordinateToLessons() {

@@ -9,6 +9,8 @@ import Core
 struct DailyHadith {
     let arabicText: String
     let reference: String
+    var book: HadithBook? = nil
+    var entry: HadithEntry? = nil
 }
 
 enum DailyHadithService {
@@ -30,7 +32,9 @@ enum DailyHadithService {
                    !entry.arabicText.isEmpty {
                     return DailyHadith(
                         arabicText: entry.arabicText,
-                        reference: "\(book.titleAr) \(entry.number)"
+                        reference: "\(book.titleAr) \(entry.number)",
+                        book: book,
+                        entry: entry
                     )
                 }
             }
