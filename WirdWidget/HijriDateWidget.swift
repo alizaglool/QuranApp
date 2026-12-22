@@ -55,13 +55,15 @@ private extension HijriDateWidgetView {
     var smallContent: some View {
         VStack(alignment: .leading, spacing: 0) {
             Image(systemName: "moon.stars.fill")
-                .font(.system(size: 13, weight: .medium))
+                .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(PrayerWidgetPalette.accent)
+                .padding(6)
+                .background(Circle().fill(PrayerWidgetPalette.highlight))
 
-            Spacer(minLength: 4)
+            Spacer(minLength: 6)
 
             Text(entry.hijriDateText)
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(size: 18, weight: .bold))
                 .foregroundStyle(PrayerWidgetPalette.title)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)

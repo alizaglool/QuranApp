@@ -82,24 +82,25 @@ private extension PrayerScheduleWidgetView {
     }
 
     func row(_ slot: PrayerWidgetSlot) -> some View {
+        let next = isNext(slot)
+        let past = isPast(slot)
+
         HStack(spacing: 8) {
             Image(systemName: slot.iconName)
                 .font(.system(size: isLarge ? 13 : 11, weight: .regular))
-                .foregroundStyle(isNext(slot) ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption)
+                .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
                 .frame(width: isLarge ? 18 : 15)
 
             Text(slot.title)
-                .font(.system(size: isLarge ? 15 : 12,
-                              weight: isNext(slot) ? .semibold : .regular))
-                .foregroundStyle(PrayerWidgetPalette.title)
+                .font(.system(size: isLarge ? 15 : 12, weight: next ? .semibold : .regular))
+                .foregroundStyle(past ? PrayerWidgetPalette.caption : PrayerWidgetPalette.title)
                 .lineLimit(1)
 
             Spacer(minLength: 6)
 
             Text(slot.timeText)
-                .font(.system(size: isLarge ? 15 : 12,
-                              weight: isNext(slot) ? .semibold : .regular))
-                .foregroundStyle(isNext(slot) ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption)
+                .font(.system(size: isLarge ? 15 : 12, weight: next ? .semibold : .regular).monospacedDigit())
+                .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
                 .lineLimit(1)
         }
         .padding(.horizontal, isLarge ? 10 : 7)
@@ -112,8 +113,15 @@ private extension PrayerScheduleWidgetView {
     @ViewBuilder
     func rowBackground(_ slot: PrayerWidgetSlot) -> some View {
         if isNext(slot) {
-            RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(PrayerWidgetPalette.highlight)
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(PrayerWidgetPalette.highlight)
+                RoundedRectangle(cornerRadius: 2, style: .continuous)
+                    .fill(PrayerWidgetPalette.accent)
+                    .frame(width: 3)
+                    .padding(.vertical, 4)
+                    .padding(.leading, 1)
+            }
         } else {
             Color.clear
         }
@@ -121,5 +129,9 @@ private extension PrayerScheduleWidgetView {
 
     func isNext(_ slot: PrayerWidgetSlot) -> Bool {
         slot.id == entry.nextSlot?.id
+    }
+
+    func isPast(_ slot: PrayerWidgetSlot) -> Bool {
+        slot.date < entry.date
     }
 }

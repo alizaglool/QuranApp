@@ -69,20 +69,20 @@ private extension NextPrayerWidgetView {
         VStack(alignment: .leading, spacing: 0) {
             header(slot)
 
-            Spacer(minLength: 2)
+            Spacer(minLength: 4)
 
             Text(slot.title)
-                .font(.system(size: 20, weight: .semibold))
+                .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(PrayerWidgetPalette.title)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
             Text(slot.timeText)
-                .font(.system(size: 15, weight: .medium))
+                .font(.system(size: 16, weight: .medium).monospacedDigit())
                 .foregroundStyle(PrayerWidgetPalette.accent)
                 .lineLimit(1)
 
-            Spacer(minLength: 2)
+            Spacer(minLength: 6)
 
             countdown
         }
@@ -92,11 +92,11 @@ private extension NextPrayerWidgetView {
     }
 
     func mediumContent(_ slot: PrayerWidgetSlot) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
                 header(slot)
 
-                Spacer(minLength: 2)
+                Spacer(minLength: 4)
 
                 Text(slot.title)
                     .font(.system(size: 24, weight: .semibold))
@@ -105,15 +105,21 @@ private extension NextPrayerWidgetView {
                     .minimumScaleFactor(0.7)
 
                 Text(slot.timeText)
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: 17, weight: .medium).monospacedDigit())
                     .foregroundStyle(PrayerWidgetPalette.accent)
                     .lineLimit(1)
 
-                Spacer(minLength: 2)
+                Spacer(minLength: 6)
 
                 countdown
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+
+            Rectangle()
+                .fill(PrayerWidgetPalette.separator)
+                .frame(width: 1)
+                .padding(.vertical, 2)
+                .padding(.horizontal, 12)
 
             upcomingColumn
         }
@@ -186,10 +192,12 @@ private extension NextPrayerWidgetView {
 
     var countdown: some View {
         Text(entry.remainingText)
-            .font(.system(size: 12, weight: .medium))
-            .foregroundStyle(PrayerWidgetPalette.caption)
+            .font(.system(size: 11, weight: .semibold).monospacedDigit())
+            .foregroundStyle(PrayerWidgetPalette.accent)
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(Capsule().fill(PrayerWidgetPalette.highlight))
     }
 
     var upcomingColumn: some View {

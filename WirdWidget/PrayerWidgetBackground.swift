@@ -19,13 +19,13 @@ extension View {
             containerBackground(for: .widget) { Color.clear }
         default:
             containerBackground(for: .widget) {
-                Rectangle()
-                    .fill(.fill.tertiary)
-                    .overlay(
-                        LinearGradient(colors: [PrayerWidgetPalette.accent.opacity(0.16), .clear],
-                                       startPoint: .topLeading,
-                                       endPoint: .bottomTrailing)
-                    )
+                ZStack {
+                    Rectangle().fill(.fill.tertiary)
+                    RadialGradient(colors: [PrayerWidgetPalette.accent.opacity(0.22), .clear],
+                                   center: .topLeading,
+                                   startRadius: 0,
+                                   endRadius: 170)
+                }
             }
         }
     }
