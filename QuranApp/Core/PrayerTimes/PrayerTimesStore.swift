@@ -599,60 +599,20 @@ private extension PrayerNotificationManager {
 
     func draft(for entry: PrayerNotificationScheduleEntry,
                soundFileName: String?) -> LocalNotificationRequestDraft {
-        let content = PrayerNotificationContentCatalog.content(dayKey: entry.dayKey,
-                                                              slot: entry.slot,
-                                                              kind: entry.kind)
+        let pair = PrayerNotificationTitleCatalog.localizedPair(slot: entry.slot,
+                                                                kind: entry.kind,
+                                                                dayKey: entry.dayKey,
+                                                                isArabic: isArabic)
 
         return LocalNotificationRequestDraft(identifier: entry.identifier,
-                                             title: title(for: entry),
-                                             body: body(for: entry, content: content),
+                                             title: pair.title,
+                                             body: pair.description,
                                              soundFileName: soundFileName,
                                              dateComponents: entry.dateComponents)
     }
 
     func usesPrayerCallSound(entry: PrayerNotificationScheduleEntry) -> Bool {
         !entry.slot.isSupplemental && entry.kind != .iqamah
-    }
-
-    func title(for entry: PrayerNotificationScheduleEntry) -> String {
-        entry.kind == .iqamah ? iqamahTitle(for: entry.slot) : entry.slot.localizedName
-    }
-
-    func iqamahTitle(for slot: PrayerSlot) -> String {
-        String(format: AppLocalizedKeys.prayerNotificationIqamahTitleFormat.value, slot.localizedName)
-    }
-
-    func body(for entry: PrayerNotificationScheduleEntry,
-              content: PrayerNotificationContent?) -> String {
-        guard let content else { return fallbackBody(for: entry) }
-
-        return content.notificationBody
-    }
-
-    func fallbackBody(for entry: PrayerNotificationScheduleEntry) -> String {
-        if let supplemental = supplementalFallbackBody(for: entry.slot) { return supplemental }
-
-        let name = entry.slot.localizedName
-
-        switch entry.kind {
-        case .adhan:
-            return String(format: AppLocalizedKeys.prayerNotificationAdhanBodyFormat.value, name)
-        case .iqamah:
-            return String(format: AppLocalizedKeys.prayerNotificationIqamahBodyFormat.value, name)
-        case .reminder:
-            return String(format: AppLocalizedKeys.prayerNotificationReminderBodyFormat.value,
-                          name,
-                          localizedNumber(entry.leadMinutes))
-        }
-    }
-
-    func supplementalFallbackBody(for slot: PrayerSlot) -> String? {
-        switch slot {
-        case .sunrise: return AppLocalizedKeys.prayerNotificationSunriseBody.value
-        case .lastThirdOfNight: return AppLocalizedKeys.prayerNotificationLastThirdBody.value
-        case .surahAlKahf: return AppLocalizedKeys.prayerNotificationSurahAlKahfBody.value
-        default: return nil
-        }
     }
 
     func testNotificationDraft() -> LocalNotificationRequestDraft {

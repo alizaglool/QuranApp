@@ -64,6 +64,7 @@
 		ADDB01022F71800000AA0102 /* VerseImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDA01022F71800000AA0102 /* VerseImageRenderer.swift */; };
 		ADDB02112F71800000AA0211 /* PrayerNotificationContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDA02112F71800000AA0211 /* PrayerNotificationContent.swift */; };
 		ADDB02122F71800000AA0212 /* PrayerNotificationContentSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDA02122F71800000AA0212 /* PrayerNotificationContentSelector.swift */; };
+		ADDB02132F71800000AA0213 /* PrayerNotificationTitleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDA02132F71800000AA0213 /* PrayerNotificationTitleCatalog.swift */; };
 		ADFB00012F71800000AA0001 /* adhan_full_mecca_ali_mulla.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00012F71800000AA0001 /* adhan_full_mecca_ali_mulla.m4a */; };
 		ADFB00022F71800000AA0002 /* adhan_full_almadena_almonawra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00022F71800000AA0002 /* adhan_full_almadena_almonawra.m4a */; };
 		ADFB00032F71800000AA0003 /* adhan_full_azan_alquds.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00032F71800000AA0003 /* adhan_full_azan_alquds.m4a */; };
@@ -183,6 +184,7 @@
 		F8C1A0122FD2000100AA0012 /* SheikhChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C1A0112FD2000100AA0011 /* SheikhChannel.swift */; };
 		F8C1A0142FD2000100AA0014 /* sheikhs.json in Resources */ = {isa = PBXBuildFile; fileRef = F8C1A0132FD2000100AA0013 /* sheikhs.json */; };
 		F8C1A0222FD2000100AA0022 /* ReciterCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C1A0212FD2000100AA0021 /* ReciterCatalog.swift */; };
+		FA200003000000000000B001 /* AyahTimingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA200003000000000000A001 /* AyahTimingStore.swift */; };
 		F8C1A0242FD2000100AA0024 /* ReciterCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C1A0232FD2000100AA0023 /* ReciterCatalogService.swift */; };
 		F8C1A0262FD2000100AA0026 /* reciters.json in Resources */ = {isa = PBXBuildFile; fileRef = F8C1A0252FD2000100AA0025 /* reciters.json */; };
 		F8CF00022FD7000600EF2006 /* PrayerClockFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8CF00012FD7000600EF1006 /* PrayerClockFormatter.swift */; };
@@ -361,6 +363,7 @@
 		FA200001000000000000B007 /* HadithGlossSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA200001000000000000A007 /* HadithGlossSheet.swift */; };
 		FA200001000000000000B008 /* HadithNarratorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA200001000000000000A008 /* HadithNarratorSheet.swift */; };
 		FA200001000000000000B009 /* hadith_meta.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = FA200001000000000000A009 /* hadith_meta.sqlite */; };
+		FA200002000000000000B009 /* ayah_timings.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = FA200002000000000000A009 /* ayah_timings.sqlite */; };
 		FAAE260000000000000B0001 /* AthkarPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAE260000000000000A0001 /* AthkarPack.swift */; };
 		FAAE260000000000000B0002 /* AthkarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAE260000000000000A0002 /* AthkarItem.swift */; };
 		FAAE260000000000000B0003 /* AthkarArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAE260000000000000A0003 /* AthkarArchive.swift */; };
@@ -546,6 +549,7 @@
 		ADDA01022F71800000AA0102 /* VerseImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseImageRenderer.swift; sourceTree = "<group>"; };
 		ADDA02112F71800000AA0211 /* PrayerNotificationContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationContent.swift; sourceTree = "<group>"; };
 		ADDA02122F71800000AA0212 /* PrayerNotificationContentSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationContentSelector.swift; sourceTree = "<group>"; };
+		ADDA02132F71800000AA0213 /* PrayerNotificationTitleCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationTitleCatalog.swift; sourceTree = "<group>"; };
 		ADE70DA92B7F411787D771F8 /* VideoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoCardView.swift; sourceTree = "<group>"; };
 		ADFA00012F71800000AA0001 /* adhan_full_mecca_ali_mulla.m4a */ = {isa = PBXFileReference; lastKnownFileType = audio.m4a; path = adhan_full_mecca_ali_mulla.m4a; sourceTree = "<group>"; };
 		ADFA00022F71800000AA0002 /* adhan_full_almadena_almonawra.m4a */ = {isa = PBXFileReference; lastKnownFileType = audio.m4a; path = adhan_full_almadena_almonawra.m4a; sourceTree = "<group>"; };
@@ -670,6 +674,7 @@
 		F8C1A0112FD2000100AA0011 /* SheikhChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheikhChannel.swift; sourceTree = "<group>"; };
 		F8C1A0132FD2000100AA0013 /* sheikhs.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sheikhs.json; sourceTree = "<group>"; };
 		F8C1A0212FD2000100AA0021 /* ReciterCatalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReciterCatalog.swift; sourceTree = "<group>"; };
+		FA200003000000000000A001 /* AyahTimingStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AyahTimingStore.swift; sourceTree = "<group>"; };
 		F8C1A0232FD2000100AA0023 /* ReciterCatalogService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReciterCatalogService.swift; sourceTree = "<group>"; };
 		F8C1A0252FD2000100AA0025 /* reciters.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = reciters.json; sourceTree = "<group>"; };
 		F8CF00012FD7000600EF1006 /* PrayerClockFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerClockFormatter.swift; sourceTree = "<group>"; };
@@ -849,6 +854,7 @@
 		FA200001000000000000A007 /* HadithGlossSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithGlossSheet.swift; sourceTree = "<group>"; };
 		FA200001000000000000A008 /* HadithNarratorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HadithNarratorSheet.swift; sourceTree = "<group>"; };
 		FA200001000000000000A009 /* hadith_meta.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = hadith_meta.sqlite; sourceTree = "<group>"; };
+		FA200002000000000000A009 /* ayah_timings.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = ayah_timings.sqlite; sourceTree = "<group>"; };
 		FAAE260000000000000A0001 /* AthkarPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarPack.swift; sourceTree = "<group>"; };
 		FAAE260000000000000A0002 /* AthkarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarItem.swift; sourceTree = "<group>"; };
 		FAAE260000000000000A0003 /* AthkarArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarArchive.swift; sourceTree = "<group>"; };
@@ -987,6 +993,7 @@
 				79584A2647054BD4F800B003 /* ReciterLibrary.swift */,
 				F8C1A0212FD2000100AA0021 /* ReciterCatalog.swift */,
 				F8C1A0232FD2000100AA0023 /* ReciterCatalogService.swift */,
+				FA200003000000000000A001 /* AyahTimingStore.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -2373,6 +2380,7 @@
 				F88D4B8B2F75487F0025939D /* quran-images */,
 				F88DD90B2F753DDF0025939D /* quran_positioning.db */,
 				FA200001000000000000A009 /* hadith_meta.sqlite */,
+				FA200002000000000000A009 /* ayah_timings.sqlite */,
 				F8B8599C2FCCB0F3007666A5 /* Font */,
 				C88166C82DB662BC00EDECB8 /* Assets.xcassets */,
 				F8F71DDF2DEEF2DB00FA529D /* Colors.xcassets */,
@@ -2804,6 +2812,7 @@
 				ADDA00012F71800000AA0001 /* AdhanRecording.swift */,
 				ADDA00992F71800000AA0099 /* PrayerNotificationContentCatalog.swift */,
 				ADDA02122F71800000AA0212 /* PrayerNotificationContentSelector.swift */,
+				ADDA02132F71800000AA0213 /* PrayerNotificationTitleCatalog.swift */,
 				ADDA02112F71800000AA0211 /* PrayerNotificationContent.swift */,
 				ADDA00022F71800000AA0002 /* AdhanAudioFocus.swift */,
 				ADDA00072F71800000AA0007 /* DeviceFaceDownDetector.swift */,
@@ -3383,6 +3392,7 @@
 				F8B8599B2FCCB0E0007666A5 /* TheYearofHandicrafts-Regular.otf in Resources */,
 				F88DD90C2F753DDF0025939D /* quran_positioning.db in Resources */,
 				FA200001000000000000B009 /* hadith_meta.sqlite in Resources */,
+				FA200002000000000000B009 /* ayah_timings.sqlite in Resources */,
 				F8F71DE02DEEF2DB00FA529D /* Colors.xcassets in Resources */,
 				F8FB7F582E10A6C10051D1EA /* InfoPlist.strings in Resources */,
 				F843B1A62DF06337005F6CCC /* Localizable.strings in Resources */,
@@ -3600,6 +3610,7 @@
 				ADDB00012F71800000AA0001 /* AdhanRecording.swift in Sources */,
 				ADDB00992F71800000AA0099 /* PrayerNotificationContentCatalog.swift in Sources */,
 				ADDB02122F71800000AA0212 /* PrayerNotificationContentSelector.swift in Sources */,
+				ADDB02132F71800000AA0213 /* PrayerNotificationTitleCatalog.swift in Sources */,
 				ADDB02112F71800000AA0211 /* PrayerNotificationContent.swift in Sources */,
 				ADDB01012F71800000AA0101 /* VerseImageCard.swift in Sources */,
 				ADDB01022F71800000AA0102 /* VerseImageRenderer.swift in Sources */,
@@ -3772,6 +3783,7 @@
 				6C94842686446A51C0D3F65C /* ReciterLibrary.swift in Sources */,
 				F8C1A0222FD2000100AA0022 /* ReciterCatalog.swift in Sources */,
 				F8C1A0242FD2000100AA0024 /* ReciterCatalogService.swift in Sources */,
+				FA200003000000000000B001 /* AyahTimingStore.swift in Sources */,
 				F8DB00012FD3000100DB1001 /* RadioStation.swift in Sources */,
 				F8DB00022FD3000100DB1002 /* RadioCatalog.swift in Sources */,
 				F8DB00032FD3000100DB1003 /* RadioCatalogService.swift in Sources */,
