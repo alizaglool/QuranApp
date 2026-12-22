@@ -176,6 +176,17 @@ final class HadithDatabaseService {
 
     // MARK: - Hadiths
 
+    func fetchAllHadiths(bookId: Int) -> [HadithEntry] {
+        let capability = bookCapabilities(for: bookId)
+        let sql = """
+            SELECT \(capability.hadithColumns)
+            FROM Hadeths
+            WHERE Type = \(Self.hadithType)
+            ORDER BY AutoID
+            """
+        return rows(db: openDB(for: bookId), sql) { hadithEntry(from: $0) }
+    }
+
     func fetchHadiths(bookId: Int, chapterId: Int) -> [HadithEntry] {
         let capability = bookCapabilities(for: bookId)
         // The invented chapter stands for the whole book, so it has no parent

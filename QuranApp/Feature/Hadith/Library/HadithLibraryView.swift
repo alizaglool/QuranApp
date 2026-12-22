@@ -278,31 +278,27 @@ extension HadithLibraryView {
         switch state {
         case .notDownloaded:
             Button { viewModel.download(book) } label: {
-                ZStack {
-                    RoundedRectangle(cornerRadius: .cornerSm).fill(bg)
-                    RoundedRectangle(cornerRadius: .cornerSm).strokeBorder(stroke, lineWidth: 1)
-                    Image(systemName: "arrow.down")
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(icon)
-                }
-                .frame(width: 36, height: 36)
+                Image(systemName: "icloud.and.arrow.down")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundColor(icon)
+                    .frame(width: 36, height: 36)
             }
             .buttonStyle(.plain)
 
         case .downloading(let progress):
             Button { viewModel.cancelDownload(book) } label: {
                 ZStack {
-                    Circle().stroke(stroke.opacity(0.40), lineWidth: 2.5)
+                    Circle().stroke(stroke.opacity(0.35), lineWidth: 2)
                     Circle()
                         .trim(from: 0, to: CGFloat(progress))
-                        .stroke(Color.secondaryColor, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                        .stroke(Color.secondaryColor, style: StrokeStyle(lineWidth: 2, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                         .animation(.linear(duration: 0.15), value: progress)
                     Image(systemName: "xmark")
                         .font(.system(size: 9, weight: .bold))
                         .foregroundColor(icon)
                 }
-                .frame(width: 36, height: 36)
+                .frame(width: 32, height: 32)
             }
             .buttonStyle(.plain)
 
@@ -311,14 +307,10 @@ extension HadithLibraryView {
 
         case .failed:
             Button { viewModel.download(book) } label: {
-                ZStack {
-                    RoundedRectangle(cornerRadius: .cornerSm).fill(Color.red.opacity(0.10))
-                    RoundedRectangle(cornerRadius: .cornerSm).strokeBorder(Color.red.opacity(0.40), lineWidth: 1)
-                    Image(systemName: "arrow.clockwise")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(.red.opacity(0.80))
-                }
-                .frame(width: 36, height: 36)
+                Image(systemName: "arrow.clockwise.icloud")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundColor(.red.opacity(0.80))
+                    .frame(width: 36, height: 36)
             }
             .buttonStyle(.plain)
         }

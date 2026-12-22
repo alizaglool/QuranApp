@@ -121,7 +121,7 @@ extension AthkarAudioPromptViewModel {
 
         switch state {
         case .failed: return "exclamationmark.triangle"
-        default:      return "arrow.down.circle"
+        default:      return "icloud.and.arrow.down"
         }
     }
 

@@ -88,6 +88,7 @@ final class HomeViewModel: MainViewModel {
     private var didRequestReciterRefresh = false
     private var isLoadingFeaturedSheikhs = false
     private var isLoadingFeaturedReciters = false
+    private var lastReadTask: Task<Void, Never>?
 
     private static let log = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "com.Quran.wird",
@@ -400,6 +401,8 @@ extension HomeViewModel {
 extension HomeViewModel {
 
     private func loadLastRead() {
+        lastReadTask?.cancel()
+
         guard let progress = StorageManager.shared.getReadingProgress(),
               progress.lastReadDate != nil else {
             applyReadingStartState()
@@ -409,15 +412,18 @@ extension HomeViewModel {
         let page = progress.lastPage
         let isArabic = LocalizationManager.shared.currentLanguage == .Arabic
 
-        Task.detached(priority: .userInitiated) { [weak self] in
+        lastReadTask = Task.detached(priority: .userInitiated) { [weak self] in
+            guard !Task.isCancelled else { return }
             let database = QuranDatabase.shared
             let surahs = database.getSurahsForPage(page)
             let name = surahs.first.map { isArabic ? $0.arabicTitle : $0.englishTitle } ?? ""
             let juz = database.getJuz(forPage: page)
             let totalPages = database.totalPages
 
-            guard let self else { return }
-            await self.applyReadingProgressState(page: page, surahName: name, juz: juz, totalPages: totalPages)
+            guard !Task.isCancelled, let self else { return }
+            await MainActor.run {
+                self.applyReadingProgressState(page: page, surahName: name, juz: juz, totalPages: totalPages)
+            }
         }
     }
 

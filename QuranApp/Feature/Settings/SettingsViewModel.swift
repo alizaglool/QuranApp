@@ -247,23 +247,23 @@ private extension SettingsViewModel {
                                 subtitle: AppLocalizedKeys.settingsQuranPageSubtitle.value,
                                 iconName: "book.pages",
                                 iconAccent: .quickAccentQuran),
-                SettingsRowItem(id: "quranPacks",
-                                destination: .quranPacks,
-                                title: AppLocalizedKeys.quranDownloadsSettingsRow.value,
-                                subtitle: quranPacksSummary,
-                                iconName: "arrow.down.doc",
-                                iconAccent: .quickAccentAdhkar),
                 SettingsRowItem(id: "reciters",
                                 destination: .reciterLibrary,
                                 title: AppLocalizedKeys.reciters.value,
                                 subtitle: selectedReciterName,
-                                iconName: "waveform",
+                                iconName: "headphones",
                                 iconAccent: .quickAccentRecitations),
+                SettingsRowItem(id: "quranPacks",
+                                destination: .quranPacks,
+                                title: AppLocalizedKeys.quranDownloadsSettingsRow.value,
+                                subtitle: quranPacksSummary,
+                                iconName: "square.and.arrow.down",
+                                iconAccent: .quickAccentAdhkar),
                 SettingsRowItem(id: "downloads",
                                 destination: .downloads,
                                 title: AppLocalizedKeys.storageManagement.value,
                                 subtitle: downloadsSummary,
-                                iconName: "arrow.down.circle",
+                                iconName: "internaldrive",
                                 iconAccent: .quickAccentRadio)
             ]
         )
@@ -274,18 +274,18 @@ private extension SettingsViewModel {
             id: "worship",
             title: AppLocalizedKeys.settingsSectionWorship.value,
             rows: [
-                SettingsRowItem(id: "worshipTracker",
-                                destination: .worshipTracker,
-                                title: AppLocalizedKeys.worshipTracker.value,
-                                subtitle: AppLocalizedKeys.settingsWorshipSubtitle.value,
-                                iconName: "checkmark.seal",
-                                iconAccent: .quickAccentWorship),
                 SettingsRowItem(id: "prayerNotifications",
                                 destination: .prayerNotifications,
                                 title: AppLocalizedKeys.prayerNotificationsTitle.value,
                                 subtitle: prayerNotificationsSummary,
-                                iconName: "bell.badge",
-                                iconAccent: .qiblaAccent)
+                                iconName: "bell.badge.fill",
+                                iconAccent: .qiblaAccent),
+                SettingsRowItem(id: "worshipTracker",
+                                destination: .worshipTracker,
+                                title: AppLocalizedKeys.worshipTracker.value,
+                                subtitle: AppLocalizedKeys.settingsWorshipSubtitle.value,
+                                iconName: "checkmark.seal.fill",
+                                iconAccent: .quickAccentWorship)
             ]
         )
     }
@@ -299,13 +299,13 @@ private extension SettingsViewModel {
                                 destination: .appearance,
                                 title: AppLocalizedKeys.appearance.value,
                                 subtitle: appearanceTitle(for: themeMode),
-                                iconName: "circle.lefthalf.filled",
+                                iconName: "paintpalette",
                                 iconAccent: .secondary),
                 SettingsRowItem(id: "language",
                                 destination: .language,
                                 title: AppLocalizedKeys.settingsLanguageTitle.value,
                                 subtitle: currentLanguageTitle,
-                                iconName: "globe",
+                                iconName: "globe.americas.fill",
                                 iconAccent: .quickAccentHadith)
             ]
         )
@@ -320,7 +320,7 @@ private extension SettingsViewModel {
                                 destination: .about,
                                 title: AppLocalizedKeys.settingsAboutTitle.value,
                                 subtitle: versionText,
-                                iconName: "info.circle",
+                                iconName: "info.circle.fill",
                                 iconAccent: .quickAccentLessons)
             ]
         )

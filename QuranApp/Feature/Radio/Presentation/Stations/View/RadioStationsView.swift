@@ -268,7 +268,7 @@ private extension RadioStationsView {
             viewModel.openReciterLibrary()
         } label: {
             HStack(spacing: 14) {
-                Image(systemName: "arrow.down.circle")
+                Image(systemName: "icloud.and.arrow.down")
                     .font(.system(size: 20))
                     .customForeground(.primary)
                     .frame(width: 44, height: 44)
@@ -339,7 +339,7 @@ private extension RadioStationsView {
 
     var emptyOfflineState: some View {
         VStack(spacing: 12) {
-            Image(systemName: "arrow.down.circle")
+            Image(systemName: "icloud.and.arrow.down")
                 .font(.system(size: 42))
                 .customForeground(.subtitle)
                 .padding(.top, 50)

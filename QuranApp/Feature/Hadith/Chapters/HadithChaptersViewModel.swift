@@ -12,6 +12,13 @@ import Core
 final class HadithChaptersViewModel: MainViewModel {
 
     @Published var chapters: [HadithChapter] = []
+    @Published var searchText: String = ""
+
+    var filteredChapters: [HadithChapter] {
+        guard !searchText.isEmpty else { return chapters }
+        let query = searchText.lowercased()
+        return chapters.filter { $0.title.lowercased().contains(query) }
+    }
 
     let book: HadithBook
     var isTabBarVisible: Bool { false }

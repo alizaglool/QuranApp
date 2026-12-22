@@ -106,6 +106,11 @@ final class AudioEngine: NSObject, ObservableObject {
     private var currentRangeIteration: Int = 0
     private var pendingVerseAfterBismillah: Int? = nil
 
+    // AyahApp per-surah state
+    private var loadedAyahAppSurah: (reciterId: String, surah: Int)?
+    private var loadedSurahTimings: [Int: AyahTiming] = [:]
+    private var currentVerseTimingAyahApp: AyahTiming?
+
     private var audioPlayer: AVAudioPlayer?
     private var progressTimer: Timer?
     private var downloadTask: URLSessionDataTask?
@@ -233,14 +238,15 @@ final class AudioEngine: NSObject, ObservableObject {
         playToMode = .continuous
         cancelScheduledHandoff()
         cancelPrefetch()
-        // Without this the in-flight first-verse download completes and plays after
-        // the user already stopped. Only `loadAndPlay()` cancelled it before.
         downloadTask?.cancel()
         downloadTask = nil
         isLoadingVerse = false
         audioPlayer?.stop()
         audioPlayer = nil
         activeTarget = nil
+        loadedAyahAppSurah        = nil
+        loadedSurahTimings        = [:]
+        currentVerseTimingAyahApp = nil
         isPlaying = false
         verseProgress = 0
         verseElapsed = 0
@@ -278,8 +284,19 @@ final class AudioEngine: NSObject, ObservableObject {
 
     func seek(to fraction: Double) {
         guard let player = audioPlayer else { return }
-        // The scheduled start time was pinned to the old play head; it is wrong now.
         cancelScheduledHandoff()
+
+        if currentReciter.useAyahAppAudio, let t = currentVerseTimingAyahApp {
+            let startS = Double(t.startMs) / 1000.0
+            let endS   = Double(t.endMs)   / 1000.0
+            let time   = startS + fraction * (endS - startS)
+            player.currentTime = time
+            verseElapsed  = time - startS
+            verseProgress = fraction
+            updateNowPlayingElapsed()
+            return
+        }
+
         let time = player.duration * fraction
         player.currentTime = time
         verseElapsed = time
@@ -364,9 +381,11 @@ final class AudioEngine: NSObject, ObservableObject {
         } else {
             persistLibraryReciter()
         }
-        // Anything warmed or already decoded belongs to the previous voice.
         cancelScheduledHandoff()
         cancelPrefetch()
+        loadedAyahAppSurah        = nil
+        loadedSurahTimings        = [:]
+        currentVerseTimingAyahApp = nil
         if hasActiveVerse {
             play(surahNumber: s, verseNumber: v)
         }
@@ -426,12 +445,22 @@ final class AudioEngine: NSObject, ObservableObject {
         downloadTask?.cancel()
         cancelScheduledHandoff()
         stopProgressTimer()
-        audioPlayer?.stop()
-        audioPlayer = nil
-        activeTarget = nil
 
         let surah = currentSurahNumber
         let verse = verseOverride ?? currentVerseNumber
+
+        // Per-surah AyahApp path: seek within the already-loaded surah or stream the file.
+        if currentReciter.useAyahAppAudio {
+            audioPlayer?.stop()
+            audioPlayer = nil
+            activeTarget = nil
+            loadAndPlayAyahApp(surah: surah, verse: verse)
+            return
+        }
+
+        audioPlayer?.stop()
+        audioPlayer = nil
+        activeTarget = nil
 
         // Downloaded file first, then the stream cache: a verse already fetched in
         // this session (repeat, re-listen, Bismillah, prefetch) replays with no
@@ -538,6 +567,172 @@ final class AudioEngine: NSObject, ObservableObject {
         }
     }
 
+    // MARK: - AyahApp per-surah playback
+
+    private func loadAndPlayAyahApp(surah: Int, verse: Int) {
+        guard let ayahAppId = currentReciter.ayahAppId,
+              let version   = currentReciter.ayahAppVersion else {
+            isLoadingVerse = false
+            errorMessage = "بيانات القارئ غير مكتملة"
+            return
+        }
+
+        // Reuse the already-loaded surah file: just seek to the target verse.
+        if let loaded = loadedAyahAppSurah,
+           loaded.reciterId == ayahAppId,
+           loaded.surah == surah,
+           let player = audioPlayer {
+            seekToAyahAppVerse(player, verse: verse)
+            return
+        }
+
+        // Check the per-surah stream cache before going to the network.
+        ensureStreamCacheDirectory()
+        let destination = surahStreamCacheURL(reciter: ayahAppId, surah: surah)
+        if FileManager.default.fileExists(atPath: destination.path) {
+            StreamCache.touch(destination)
+            playAyahAppFromURL(destination, reciterId: ayahAppId, surah: surah, verse: verse)
+            return
+        }
+
+        let remoteURL = ReciterLibrary.ayahAppURL(reciterId: ayahAppId, version: version, surah: surah)
+        isLoadingVerse = true
+
+        let task = URLSession.shared.dataTask(with: remoteURL) { [weak self] data, response, error in
+            let wasCancelled = (error as? URLError)?.code == .cancelled
+            let notFound     = (response as? HTTPURLResponse)?.statusCode == 404
+
+            var cached = false
+            if !wasCancelled, !notFound, error == nil, let data, !data.isEmpty {
+                cached = StreamCache.write(data, to: destination)
+                if cached { StreamCache.evictIfNeeded(keeping: [destination.lastPathComponent]) }
+            }
+
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if wasCancelled { return }
+                if notFound || !cached {
+                    self.isLoadingVerse = false
+                    self.errorMessage = "الآية غير متوفرة لهذا القارئ"
+                    return
+                }
+                self.playAyahAppFromURL(destination, reciterId: ayahAppId, surah: surah, verse: verse)
+            }
+        }
+        downloadTask = task
+        task.resume()
+    }
+
+    private func playAyahAppFromURL(_ url: URL, reciterId: String, surah: Int, verse: Int) {
+        do {
+            try activateSessionIfNeeded()
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.delegate = self
+            player.enableRate = true
+            player.prepareToPlay()
+
+            audioPlayer = player
+            loadedAyahAppSurah  = (reciterId: reciterId, surah: surah)
+            loadedSurahTimings  = AyahTimingStore.shared.allTimings(reciterId: reciterId, surah: surah)
+
+            seekToAyahAppVerse(player, verse: verse)
+        } catch {
+            errorMessage = "تعذّر تشغيل الآية"
+            isPlaying = false
+            isLoadingVerse = false
+        }
+    }
+
+    private func seekToAyahAppVerse(_ player: AVAudioPlayer, verse: Int) {
+        guard let t = loadedSurahTimings[verse] else {
+            // Bismillah timing absent: skip straight to verse 1
+            if verse == 0 {
+                pendingVerseAfterBismillah = nil
+                currentVerseNumber = 1
+                if let t1 = loadedSurahTimings[1] {
+                    currentVerseTimingAyahApp = t1
+                    finishSeekAyahApp(player, timing: t1, verse: 1)
+                }
+            } else {
+                isLoadingVerse = false
+                errorMessage = "توقيتات الآية غير متوفرة"
+            }
+            return
+        }
+
+        currentVerseTimingAyahApp = t
+        finishSeekAyahApp(player, timing: t, verse: verse)
+    }
+
+    private func finishSeekAyahApp(_ player: AVAudioPlayer, timing t: AyahTiming, verse: Int) {
+        player.currentTime = Double(t.startMs) / 1000.0
+        player.rate = playbackSpeed
+        player.play()
+
+        activeTarget      = (currentSurahNumber, verse)
+        isPlaying         = true
+        isLoadingVerse    = false
+        verseDuration     = Double(t.endMs - t.startMs) / 1000.0
+        verseElapsed      = 0
+        verseProgress     = 0
+        handoffAttempted  = false
+
+        schedulePersist()
+        updateNowPlayingInfo()
+        startProgressTimer()
+    }
+
+    private func ayahAppSeekToNextVerse() {
+        guard let player = audioPlayer else { return }
+
+        // Mirror the repeat / stop-at checks that autoAdvance handles for EveryAyah.
+        if repeatVerseEnabled {
+            if verseRepeatCount == 0 || currentVerseIteration + 1 < verseRepeatCount {
+                currentVerseIteration += 1
+                if let t = currentVerseTimingAyahApp {
+                    player.currentTime = Double(t.startMs) / 1000.0
+                    verseElapsed  = 0
+                    verseProgress = 0
+                }
+                return
+            }
+            currentVerseIteration = 0
+        }
+
+        switch playToMode {
+        case .stopAtVerse(let stopSurah, let stopVerse):
+            if currentSurahNumber > stopSurah ||
+               (currentSurahNumber == stopSurah && currentVerseNumber >= stopVerse) {
+                playToMode = .continuous
+                stop()
+                return
+            }
+        default:
+            break
+        }
+
+        let total = ReciterLibrary.verseCounts[currentSurahNumber] ?? 1
+        guard currentVerseNumber < total else { return }   // last verse: file ends naturally
+
+        currentVerseNumber += 1
+        if let t = loadedSurahTimings[currentVerseNumber] {
+            currentVerseTimingAyahApp = t
+            activeTarget  = (currentSurahNumber, currentVerseNumber)
+            handoffAttempted = false
+            player.currentTime = Double(t.startMs) / 1000.0
+            verseDuration = Double(t.endMs - t.startMs) / 1000.0
+            verseElapsed  = 0
+            verseProgress = 0
+            schedulePersist()
+            updateNowPlayingInfo()
+        }
+    }
+
+    private func surahStreamCacheURL(reciter: String, surah: Int) -> URL {
+        let name = String(format: "SURAH_%@_%03d.mp3", reciter, surah)
+        return StreamCache.directory.appendingPathComponent(name)
+    }
+
     // MARK: - Prefetch
 
     /// What will play after (surah, verse) — mirrors autoAdvance/advanceToNextVerse.
@@ -579,6 +774,8 @@ final class AudioEngine: NSObject, ObservableObject {
 
     /// Warm the next verse's bytes into the stream cache while the current verse plays.
     private func prefetchNext(after surah: Int, verse: Int) {
+        // Per-surah files need no per-verse prefetch; next verse is already in memory.
+        if currentReciter.useAyahAppAudio { return }
         guard let next = nextPlaybackTarget(after: surah, verse: verse) else { return }
         if let inFlight = prefetchedTarget, inFlight == next, prefetchTask != nil { return }
 
@@ -779,7 +976,28 @@ final class AudioEngine: NSObject, ObservableObject {
 
     private func tickProgress() {
         guard let player = audioPlayer, player.isPlaying else { return }
-        verseElapsed = player.currentTime
+
+        if currentReciter.useAyahAppAudio, let t = currentVerseTimingAyahApp {
+            let now    = player.currentTime
+            let startS = Double(t.startMs) / 1000.0
+            let endS   = Double(t.endMs)   / 1000.0
+
+            // Advance within the surah when this verse's window closes (non-last verse only).
+            let total = ReciterLibrary.verseCounts[currentSurahNumber] ?? 1
+            if now >= endS && currentVerseNumber < total {
+                ayahAppSeekToNextVerse()
+                return
+            }
+
+            let clamped   = min(max(now, startS), endS)
+            verseElapsed  = clamped - startS
+            verseDuration = endS - startS
+            verseProgress = verseDuration > 0 ? verseElapsed / verseDuration : 0
+            updateNowPlayingElapsed()
+            return
+        }
+
+        verseElapsed  = player.currentTime
         verseDuration = player.duration
         verseProgress = player.duration > 0 ? player.currentTime / player.duration : 0
         updateNowPlayingElapsed()
@@ -1036,6 +1254,9 @@ final class AudioEngine: NSObject, ObservableObject {
     private func streamCacheProtectedNames(adding extra: URL?) -> Set<String> {
         var names: Set<String> = []
         if let extra { names.insert(extra.lastPathComponent) }
+        if let loaded = loadedAyahAppSurah {
+            names.insert(surahStreamCacheURL(reciter: loaded.reciterId, surah: loaded.surah).lastPathComponent)
+        }
         if let active = activeTarget {
             names.insert(StreamCache.url(reciter: currentReciter.id, surah: active.surah, verse: active.verse).lastPathComponent)
         }
@@ -1066,9 +1287,15 @@ extension AudioEngine: AVAudioPlayerDelegate {
     }
 
     private func autoAdvance() {
-        // The next verse is already audible on the shared audio clock — adopt it
-        // instead of loading the same verse a second time (that would double-advance).
         if promoteScheduledHandoffIfReady() { return }
+
+        // AyahApp: file ended = last verse of surah finished; clear surah state so the
+        // next beginPlayback loads a fresh file for the new surah.
+        if currentReciter.useAyahAppAudio {
+            loadedAyahAppSurah        = nil
+            loadedSurahTimings        = [:]
+            currentVerseTimingAyahApp = nil
+        }
 
         // Bismillah finished — load the actual verse 1
         if let pending = pendingVerseAfterBismillah {

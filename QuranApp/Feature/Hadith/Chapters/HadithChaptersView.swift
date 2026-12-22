@@ -45,9 +45,27 @@ extension HadithChaptersView {
         VStack(spacing: 0) {
             navigationBar
             Divider().opacity(0.4)
+            searchBar
             chaptersListContent
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .customBackground(.background)
+    }
+
+    private var searchBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 15))
+                .customForeground(.onSurfaceVariant)
+            TextField(AppLocalizedKeys.search.value, text: $viewModel.searchText)
+                .customForeground(.onSurface)
+                .submitLabel(.search)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(Capsule().customFill(.container))
+        .padding(.horizontal, .big)
+        .padding(.vertical, .sm)
     }
 
     private var navigationBar: some View {
@@ -88,8 +106,9 @@ extension HadithChaptersView {
     private var chaptersListContent: some View {
         NoIndicatorsScrollView {
             LazyVStack(spacing: 0) {
+                let list = viewModel.filteredChapters
                 ForEach(
-                    Array(viewModel.chapters.enumerated()),
+                    Array(list.enumerated()),
                     id: \.element.id
                 ) { index, chapter in
                     HadithChapterRow(
@@ -99,7 +118,7 @@ extension HadithChaptersView {
                     ) {
                         viewModel.selectChapter(chapter)
                     }
-                    if index < viewModel.chapters.count - 1 {
+                    if index < list.count - 1 {
                         Divider().padding(.leading, .big)
                     }
                 }
@@ -122,9 +141,9 @@ struct HadithChapterRow: View {
             HStack(spacing: .md) {
                 Text(formatNumber(chapter.number))
                     .customStyle(.caption1)
-                    .foregroundColor(accentColor)
+                    .foregroundColor(Color.primaryColor)
                     .frame(width: 32, height: 32)
-                    .background(accentColor.opacity(0.10))
+                    .background(Color.primaryColor.opacity(0.10))
                     .cornerRadius(.cornerXSm)
 
                 Text(chapter.title)

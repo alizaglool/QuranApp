@@ -532,8 +532,7 @@ private extension ListenView {
                 withAnimation(.easeInOut(duration: 0.2)) { selectedTab = 0 }
             } label: {
                 Text(AppLocalizedKeys.listenBrowseReciters.value)
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(Color.black)
+                    .customStyle(.subheadline, .onPrimary)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 14)
                     .background(Capsule().fill(ColorStyle.primary.color))

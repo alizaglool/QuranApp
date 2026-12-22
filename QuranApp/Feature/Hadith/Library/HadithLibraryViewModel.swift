@@ -43,12 +43,7 @@ final class HadithLibraryViewModel: MainViewModel {
 
     func selectBook(_ book: HadithBook) {
         guard downloadManager.isDownloaded(book.id) else { return }
-        let chapters = service.fetchChapters(bookId: book.id)
-        guard let firstChapter = chapters.first else { return }
-        let hadiths = service.fetchHadiths(bookId: book.id, chapterId: firstChapter.id)
-        guard !hadiths.isEmpty else { return }
-        coordinator?.coordinateToReading(hadiths: hadiths, startIndex: 0,
-                                         book: book, chapter: firstChapter, chapters: chapters)
+        coordinator?.coordinateToChapters(book: book)
     }
 
     /// Picks the reading back up, repairing the position when it no longer

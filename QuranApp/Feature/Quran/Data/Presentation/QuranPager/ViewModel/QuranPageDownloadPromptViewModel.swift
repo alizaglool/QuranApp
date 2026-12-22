@@ -87,15 +87,30 @@ extension QuranPageDownloadPromptViewModel {
 
         switch state {
         case .notDownloaded:
-            return String(format: AppLocalizedKeys.quranPagePromptDownloadFormat.value,
-                          pack.archiveSizeLabel)
+            let sizeLabel = isFirstDownload
+                ? ByteCountFormatter.string(fromByteCount: totalPendingBytes, countStyle: .file)
+                : pack.archiveSizeLabel
+            return String(format: AppLocalizedKeys.quranPagePromptDownloadFormat.value, sizeLabel)
         case .downloading:
             return AppLocalizedKeys.quranPagePromptCancel.value
         case .failed:
-            return AppLocalizedKeys.quranPagePromptRetry.value
+            return isFirstDownload
+                ? String(format: AppLocalizedKeys.quranPagePromptDownloadFormat.value,
+                         ByteCountFormatter.string(fromByteCount: totalPendingBytes, countStyle: .file))
+                : AppLocalizedKeys.quranPagePromptRetry.value
         case .installing, .downloaded:
             return ""
         }
+    }
+
+    private var isFirstDownload: Bool {
+        pack != nil && store.downloadedJuzs().isEmpty
+    }
+
+    private var totalPendingBytes: Int64 {
+        store.downloadablePacks
+            .filter { !store.isCurrent($0) }
+            .reduce(0) { $0 + Int64($1.archiveSizeBytes) }
     }
 
     var iconName: String {
@@ -105,7 +120,7 @@ extension QuranPageDownloadPromptViewModel {
 
         switch state {
         case .failed: return "exclamationmark.triangle"
-        default:      return "arrow.down.circle"
+        default:      return "icloud.and.arrow.down"
         }
     }
 
@@ -151,7 +166,11 @@ extension QuranPageDownloadPromptViewModel {
 
         switch state {
         case .notDownloaded, .failed:
-            store.download(pack)
+            if isFirstDownload {
+                store.downloadAll()
+            } else {
+                store.download(pack)
+            }
         case .downloading:
             store.cancel(juz: pack.juz)
         case .installing, .downloaded:

@@ -33,7 +33,7 @@ struct AthkarSectionHeaderView: View {
             if let downloadTitle {
                 Button(action: onDownloadAll) {
                     HStack(spacing: .xxSm) {
-                        Image(systemName: "arrow.down.circle")
+                        Image(systemName: "icloud.and.arrow.down")
                             .font(.system(size: 12, weight: .semibold))
 
                         Text(downloadTitle)

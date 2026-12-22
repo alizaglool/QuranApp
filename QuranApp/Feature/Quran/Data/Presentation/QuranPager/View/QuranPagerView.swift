@@ -28,6 +28,8 @@ struct QuranPagerView: View {
     @State private var isRecitationTrackingPresented = false
 
     @State private var playingVerse: PlayingVerse?
+    @State private var showFirstDownloadAlert = false
+    @State private var firstDownloadAlertMessage: String = ""
 
     private static let overlayAutoHideDelay: TimeInterval = 4
 
@@ -190,11 +192,21 @@ struct QuranPagerView: View {
             UIApplication.shared.isIdleTimerDisabled = true
             applyInitialSearchIfNeeded()
             applyInitialVerseIfNeeded()
+            checkFirstDownload()
         }
         .onDisappear {
             AudioEngine.shared.quranOverlayActive = false
             AudioEngine.shared.isQuranScreenActive = false
             UIApplication.shared.isIdleTimerDisabled = false
+        }
+        .alert(AppLocalizedKeys.quranDownloadsConfirmAllTitle.value,
+               isPresented: $showFirstDownloadAlert) {
+            Button(AppLocalizedKeys.quranDownloadsDownloadAction.value) {
+                QuranImagePackStore.shared.downloadAll()
+            }
+            Button(AppLocalizedKeys.cancel.value, role: .cancel) {}
+        } message: {
+            Text(firstDownloadAlertMessage)
         }
     }
 
@@ -223,6 +235,21 @@ struct QuranPagerView: View {
     private func cancelOverlayHide() {
         overlayHideTask?.cancel()
         overlayHideTask = nil
+    }
+
+    private func checkFirstDownload() {
+        guard !UserDefaults.standard.bool(forKey: "quran.downloadAlertShown") else { return }
+        let store = QuranImagePackStore.shared
+        let packs = store.downloadablePacks
+        guard !packs.isEmpty else { return }
+        let totalBytes = packs.reduce(0) { $0 + Int64($1.archiveSizeBytes) }
+        let sizeLabel = ByteCountFormatter.string(fromByteCount: totalBytes, countStyle: .file)
+        firstDownloadAlertMessage = String(
+            format: AppLocalizedKeys.quranDownloadsConfirmAllMessageFormat.value,
+            "\(packs.count)", sizeLabel
+        )
+        UserDefaults.standard.set(true, forKey: "quran.downloadAlertShown")
+        showFirstDownloadAlert = true
     }
 
     /// Recomputes the playing verse; assigns only on a real change so the

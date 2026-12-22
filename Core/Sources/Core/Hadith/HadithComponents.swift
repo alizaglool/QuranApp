@@ -24,7 +24,7 @@ public struct HadithNavButton: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 18, weight: .medium))
-                .customForeground(.hadithNav)
+                .customForeground(.onSurface)
                 .frame(width: 36, height: 36)
         }
         .buttonStyle(.plain)
@@ -76,9 +76,10 @@ public struct HadithBottomBarButton: View {
             VStack(spacing: 4) {
                 Image(systemName: icon)
                     .font(.system(size: 19))
-                    .foregroundColor(tint ?? Color.hadithNav)
+                    .foregroundColor(tint ?? Color.onSurface)
                 Text(label)
-                    .customStyle(.kitab(size: 9))                    .foregroundColor(tint ?? Color.hadithSecondary)
+                    .customStyle(.kitab(size: 9))
+                    .foregroundColor(tint ?? Color.onSurfaceVariant)
             }
         }
         .buttonStyle(.plain)

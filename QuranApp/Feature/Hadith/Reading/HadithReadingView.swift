@@ -26,13 +26,12 @@ struct HadithReadingView: View {
     var body: some View {
         MainView(viewModel: viewModel) {
             ZStack {
-                Color.hadithBg.ignoresSafeArea()
+                Color.background.ignoresSafeArea()
                 VStack(spacing: 0) {
                     navigationBar
                     Divider().opacity(0.12)
                     navigationBreadcrumb
                     hadithPager
-                    Spacer(minLength: 0)
                     Divider().opacity(0.12)
                     readingControlBar.padding(.bottom, .xxBig)
                 }
@@ -86,7 +85,7 @@ struct HadithReadingView: View {
             HadithNavButton(icon: "arrow.backward") { viewModel.goBack() }
             Spacer()
             Text(viewModel.book.title)
-                .customStyle(.buttonText, .hadithNav)
+                .customStyle(.buttonText, .onSurface)
                 .lineLimit(1)
             Spacer()
             HadithNavButton(icon: "magnifyingglass") { viewModel.showJumpInput = true }
@@ -123,11 +122,11 @@ struct HadithReadingView: View {
             Text(text.uppercased())
                 .customStyle(.caption2)
                 .tracking(1.0)
-                .foregroundColor(active ? Color.hadithNav : Color.hadithSecondary)
+                .foregroundColor(active ? Color.primaryColor : Color.onSurfaceVariant)
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
             if active {
-                Rectangle().fill(Color.hadithGold).frame(height: 1.5)
+                Rectangle().fill(Color.primaryColor).frame(height: 1.5)
             }
         }
         .frame(maxWidth: 130, alignment: .leading)
@@ -135,7 +134,8 @@ struct HadithReadingView: View {
 
     private var breadcrumbDot: some View {
         Text("•")
-            .customStyle(.adhkar(size: 8))            .foregroundColor(Color.hadithMuted)
+            .customStyle(.adhkar(size: 8))
+            .customForeground(.onSurfaceVariant)
     }
 
     // MARK: Hadith Pager
@@ -151,6 +151,7 @@ struct HadithReadingView: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func page(_ hadith: HadithEntry) -> some View {
@@ -203,9 +204,9 @@ struct HadithReadingView: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundColor(enabled ? Color.hadithNav : Color.hadithMuted)
+                .customForeground(enabled ? .onSurface : .onSurfaceVariant)
                 .frame(width: 44, height: 44)
-                .background(Color.hadithCard.opacity(enabled ? 1 : 0.5))
+                .background(Color.surfaceContainerLow.opacity(enabled ? 1 : 0.5))
                 .cornerRadius(.cornerMd)
         }
         .disabled(!enabled)
@@ -274,7 +275,7 @@ struct HadithPageContent: View {
                     Text(hadith.narrator)
                         .customStyle(.adhkar(size: 15))
                         .italic()
-                        .customForeground(.hadithSecondary)
+                        .customForeground(.onSurfaceVariant)
                         .lineSpacing(5)
                         .padding(.horizontal, .big)
                         .padding(.top, .xSm)
@@ -295,19 +296,19 @@ struct HadithPageContent: View {
     private var arabicTextCard: some View {
         ZStack(alignment: .topTrailing) {
             RoundedRectangle(cornerRadius: .cornerCard)
-                .fill(Color.hadithCard)
+                .fill(Color.cardSurface)
             VStack(spacing: 0) {
                 HStack {
                     Spacer()
                     Text(AppLocalizedKeys.originalText.value)
                         .customStyle(.caption2)
                         .tracking(1.2)
-                        .customForeground(.hadithMuted)
+                        .customForeground(.onSurfaceVariant)
                         .padding(.horizontal, .xSm + 2)
                         .padding(.vertical, .xxSm - 1)
                         .overlay(
                             RoundedRectangle(cornerRadius: .cornerXxSm)
-                                .strokeBorder(Color.hadithSeparator, lineWidth: 1)
+                                .strokeBorder(Color.cardBorder, lineWidth: 1)
                         )
                 }
                 .padding(.top, .md)

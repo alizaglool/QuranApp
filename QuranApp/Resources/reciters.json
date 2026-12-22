@@ -62,8 +62,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1667,
       "bundledIds": [],
-      "radioIds": [79],
-      "hasAyahTimings": true
+      "radioIds": [
+        79
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "afasy",
+      "ayahAppVersion": 3
     },
     {
       "name": "Abdurrahmaan As-Sudais",
@@ -75,8 +79,12 @@
       "bitrateKbps": 192,
       "sizeMB": 1754,
       "bundledIds": [],
-      "radioIds": [33],
-      "hasAyahTimings": true
+      "radioIds": [
+        33
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "sudais",
+      "ayahAppVersion": 2
     },
     {
       "name": "Saood ash-Shuraym",
@@ -88,8 +96,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1025,
       "bundledIds": [],
-      "radioIds": [18],
-      "hasAyahTimings": true
+      "radioIds": [
+        18
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "shuraim",
+      "ayahAppVersion": 1
     },
     {
       "name": "Maher Al-Muaiqly",
@@ -101,8 +113,12 @@
       "bitrateKbps": 64,
       "sizeMB": 613,
       "bundledIds": [],
-      "radioIds": [63],
-      "hasAyahTimings": true
+      "radioIds": [
+        63
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "muaiqly",
+      "ayahAppVersion": 2
     },
     {
       "name": "Yasser Ad-Dussary",
@@ -114,8 +130,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1459,
       "bundledIds": [],
-      "radioIds": [58],
-      "hasAyahTimings": true
+      "radioIds": [
+        58
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "dosari",
+      "ayahAppVersion": 1
     },
     {
       "name": "Nasser Al-Qatami",
@@ -127,8 +147,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1132,
       "bundledIds": [],
-      "radioIds": [53],
-      "hasAyahTimings": true
+      "radioIds": [
+        53
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "qatami",
+      "ayahAppVersion": 3
     },
     {
       "name": "Muhammad Jibreel",
@@ -153,8 +177,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1454,
       "bundledIds": [],
-      "radioIds": [2],
-      "hasAyahTimings": true
+      "radioIds": [
+        2
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "shatri",
+      "ayahAppVersion": 3
     },
     {
       "name": "Abdul Basit (Murattal)",
@@ -166,8 +194,15 @@
       "bitrateKbps": 192,
       "sizeMB": 2692,
       "bundledIds": [],
-      "radioIds": [30, 31, 32, 109039],
-      "hasAyahTimings": true
+      "radioIds": [
+        30,
+        31,
+        32,
+        109039
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "abdulsamad-murattal",
+      "ayahAppVersion": 2
     },
     {
       "name": "Mahmoud Khalil Al-Husary",
@@ -179,8 +214,14 @@
       "bitrateKbps": 128,
       "sizeMB": 2424,
       "bundledIds": [],
-      "radioIds": [74, 75, 76],
-      "hasAyahTimings": true
+      "radioIds": [
+        74,
+        75,
+        76
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "husary",
+      "ayahAppVersion": 3
     },
     {
       "name": "Al-Minshawi (Murattal)",
@@ -192,8 +233,13 @@
       "bitrateKbps": 128,
       "sizeMB": 1617,
       "bundledIds": [],
-      "radioIds": [69, 70],
-      "hasAyahTimings": true
+      "radioIds": [
+        69,
+        70
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "minshawi",
+      "ayahAppVersion": 3
     },
     {
       "name": "Hani Rifai",
@@ -205,7 +251,9 @@
       "bitrateKbps": 192,
       "sizeMB": 2104,
       "bundledIds": [],
-      "radioIds": [56],
+      "radioIds": [
+        56
+      ],
       "hasAyahTimings": true
     },
     {
@@ -219,7 +267,9 @@
       "sizeMB": 2557,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "basfar",
+      "ayahAppVersion": 2
     },
     {
       "name": "Ahmad Al-Ajamy",
@@ -231,7 +281,9 @@
       "bitrateKbps": 128,
       "sizeMB": 1481,
       "bundledIds": [],
-      "radioIds": [3],
+      "radioIds": [
+        3
+      ],
       "hasAyahTimings": true
     },
     {
@@ -245,7 +297,9 @@
       "sizeMB": 480,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "akhdar",
+      "ayahAppVersion": 3
     },
     {
       "name": "Ali Al-Huthaifi",
@@ -258,7 +312,9 @@
       "sizeMB": 1714,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "hudhaifi",
+      "ayahAppVersion": 3
     },
     {
       "name": "Sahl Yassin",
@@ -374,8 +430,12 @@
       "bitrateKbps": 128,
       "sizeMB": 2890,
       "bundledIds": [],
-      "radioIds": [34],
-      "hasAyahTimings": true
+      "radioIds": [
+        34
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "abdulsamad",
+      "ayahAppVersion": 3
     },
     {
       "name": "Mustafa Ismail",
@@ -400,8 +460,12 @@
       "bitrateKbps": 128,
       "sizeMB": 1310,
       "bundledIds": [],
-      "radioIds": [16],
-      "hasAyahTimings": true
+      "radioIds": [
+        16
+      ],
+      "hasAyahTimings": true,
+      "ayahAppId": "ghamdi",
+      "ayahAppVersion": 3
     },
     {
       "name": "Bandar Baleela",
@@ -466,7 +530,9 @@
       "sizeMB": 1540,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": true
+      "hasAyahTimings": true,
+      "ayahAppId": "ayyub",
+      "ayahAppVersion": 3
     },
     {
       "name": "Al-Husary (Mujawwad)",
@@ -479,7 +545,9 @@
       "sizeMB": 1800,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": true
+      "hasAyahTimings": true,
+      "ayahAppId": "husary-mujawwad",
+      "ayahAppVersion": 3
     },
     {
       "name": "Nabil Ar-Rifai",
@@ -505,7 +573,9 @@
       "sizeMB": 1550,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": true
+      "hasAyahTimings": true,
+      "ayahAppId": "jaber",
+      "ayahAppVersion": 2
     },
     {
       "name": "Abdullah Al-Matrood",
@@ -544,7 +614,9 @@
       "sizeMB": 2200,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "juhany",
+      "ayahAppVersion": 2
     },
     {
       "name": "Hamad Sinan",
@@ -570,7 +642,9 @@
       "sizeMB": 1650,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "luhaidan",
+      "ayahAppVersion": 1
     },
     {
       "name": "Majed Al-Zamil",
@@ -664,14 +738,29 @@
       "hasAyahTimings": false
     },
     {
-      "name": "Khaled Al-Mukhallalati",
-      "nameAr": "خالد المخللاتي",
+      "name": "Mahmoud Ali Al-Banna",
+      "nameAr": "محمود علي البنا",
       "file": null,
       "url": null,
-      "everyayahSlug": "Khalifa_Al_Tunaiji_192kbps",
+      "everyayahSlug": "mahmoud_ali_al_banna_32kbps",
       "mp3quranId": null,
-      "bitrateKbps": 192,
-      "sizeMB": 1920,
+      "bitrateKbps": 32,
+      "sizeMB": 480,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "banna",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Yasser Salamah",
+      "nameAr": "ياسر سلامة",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "Yaser_Salamah_128kbps",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1420,
       "bundledIds": [],
       "radioIds": [],
       "hasAyahTimings": false
@@ -726,7 +815,9 @@
       "sizeMB": 1980,
       "bundledIds": [],
       "radioIds": [],
-      "hasAyahTimings": false
+      "hasAyahTimings": false,
+      "ayahAppId": "tunaiji",
+      "ayahAppVersion": 2
     },
     {
       "name": "Yassine Al-Jazairi",
@@ -1052,6 +1143,261 @@
       "bundledIds": [],
       "radioIds": [],
       "hasAyahTimings": false
+    },
+    {
+      "name": "Sabir Abdulhakam",
+      "nameAr": "صابر عبدالحكم",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "abdulhakam",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "abdulhakam",
+      "ayahAppVersion": 3
+    },
+    {
+      "name": "Al-Zain Mohammad Ahmad",
+      "nameAr": "الزين محمد أحمد",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "alzain",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1250,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "alzain",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Mokhtasar (Arabic)",
+      "nameAr": "المختصر الصوتي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "ar-mokhtasar-asmari-abdulhakam",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1400,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "ar-mokhtasar-asmari-abdulhakam",
+      "ayahAppVersion": 4
+    },
+    {
+      "name": "Haitham Al-Dukhain",
+      "nameAr": "هيثم الدخين",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "dukhain",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1350,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "dukhain",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Saheeh International (Walk)",
+      "nameAr": "معاني القرآن بالإنجليزية",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "en-saheeh-walk",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1800,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "en-saheeh-walk",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Saheeh International (Walk & Afasy)",
+      "nameAr": "معاني القرآن بالإنجليزية",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "en-saheeh-walk-afasy",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1800,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "en-saheeh-walk-afasy",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Abdullah Ghailan",
+      "nameAr": "عبدالله غيلان",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "ghailan",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "ghailan",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Al-Husary (Qasr)",
+      "nameAr": "محمود خليل الحصري (بالقصر)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "husary-qasr",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1800,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "husary-qasr",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Khaled Al-Juhaim",
+      "nameAr": "خالد الجهيّم",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "juhaim",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1400,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "juhaim",
+      "ayahAppVersion": 4
+    },
+    {
+      "name": "Maher Al-Muaiqly (Haramain)",
+      "nameAr": "ماهر المعيقلي (الحرمين)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "muaiqly-haramain",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "muaiqly-haramain",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Khaled Al-Muhanna",
+      "nameAr": "خالد المهنا",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "muhanna",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1350,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "muhanna",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Omar Al-Naeem",
+      "nameAr": "عمر النعيم",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "naeem",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "naeem",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Ahmad Al-Nufais",
+      "nameAr": "أحمد النفيس",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "nufais",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "nufais",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Yasser Salamah (Hadr)",
+      "nameAr": "ياسر سلامة (حدر)",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "salama-hadr",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "salama-hadr",
+      "ayahAppVersion": 2
+    },
+    {
+      "name": "Mansour Al-Salmi",
+      "nameAr": "منصور السالمي",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "salmi",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "salmi",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Ahmad Shahin",
+      "nameAr": "أحمد خليل شاهين",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "shahin",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1300,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "shahin",
+      "ayahAppVersion": 1
+    },
+    {
+      "name": "Abdulaziz Al-Zahrani",
+      "nameAr": "عبدالعزيز الزهراني",
+      "file": null,
+      "url": null,
+      "everyayahSlug": "zahrani",
+      "mp3quranId": null,
+      "bitrateKbps": 128,
+      "sizeMB": 1350,
+      "bundledIds": [],
+      "radioIds": [],
+      "hasAyahTimings": false,
+      "ayahAppId": "zahrani",
+      "ayahAppVersion": 3
     }
   ]
 }

@@ -182,7 +182,7 @@ struct HadithSearchResultsView: View {
         if !viewModel.searchOutcome.notInstalled.isEmpty {
             VStack(alignment: .leading, spacing: .xxSm) {
                 HStack(spacing: .xSm) {
-                    Image(systemName: "arrow.down.circle")
+                    Image(systemName: "icloud.and.arrow.down")
                         .font(.system(size: 13))
                     Text(viewModel.notInstalledTitle)
                         .customStyle(.caption1, .onSurface)

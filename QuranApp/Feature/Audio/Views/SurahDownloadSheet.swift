@@ -116,7 +116,7 @@ struct SurahDownloadSheet: View {
             HStack {
                 Menu {
                     Button(action: { downloadJuz(group.surahs) }) {
-                        Label(AppLocalizedKeys.downloadJuz.value, systemImage: "arrow.down.circle")
+                        Label(AppLocalizedKeys.downloadJuz.value, systemImage: "icloud.and.arrow.down")
                     }
                 } label: {
                     Image(systemName: "ellipsis")
@@ -161,7 +161,7 @@ struct SurahDownloadSheet: View {
                         .tint(ColorStyle.primary.color)
                         .scaleEffect(0.8)
                 } else {
-                    Image(systemName: "arrow.down.circle")
+                    Image(systemName: "icloud.and.arrow.down")
                         .font(.system(size: 20))
                         .foregroundColor(ColorStyle.primary.color)
                 }

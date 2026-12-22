@@ -15,8 +15,18 @@ struct ReciterInfo: Identifiable, Hashable, Codable {
     let radioIds: [Int]
     let imageURL: String?
     var hasAyahTimings: Bool = false
+    var ayahAppId: String? = nil
+    var ayahAppVersion: Int? = nil
 
     var estimatedSizeMB: Int { sizeMB }
+
+    /// True when this reciter's audio is served per-surah from AyahApp CDN.
+    /// Derives from ayahAppId matching the EveryAyah slug, which only holds
+    /// for reciters that have no EveryAyah presence and use ayahAppId as their id.
+    var useAyahAppAudio: Bool {
+        guard let ayahAppId else { return false }
+        return id == ayahAppId
+    }
 }
 
 enum ReciterLibrary {
@@ -84,8 +94,12 @@ enum ReciterLibrary {
     static func everyAyahURL(reciter: String, surah: Int, verse: Int) -> URL {
         let s = String(format: "%03d", surah)
         let v = String(format: "%03d", verse)
-        // Force-unwrap is safe: format string is controlled, always produces valid URL
         return URL(string: "https://everyayah.com/data/\(reciter)/\(s)\(v).mp3")!
+    }
+
+    static func ayahAppURL(reciterId: String, version: Int, surah: Int) -> URL {
+        let chapter = String(format: "%03d", surah)
+        return URL(string: "https://cdn.ayahapp.com/albums/\(reciterId)/\(chapter)-\(version).mp3")!
     }
 
     static let surahArabicNames: [Int: String] = [

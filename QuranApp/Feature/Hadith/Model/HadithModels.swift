@@ -115,10 +115,14 @@ struct HadithChapter: Identifiable, Hashable {
     /// How many hadith the chapter holds, shown next to its title.
     var hadithCount: Int = 0
 
-    var title: String { LocalizationManager.shared.currentLanguage == .Arabic ? titleAr : titleEn }
+    var title: String {
+        if LocalizationManager.shared.currentLanguage == .Arabic { return titleAr }
+        return titleEn.isEmpty ? titleAr : titleEn
+    }
 
     var sectionTitle: String {
-        LocalizationManager.shared.currentLanguage == .Arabic ? sectionTitleAr : sectionTitleEn
+        if LocalizationManager.shared.currentLanguage == .Arabic { return sectionTitleAr }
+        return sectionTitleEn.isEmpty ? sectionTitleAr : sectionTitleEn
     }
 
     var hasSection: Bool { !sectionTitle.isEmpty }

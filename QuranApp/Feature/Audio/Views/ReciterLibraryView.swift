@@ -197,7 +197,7 @@ private struct ReciterRow: View {
                 downloads.downloadAllSurahs(for: reciter)
             } label: {
                 HStack(spacing: 4) {
-                    Image(systemName: "arrow.down.circle")
+                    Image(systemName: "icloud.and.arrow.down")
                         .font(.system(size: 14))
                     Text("~\(reciter.estimatedSizeMB) MB")
                         .customStyle(.kitab(size: 12))
@@ -253,7 +253,7 @@ private struct ReciterRow: View {
             Button {
                 downloads.downloadAllSurahs(for: reciter)
             } label: {
-                Label(AppLocalizedKeys.downloadRecitersAction.value, systemImage: "arrow.down.circle.fill")
+                Label(AppLocalizedKeys.downloadRecitersAction.value, systemImage: "icloud.and.arrow.down")
             }
         }
     }

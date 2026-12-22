@@ -47,7 +47,12 @@ final class HadithReadingViewModel: MainViewModel {
         return Double(currentIndex + 1) / Double(hadiths.count)
     }
 
-    var canGoNext: Bool { currentIndex < hadiths.count - 1 }
+    var canGoNext: Bool {
+        if currentIndex < hadiths.count - 1 { return true }
+        guard let current = currentChapter,
+              let idx = chapters.firstIndex(where: { $0.id == current.id }) else { return false }
+        return idx + 1 < chapters.count
+    }
     var canGoPrevious: Bool { currentIndex > 0 }
 
     init(coordinator: HadithCoordinating, hadiths: [HadithEntry], startIndex: Int,
@@ -66,9 +71,12 @@ final class HadithReadingViewModel: MainViewModel {
     func goBack() { coordinator?.coordinateBack() }
 
     func next() {
-        guard canGoNext else { return }
-        currentIndex += 1
-        moved()
+        if canGoNext {
+            currentIndex += 1
+            moved()
+        } else {
+            loadNextChapter()
+        }
     }
 
     func previous() {
@@ -94,16 +102,50 @@ final class HadithReadingViewModel: MainViewModel {
     }
 
     func show(index: Int) {
-        guard hadiths.indices.contains(index), index != currentIndex else { return }
-        currentIndex = index
-        moved()
+        guard hadiths.indices.contains(index) else { return }
+        if index != currentIndex {
+            currentIndex = index
+            moved()
+        }
+        if index == hadiths.count - 1 { preloadNextChapter() }
     }
 
     func jumpToChapter(_ chapter: HadithChapter) {
         if let idx = hadiths.firstIndex(where: { $0.chapterId == chapter.id }) {
             currentIndex = idx
             moved()
+            return
         }
+        let chapterHadiths = service.fetchHadiths(bookId: book.id, chapterId: chapter.id)
+        guard !chapterHadiths.isEmpty else { return }
+        hadiths = chapterHadiths
+        currentIndex = 0
+        moved()
+    }
+
+    private func preloadNextChapter() {
+        guard let current = currentChapter,
+              let currentChapterIdx = chapters.firstIndex(where: { $0.id == current.id }),
+              currentChapterIdx + 1 < chapters.count else { return }
+        let nextChapter = chapters[currentChapterIdx + 1]
+        guard !hadiths.contains(where: { $0.chapterId == nextChapter.id }) else { return }
+        let nextHadiths = service.fetchHadiths(bookId: book.id, chapterId: nextChapter.id)
+        guard !nextHadiths.isEmpty else { return }
+        hadiths.append(contentsOf: nextHadiths)
+    }
+
+    private func loadNextChapter() {
+        guard let current = currentChapter,
+              let currentChapterIdx = chapters.firstIndex(where: { $0.id == current.id }),
+              currentChapterIdx + 1 < chapters.count else { return }
+        let nextChapter = chapters[currentChapterIdx + 1]
+        if !hadiths.contains(where: { $0.chapterId == nextChapter.id }) {
+            let nextHadiths = service.fetchHadiths(bookId: book.id, chapterId: nextChapter.id)
+            guard !nextHadiths.isEmpty else { return }
+            hadiths.append(contentsOf: nextHadiths)
+        }
+        currentIndex += 1
+        moved()
     }
 
     // MARK: - Details
@@ -123,6 +165,7 @@ final class HadithReadingViewModel: MainViewModel {
     private func moved() {
         saveProgress()
         loadDetails(around: currentIndex)
+        if currentIndex == hadiths.count - 1 { preloadNextChapter() }
     }
 
     private func loadDetails(around index: Int) {
