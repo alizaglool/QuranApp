@@ -13,18 +13,16 @@ struct PrayerTimeRow: View {
     let item: PrayerTimeRowItem
     let nextPrayerCaption: String
     let countdownText: String?
+    let isPlayingAdhan: Bool
     let toggleAccessibilityLabel: String
     let onToggle: () -> Void
+    let onPlayAdhan: () -> Void
 
     var body: some View {
-        Button(action: handleTap) {
-            rowContent
-        }
-        .buttonStyle(.plain)
-        .disabled(!item.isTrackable)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityDescription)
-        .accessibilityAddTraits(accessibilityTraits)
+        rowContent
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(accessibilityDescription)
+            .accessibilityAddTraits(accessibilityTraits)
     }
 }
 
@@ -36,7 +34,7 @@ private extension PrayerTimeRow {
         HStack(spacing: .sm) {
             titleBlock
             Spacer(minLength: .xSm)
-            prayerSymbol
+            speakerButton
             clockLabel
             completionIndicator
         }
@@ -44,6 +42,20 @@ private extension PrayerTimeRow {
         .padding(.vertical, item.isNextPrayer ? 12 : 10)
         .background(rowBackground)
         .contentShape(Rectangle())
+        .onTapGesture {
+            guard item.isTrackable else { return }
+            onToggle()
+        }
+    }
+
+    var speakerButton: some View {
+        Button(action: onPlayAdhan) {
+            Image(systemName: isPlayingAdhan ? "speaker.wave.2.fill" : item.iconName)
+                .font(.system(size: 16, weight: .medium))
+                .foregroundColor(accentColor)
+                .frame(width: 24, height: 24)
+        }
+        .buttonStyle(.plain)
     }
 
     var titleBlock: some View {
@@ -62,13 +74,6 @@ private extension PrayerTimeRow {
                     .minimumScaleFactor(0.8)
             }
         }
-    }
-
-    var prayerSymbol: some View {
-        Image(systemName: item.iconName)
-            .font(.system(size: 16, weight: .medium))
-            .foregroundColor(accentColor)
-            .frame(width: 24, height: 24)
     }
 
     var clockLabel: some View {
@@ -134,11 +139,6 @@ private extension PrayerTimeRow {
 // MARK: - Interaction
 
 private extension PrayerTimeRow {
-
-    func handleTap() {
-        guard item.isTrackable else { return }
-        onToggle()
-    }
 
     var accessibilityDescription: String {
         guard item.isTrackable else { return "\(item.title), \(item.clock)" }

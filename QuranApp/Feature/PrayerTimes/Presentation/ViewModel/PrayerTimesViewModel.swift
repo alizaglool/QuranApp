@@ -38,6 +38,8 @@ final class PrayerTimesViewModel: MainViewModel {
     @Published private(set) var hijriDateText: String = ""
     @Published private(set) var calculationMethodText: String = ""
     @Published private(set) var locationLabel: String = ""
+    @Published private(set) var districtLabel: String = ""
+    @Published private(set) var isPlayingAdhanPreview: Bool = false
     @Published private(set) var isUsingDeviceLocation: Bool = false
     @Published private(set) var nextPrayerTitle: String = ""
     @Published private(set) var timeLeftDescription: String = ""
@@ -68,6 +70,7 @@ final class PrayerTimesViewModel: MainViewModel {
         self.coordinator = coordinator
         self.notificationManager = notificationManager ?? PrayerNotificationManager.shared
         locationLabel = locationLabelFormatter.displayLabel(for: locationStore.selectedLocation)
+        districtLabel = PrayerTimesViewModel.resolvedDistrictLabel(for: locationStore.selectedLocation)
         isUsingDeviceLocation = locationStore.selectedLocation.isResolvedFromDevice
         isInAppAdhanAvailable = self.notificationManager.isFullAdhanAudioAvailable
         isInAppAdhanEnabled = self.notificationManager.preferences.isInAppAdhanAudioEnabled
@@ -76,6 +79,7 @@ final class PrayerTimesViewModel: MainViewModel {
         bindSelectedLocation()
         bindRefreshState()
         bindInAppAdhanPreference()
+        bindAdhanPlaybackState()
     }
 
     func onAppear() {
@@ -174,6 +178,16 @@ extension PrayerTimesViewModel {
         notificationManager.updatePreferences { $0.isInAppAdhanAudioEnabled.toggle() }
     }
 
+    func playAdhanPreview() {
+        guard let recording = notificationManager.selectedRecording else { return }
+
+        if notificationManager.isPlayingAdhanAudio(recording, mode: .fullAdhan) {
+            notificationManager.stopAdhanAudio()
+        } else {
+            notificationManager.previewFullAdhan(for: recording)
+        }
+    }
+
     func togglePrayed(for item: PrayerTimeRowItem) {
         guard let index = item.prayerCompletionIndex, let day = currentDay else { return }
         completionStore.toggle(index: index, on: day.dayKey)
@@ -213,6 +227,7 @@ private extension PrayerTimesViewModel {
             .sink { [weak self] location in
                 guard let self else { return }
                 self.locationLabel = self.locationLabelFormatter.displayLabel(for: location)
+                self.districtLabel = PrayerTimesViewModel.resolvedDistrictLabel(for: location)
                 self.isUsingDeviceLocation = location.isResolvedFromDevice
             }
             .store(in: &cancellables)
@@ -222,6 +237,19 @@ private extension PrayerTimesViewModel {
         notificationManager.$preferences
             .sink { [weak self] preferences in
                 self?.isInAppAdhanEnabled = preferences.isInAppAdhanAudioEnabled
+            }
+            .store(in: &cancellables)
+    }
+
+    func bindAdhanPlaybackState() {
+        notificationManager.objectWillChange
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] in
+                guard let self, let recording = self.notificationManager.selectedRecording else {
+                    self?.isPlayingAdhanPreview = false
+                    return
+                }
+                self.isPlayingAdhanPreview = self.notificationManager.isPlayingAdhanAudio(recording, mode: .fullAdhan)
             }
             .store(in: &cancellables)
     }
@@ -353,30 +381,36 @@ private extension PrayerTimesViewModel {
     static let trackablePrayerCount = 5
     static let secondsPerDay = 24 * 60 * 60
 
+    static func resolvedDistrictLabel(for location: SelectedLocation) -> String {
+        if location.hasResolvedDistrictName { return location.districtName! }
+        if location.hasResolvedCityName { return location.cityName }
+        return AppLocalizedKeys.homeLocation.value
+    }
+
     static func anchors(of day: DayPrayerTimes) -> [DailyPrayerAnchor] {
         [
             DailyPrayerAnchor(localizedKey: .fajr,
-                              iconName: "moon.stars.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.fajr,
                               prayerCompletionIndex: 0),
             DailyPrayerAnchor(localizedKey: .sunrise,
-                              iconName: "sunrise.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.sunrise,
                               prayerCompletionIndex: nil),
             DailyPrayerAnchor(localizedKey: .dhuhr,
-                              iconName: "sun.max.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.dhuhr,
                               prayerCompletionIndex: 1),
             DailyPrayerAnchor(localizedKey: .asr,
-                              iconName: "sun.min.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.asr,
                               prayerCompletionIndex: 2),
             DailyPrayerAnchor(localizedKey: .maghrib,
-                              iconName: "sunset.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.maghrib,
                               prayerCompletionIndex: 3),
             DailyPrayerAnchor(localizedKey: .isha,
-                              iconName: "moon.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.isha,
                               prayerCompletionIndex: 4)
         ]
@@ -385,15 +419,15 @@ private extension PrayerTimesViewModel {
     static func otherAnchors(of day: DayPrayerTimes) -> [DailyPrayerAnchor] {
         [
             DailyPrayerAnchor(localizedKey: .duha,
-                              iconName: "sun.and.horizon.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.duha,
                               prayerCompletionIndex: nil),
             DailyPrayerAnchor(localizedKey: .islamicMidnight,
-                              iconName: "moon.zzz.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.midnight,
                               prayerCompletionIndex: nil),
             DailyPrayerAnchor(localizedKey: .lastThirdOfNight,
-                              iconName: "moon.haze.fill",
+                              iconName: "speaker.wave.1",
                               minutesSinceMidnight: day.lastThird,
                               prayerCompletionIndex: nil)
         ]

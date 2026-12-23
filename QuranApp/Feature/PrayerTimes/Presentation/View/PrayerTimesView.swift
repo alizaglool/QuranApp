@@ -39,14 +39,13 @@ private extension PrayerTimesView {
                         errorCard
                     } else {
                         compassSection
-                        dateBlock
                         scheduleSection
                         otherTimesSection
                         prayedSummaryRow
                     }
                 }
                 .padding(.horizontal, .big)
-                .padding(.top, .sm)
+                .padding(.top, .md)
                 .padding(.bottom, .xxxBig)
             }
         }
@@ -56,36 +55,39 @@ private extension PrayerTimesView {
 
     var navBar: some View {
         VStack(spacing: .xSm) {
-            HStack(spacing: 10) {
+            HStack(spacing: .no) {
                 Button(action: viewModel.onBackTapped) {
                     Image(systemName: "chevron.backward")
                         .font(.system(size: 15, weight: .semibold))
                         .customForeground(.primary)
-                        .frame(width: 32, height: 32)
+                        .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(viewModel.screenTitle)
+
+                Spacer(minLength: 0)
 
                 locationTitleButton
 
                 Spacer(minLength: 0)
 
                 adhanControlButton
+                    .frame(width: 44, height: 44)
             }
 
             adhanUnavailableNotice
         }
         .padding(.horizontal, .big)
-        .padding(.vertical, .sm)
+        .padding(.vertical, .xSm)
         .animation(.easeOut(duration: 0.2), value: viewModel.isAdhanUnavailableNoticeVisible)
     }
 
     var locationTitleButton: some View {
         Button(action: viewModel.onChangeLocationTapped) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .center, spacing: 2) {
                 HStack(spacing: .xxSm) {
-                    Text(viewModel.locationLabel)
+                    Text(viewModel.districtLabel)
                         .customStyle(.heading3, .onSurface)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
@@ -263,7 +265,10 @@ private extension PrayerTimesView {
                     PrayerTimeRow(item: item,
                                   nextPrayerCaption: viewModel.nextPrayerLabel,
                                   countdownText: nil,
-                                  toggleAccessibilityLabel: "") { }
+                                  isPlayingAdhan: viewModel.isPlayingAdhanPreview,
+                                  toggleAccessibilityLabel: "",
+                                  onToggle: { },
+                                  onPlayAdhan: { viewModel.playAdhanPreview() })
                 }
             }
         }
@@ -364,9 +369,10 @@ private struct PrayerSchedule: View {
                 PrayerTimeRow(item: item,
                               nextPrayerCaption: viewModel.nextPrayerLabel,
                               countdownText: countdownText(for: item),
-                              toggleAccessibilityLabel: viewModel.prayerToggleAccessibilityLabel(for: item)) {
-                    viewModel.togglePrayed(for: item)
-                }
+                              isPlayingAdhan: viewModel.isPlayingAdhanPreview,
+                              toggleAccessibilityLabel: viewModel.prayerToggleAccessibilityLabel(for: item),
+                              onToggle: { viewModel.togglePrayed(for: item) },
+                              onPlayAdhan: { viewModel.playAdhanPreview() })
             }
         }
         .modifier(PrayerListContainer())

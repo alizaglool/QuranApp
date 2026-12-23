@@ -14,17 +14,17 @@ struct QiblaCompassRing: View {
 
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
 
-    private static let ringDiameter: CGFloat = 248
+    private static let ringDiameter: CGFloat = 268
     private static let ringLineWidth: CGFloat = 10
-    private static let arcNarrowWidth: CGFloat = 3
-    private static let arcWideWidth: CGFloat = 13
+    private static let arcNarrowWidth: CGFloat = 4
+    private static let arcWideWidth: CGFloat = 16
     private static let alignmentHaloSpread: CGFloat = 44
     private static let alignmentCoreHaloSpread: CGFloat = 18
     private static let alignmentHaloOpacity: Double = 0.34
     private static let alignmentCoreHaloOpacity: Double = 0.5
     private static let alignmentAnimation = Animation.easeOut(duration: 0.28)
     private static let headingDotDiameter: CGFloat = 14
-    private static let kaabaBadgeDiameter: CGFloat = 46
+    private static let kaabaBadgeDiameter: CGFloat = 52
     private static let connectorInset: CGFloat = 50
     private static let railWidth: CGFloat = 18
     private static let arcAnimation = Animation.interpolatingSpring(stiffness: 120, damping: 14)
@@ -75,7 +75,7 @@ private extension QiblaCompassRing {
 
     var ringTrack: some View {
         Circle()
-            .stroke(ColorStyle.outlineVariant.color.opacity(0.28),
+            .stroke(ColorStyle.outlineVariant.color.opacity(0.08),
                     lineWidth: QiblaCompassRing.ringLineWidth)
     }
 
@@ -179,9 +179,9 @@ private extension QiblaCompassRing {
 
     var centerArrow: some View {
         Image(systemName: "location.north.fill")
-            .font(.system(size: 78, weight: .regular))
-            .foregroundColor(ColorStyle.primary.color.opacity(viewModel.isCompassAvailable ? 1 : 0.3))
-            .shadow(color: ColorStyle.primary.color.opacity(0.18), radius: 10, y: 4)
+            .font(.system(size: 42, weight: .regular))
+            .foregroundColor(Color.qiblaAccent.opacity(viewModel.isCompassAvailable ? 1 : 0.3))
+            .shadow(color: Color.qiblaAccent.opacity(viewModel.isFacingQibla ? 0.6 : 0.2), radius: 8, y: 2)
             .rotationEffect(.degrees(viewModel.qiblaOffsetDegrees))
             .animation(QiblaCompassRing.arcAnimation, value: viewModel.qiblaOffsetDegrees)
             .environment(\.layoutDirection, .leftToRight)
@@ -229,7 +229,7 @@ private extension QiblaCompassRing {
     }
 
     var guidanceColor: Color {
-        viewModel.isFacingQibla ? ColorStyle.primary.color : Color.qiblaAccent
+        Color.qiblaAccent
     }
 }
 
