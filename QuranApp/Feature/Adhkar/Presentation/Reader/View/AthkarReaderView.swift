@@ -13,6 +13,7 @@ struct AthkarReaderView: View {
     @StateObject private var viewModel: AthkarReaderViewModel
     @EnvironmentObject private var localizationManager: LocalizationManager
     @State private var scrollPositionID: Int?
+    @State private var isShowingGuideSummary: Bool = false
 
     init(coordinator: AdhkarCoordinating,
          pack: AthkarPack,
@@ -65,6 +66,10 @@ struct AthkarReaderView: View {
                 .environmentObject(localizationManager)
                 .environment(\.layoutDirection, localizationManager.currentLanguage.direction)
         }
+        .sheet(isPresented: $isShowingGuideSummary) {
+            UmrahJourneySummaryView()
+                .environment(\.layoutDirection, .rightToLeft)
+        }
         .onAppear { viewModel.onAppear() }
         .onDisappear { viewModel.onDisappear() }
     }
@@ -89,6 +94,16 @@ private extension AthkarReaderView {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .frame(maxWidth: .infinity)
+
+            if viewModel.pack.kind == .guide {
+                Button(action: { isShowingGuideSummary = true }) {
+                    Image(systemName: "list.number")
+                        .font(.system(size: 17, weight: .regular))
+                        .customForeground(.onSurfaceVariant)
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+            }
 
             Button(action: viewModel.openSettings) {
                 Image(systemName: "textformat.size")

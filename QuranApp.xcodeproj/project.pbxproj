@@ -389,6 +389,7 @@
 		FABB0001000000000000B015 /* AthkarReaderControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A015 /* AthkarReaderControls.swift */; };
 		FABB0001000000000000B016 /* AthkarReaderSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A016 /* AthkarReaderSettingsSheet.swift */; };
 		FABB0001000000000000B017 /* AthkarReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A017 /* AthkarReaderView.swift */; };
+		FABB0001000000000000B052 /* UmrahJourneySummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A052 /* UmrahJourneySummaryView.swift */; };
 		FABB0001000000000000B018 /* AthkarItemAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A018 /* AthkarItemAudioPlayer.swift */; };
 		FABB0001000000000000B050 /* AthkarAudioPromptViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A050 /* AthkarAudioPromptViewModel.swift */; };
 		FABB0001000000000000B051 /* AthkarAudioPromptSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FABB0001000000000000A051 /* AthkarAudioPromptSheet.swift */; };
@@ -894,6 +895,7 @@
 		FABB0001000000000000A015 /* AthkarReaderControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarReaderControls.swift; sourceTree = "<group>"; };
 		FABB0001000000000000A016 /* AthkarReaderSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarReaderSettingsSheet.swift; sourceTree = "<group>"; };
 		FABB0001000000000000A017 /* AthkarReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarReaderView.swift; sourceTree = "<group>"; };
+		FABB0001000000000000A052 /* UmrahJourneySummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UmrahJourneySummaryView.swift; sourceTree = "<group>"; };
 		FABB0001000000000000A018 /* AthkarItemAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarItemAudioPlayer.swift; sourceTree = "<group>"; };
 		FABB0001000000000000A050 /* AthkarAudioPromptViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarAudioPromptViewModel.swift; sourceTree = "<group>"; };
 		FABB0001000000000000A051 /* AthkarAudioPromptSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AthkarAudioPromptSheet.swift; sourceTree = "<group>"; };
@@ -2943,6 +2945,7 @@
 				FABB0001000000000000A015 /* AthkarReaderControls.swift */,
 				FABB0001000000000000A016 /* AthkarReaderSettingsSheet.swift */,
 				FABB0001000000000000A017 /* AthkarReaderView.swift */,
+				FABB0001000000000000A052 /* UmrahJourneySummaryView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -3500,6 +3503,7 @@
 				FABB0001000000000000B015 /* AthkarReaderControls.swift in Sources */,
 				FABB0001000000000000B016 /* AthkarReaderSettingsSheet.swift in Sources */,
 				FABB0001000000000000B017 /* AthkarReaderView.swift in Sources */,
+				FABB0001000000000000B052 /* UmrahJourneySummaryView.swift in Sources */,
 				FABB0001000000000000B018 /* AthkarItemAudioPlayer.swift in Sources */,
 				FABB0001000000000000B004 /* AthkarHubView.swift in Sources */,
 				FABB0001000000000000B005 /* AthkarDownloadControl.swift in Sources */,
