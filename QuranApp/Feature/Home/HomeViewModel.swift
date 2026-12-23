@@ -17,6 +17,7 @@ struct PrayerTimeItem: Identifiable {
     let time: String
     let symbol: String
     let isPrayed: Bool
+    let isNext: Bool
 }
 
 struct QuickAccessItem: Identifiable {
@@ -275,7 +276,8 @@ extension HomeViewModel {
                            name: item.chipTitle,
                            time: item.clock,
                            symbol: item.symbol,
-                           isPrayed: prayed.contains(offset))
+                           isPrayed: prayed.contains(offset),
+                           isNext: offset == activePrayerIndex)
         }
         assign(&prayedCount, prayed.count)
     }

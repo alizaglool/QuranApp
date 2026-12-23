@@ -114,7 +114,7 @@ struct PrayerTimeChip: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: .cornerMd)
-                    .stroke(ColorStyle.outlineVariant.color.opacity(0.1), lineWidth: 1)
+                    .stroke(chipBorderColor, lineWidth: chipBorderWidth)
             )
             .contentShape(Rectangle())
         }
@@ -126,25 +126,44 @@ struct PrayerTimeChip: View {
     // MARK: - Medallion
 
     private var medallion: some View {
-        Image(systemName: prayer.symbol)
-            .font(.system(size: 13, weight: .semibold))
-            .symbolRenderingMode(.hierarchical)
-            .customForeground(prayer.isPrayed ? .primary : .onSurfaceVariant)
-            .frame(width: 26, height: 26)
-            .background(Circle().fill(medallionBackground))
-            .padding(.bottom, 1)
+        ZStack(alignment: .top) {
+            Image(systemName: prayer.symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .symbolRenderingMode(.hierarchical)
+                .customForeground(prayer.isPrayed ? .primary : (prayer.isNext ? .primary : .onSurfaceVariant))
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(medallionBackground))
+
+            if prayer.isNext {
+                Circle()
+                    .fill(ColorStyle.primary.color)
+                    .frame(width: 5, height: 5)
+                    .offset(y: -2)
+            }
+        }
+        .padding(.bottom, 1)
     }
 
     private var medallionBackground: Color {
-        ColorStyle.primary.color.opacity(prayer.isPrayed ? 0.20 : 0.09)
+        ColorStyle.primary.color.opacity(prayer.isNext ? 0.18 : (prayer.isPrayed ? 0.20 : 0.09))
     }
 
     private var chipBackground: Color {
-        prayer.isPrayed ? ColorStyle.washPrimary.color : Color.surfaceContainer
+        if prayer.isNext { return ColorStyle.primary.color.opacity(0.11) }
+        if prayer.isPrayed { return ColorStyle.washPrimary.color }
+        return Color.surfaceContainer
     }
 
     private var chipForeground: Color {
-        prayer.isPrayed ? ColorStyle.primary.color : ColorStyle.onSurfaceVariant.color
+        (prayer.isNext || prayer.isPrayed) ? ColorStyle.primary.color : ColorStyle.onSurfaceVariant.color
+    }
+
+    private var chipBorderColor: Color {
+        prayer.isNext ? ColorStyle.primary.color.opacity(0.35) : ColorStyle.outlineVariant.color.opacity(0.1)
+    }
+
+    private var chipBorderWidth: CGFloat {
+        prayer.isNext ? 1.5 : 1
     }
 }
 
