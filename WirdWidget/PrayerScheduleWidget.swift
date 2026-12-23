@@ -85,7 +85,7 @@ private extension PrayerScheduleWidgetView {
         let next = isNext(slot)
         let past = isPast(slot)
 
-        HStack(spacing: 8) {
+        return HStack(spacing: 8) {
             Image(systemName: slot.iconName)
                 .font(.system(size: isLarge ? 13 : 11, weight: .regular))
                 .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))

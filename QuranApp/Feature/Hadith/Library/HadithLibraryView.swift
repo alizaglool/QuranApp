@@ -272,7 +272,6 @@ extension HadithLibraryView {
                                 state: HadithDownloadState,
                                 on surface: DownloadSurface = .adaptive) -> some View {
         let stroke: Color = surface.stroke.color
-        let bg: Color     = surface.fill.color
         let icon: Color   = surface.icon.color
 
         switch state {

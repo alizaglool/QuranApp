@@ -279,7 +279,7 @@ final class RadioPlayer: NSObject, ObservableObject {
 
     private func activateSession() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .default, options: [.allowBluetooth, .allowBluetoothA2DP])
+        try? session.setCategory(.playback, mode: .default, options: [.allowBluetoothHFP, .allowBluetoothA2DP])
         try? session.setActive(true)
     }
 

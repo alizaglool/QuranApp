@@ -65,10 +65,14 @@ enum ReciterLibrary {
             !fresh.isEmpty
         else { return all }
 
-        catalogLock.lock()
-        resolved = fresh
-        catalogLock.unlock()
+        setResolved(fresh)
         return fresh
+    }
+
+    private static func setResolved(_ value: [ReciterInfo]) {
+        catalogLock.lock()
+        resolved = value
+        catalogLock.unlock()
     }
 
     static func warmUp() {

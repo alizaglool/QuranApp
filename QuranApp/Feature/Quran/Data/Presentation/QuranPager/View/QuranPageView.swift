@@ -9,6 +9,7 @@ import SwiftUI
 import UIKit
 import CoreGraphics
 import CoreText
+import Combine
 import Core
 
 // MARK: - QuranGlyphRenderer

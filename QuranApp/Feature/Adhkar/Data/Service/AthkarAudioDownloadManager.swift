@@ -73,9 +73,9 @@ final class AthkarAudioDownloadManager: ObservableObject {
                 try? fileManager.removeItem(at: raw)
                 try? fileManager.removeItem(at: flat)
 
-                let written = try AthkarArchive.extract(archiveAt: archive, to: raw) { entry in
+                let written = try AthkarArchive.extract(archiveAt: archive, to: raw, where: { entry in
                     entry.path.hasPrefix(Self.audioPrefix) && entry.path.hasSuffix(".\(Self.audioFileExtension)")
-                }
+                })
 
                 try fileManager.createDirectory(at: flat, withIntermediateDirectories: true)
                 for file in written {

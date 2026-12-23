@@ -43,22 +43,18 @@ struct PhotosImagePicker: UIViewControllerRepresentable {
                 
                 if itemProvider.canLoadObject(ofClass: UIImage.self) {
                     
-                    itemProvider.loadObject(ofClass: UIImage.self) { image, error in
-                        
+                    itemProvider.loadObject(ofClass: UIImage.self) { [weak self] image, error in
+                        guard let self else { return }
                         if let error {
                             print(error)
-                        }
-                        else if let image = image as? UIImage {
-                            
+                        } else if let image = image as? UIImage {
                             guard let data = image.jpegData(compressionQuality: 0.1),
                                   let compressedImage = UIImage(data: data) else {
-                                
                                 return
                             }
-                            
-                            DispatchQueue.main.async { [weak self] in
-                                self?.imagePicker.pickerImage.image = compressedImage
-                                self?.imagePicker.pickerImage.imageData = data
+                            DispatchQueue.main.async {
+                                self.imagePicker.pickerImage.image = compressedImage
+                                self.imagePicker.pickerImage.imageData = data
                             }
                         }
                     }

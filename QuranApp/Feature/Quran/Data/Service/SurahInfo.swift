@@ -210,11 +210,6 @@ final class QuranDatabase {
         }
         sqlite3_finalize(stmt)
         
-        // Debug first verse
-        if let first = verses.first {
-            let scalars = first.numberCodePoint.unicodeScalars.map { String(format: "U+%04X", $0.value) }
-        }
-        
         return verses
     }
     
