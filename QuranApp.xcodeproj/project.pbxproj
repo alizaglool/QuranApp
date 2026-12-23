@@ -73,7 +73,6 @@
 		ADFB00062F71800000AA0006 /* adhan_full_edres_abkar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00062F71800000AA0006 /* adhan_full_edres_abkar.m4a */; };
 		ADFB00072F71800000AA0007 /* adhan_full_saad_alghamdy.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00072F71800000AA0007 /* adhan_full_saad_alghamdy.m4a */; };
 		ADFB00082F71800000AA0008 /* adhan_full_islam_sobhey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ADFA00082F71800000AA0008 /* adhan_full_islam_sobhey.m4a */; };
-		B8F58AE72E6C5A9B002673AB /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = B8F58AE62E6C5A9B002673AB /* Core */; };
 		B8F9B7EF80CE3B56C6A7D3C9 /* RepeatSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484E8B69398EA0068B05D21B /* RepeatSettingsSheet.swift */; };
 		BB11CC22DD33EE44FF550012 /* ShortsPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11CC22DD33EE44FF550011 /* ShortsPlayerView.swift */; };
 		BB11DD22EE33FF441234AB01 /* QuranSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11DD22EE33FF441234AB00 /* QuranSearchService.swift */; };
@@ -971,7 +970,6 @@
 			files = (
 				C85002D52DBC36CA00FB4CE6 /* Alamofire in Frameworks */,
 				E91210AF2E1E6230007EE3E0 /* Core in Frameworks */,
-				B8F58AE72E6C5A9B002673AB /* Core in Frameworks */,
 				FE2A3B4C5D6E7F8901234ABE /* YouTubePlayerKit in Frameworks */,
 				7A1E0D000000000000000003 /* TajweedFormer in Frameworks */,
 			);
@@ -3295,7 +3293,6 @@
 			packageProductDependencies = (
 				C85002D42DBC36CA00FB4CE6 /* Alamofire */,
 				E91210AE2E1E6230007EE3E0 /* Core */,
-				B8F58AE62E6C5A9B002673AB /* Core */,
 				FE2A3B4C5D6E7F8901234ABD /* YouTubePlayerKit */,
 				7A1E0D000000000000000002 /* TajweedFormer */,
 			);
@@ -3356,7 +3353,6 @@
 			mainGroup = C88166B32DB662BA00EDECB8;
 			packageReferences = (
 				C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */,
-				B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */,
 				FE2A3B4C5D6E7F8901234ABC /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */,
 				7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */,
 			);
@@ -4259,14 +4255,6 @@
 				version = 4.1.0;
 			};
 		};
-		B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SVGKit/SVGKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
-			};
-		};
 		C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Alamofire/Alamofire";
@@ -4290,11 +4278,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */;
 			productName = TajweedFormer;
-		};
-		B8F58AE62E6C5A9B002673AB /* Core */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = B8F58AE52E6C5A9B002673AB /* XCRemoteSwiftPackageReference "SVGKit" */;
-			productName = Core;
 		};
 		C85002D42DBC36CA00FB4CE6 /* Alamofire */ = {
 			isa = XCSwiftPackageProductDependency;

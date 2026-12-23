@@ -8,10 +8,6 @@ private let packageDependencies: [Package.Dependency] = [
         from: "1.18.3"
     ),
     .package(
-        url: "https://github.com/marmelroy/PhoneNumberKit",
-        exact: "3.7.0"
-    ),
-    .package(
         url: "https://github.com/SDWebImage/SDWebImageSwiftUI",
         exact: "3.1.3"
     ),
@@ -21,11 +17,6 @@ private let packageDependencies: [Package.Dependency] = [
 private let snapshotTestingDependency: Target.Dependency = .product(
     name: "SnapshotTesting",
     package: "swift-snapshot-testing"
-)
-
-private let phoneNumberDependency: Target.Dependency = .product(
-    name: "PhoneNumberKit",
-    package: "PhoneNumberKit"
 )
 
 private let sdWebImageDependency: Target.Dependency = .product(
@@ -61,7 +52,6 @@ let package = Package(
         .target(
             name: "Core",
             dependencies: [
-                phoneNumberDependency,
                 sdWebImageDependency,
                 shimmerDependency
             ],

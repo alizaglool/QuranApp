@@ -15,14 +15,6 @@
 	<string>$(REMOTE_CONFIG_BASE_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>NotoSerif-Regular.ttf</string>
-		<string>NotoSerif-Medium.ttf</string>
-		<string>NotoSerif-SemiBold.ttf</string>
-		<string>NotoSerif-Bold.ttf</string>
-		<string>Manrope-Regular.ttf</string>
-		<string>Manrope-Medium.ttf</string>
-		<string>Manrope-SemiBold.ttf</string>
-		<string>Manrope-Bold.ttf</string>
 		<string>TheYearofHandicrafts-Regular.otf</string>
 		<string>TheYearofHandicrafts-SemiBold.otf</string>
 	</array>
