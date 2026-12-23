@@ -69,26 +69,21 @@ private extension PrayerScheduleWidgetView {
 
     func heroPill(_ slot: PrayerWidgetSlot) -> some View {
         HStack(spacing: 8) {
-            Text(slot.title)
-                .font(.system(size: 26, weight: .bold, design: .rounded))
+            Text(slot.date, style: .timer)
+                .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
                 .foregroundStyle(PrayerWidgetPalette.title)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(Color.primary.opacity(0.18))
-                )
 
             Spacer(minLength: 4)
 
-            Text(slot.date, style: .timer)
-                .font(.system(size: 26, weight: .bold, design: .rounded).monospacedDigit())
+            Text(slot.title)
+                .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundStyle(PrayerWidgetPalette.title)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
+        .environment(\.layoutDirection, .leftToRight)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
@@ -96,16 +91,25 @@ private extension PrayerScheduleWidgetView {
             ZStack {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(.fill.secondary)
-                if let current = entry.currentSlot {
-                    ProgressView(timerInterval: current.date...slot.date, countsDown: false)
-                        .progressViewStyle(PillFillProgressStyle())
-                        .labelsHidden()
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                GeometryReader { geo in
+                    HStack(spacing: 0) {
+                        Spacer(minLength: 0)
+                        Color.white.opacity(0.15)
+                            .frame(width: geo.size.width * pillProgress(for: slot))
+                    }
                 }
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(slot.title) \(entry.remainingText)")
+    }
+
+    func pillProgress(for slot: PrayerWidgetSlot) -> Double {
+        guard let current = entry.currentSlot else { return 0 }
+        let total = slot.date.timeIntervalSince(current.date)
+        guard total > 0 else { return 1 }
+        return min(max(entry.date.timeIntervalSince(current.date) / total, 0), 1)
     }
 
     @ViewBuilder
