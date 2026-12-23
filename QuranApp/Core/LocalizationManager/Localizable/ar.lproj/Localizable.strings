@@ -526,6 +526,10 @@
 "athkarHubCountSubtitle" = "كرّر واحتسب التسبيح";
 "athkarHubDuaaTitle" = "مجموعات الدعاء";
 "athkarHubDuaaSubtitle" = "أدعية من القرآن والسنة";
+"athkarHubWorshipTitle" = "العبادات";
+"athkarHubWorshipSubtitle" = "أدلة وسنن عبادية";
+"athkarHubSeasonsTitle" = "المواسم";
+"athkarHubSeasonsSubtitle" = "رمضان والحج والعمرة";
 "athkarDownloadAll" = "تحميل الكل (%d)";
 "athkarDuaaCount" = "%d دعاء";
 

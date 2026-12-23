@@ -526,6 +526,10 @@
 "athkarHubCountSubtitle" = "Repeat and keep your tally";
 "athkarHubDuaaTitle" = "Duaa collections";
 "athkarHubDuaaSubtitle" = "Duaa from the Quran and the Sunnah";
+"athkarHubWorshipTitle" = "Worship guides";
+"athkarHubWorshipSubtitle" = "Practical guides and sunnahs";
+"athkarHubSeasonsTitle" = "Seasons";
+"athkarHubSeasonsSubtitle" = "Ramadan, Hajj and Umrah";
 "athkarDownloadAll" = "Download all (%d)";
 "athkarDuaaCount" = "%d Duaa";
 

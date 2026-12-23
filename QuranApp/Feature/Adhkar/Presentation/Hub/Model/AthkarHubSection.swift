@@ -14,6 +14,8 @@ enum AthkarHubSectionID: String, Hashable {
     case daily
     case count
     case duaa
+    case worship
+    case seasons
 }
 
 // MARK: - Layout
@@ -43,10 +45,12 @@ struct AthkarHubCatalog {
     let daily: [AthkarPack]
     let countable: [AthkarPack]
     let duaa: [AthkarPack]
+    let worship: [AthkarPack]
+    let seasons: [AthkarPack]
 
     static let excludedKeys: Set<String> = ["names_of_allah"]
 
-    var isEmpty: Bool { daily.isEmpty && countable.isEmpty && duaa.isEmpty }
+    var isEmpty: Bool { daily.isEmpty && countable.isEmpty && duaa.isEmpty && worship.isEmpty && seasons.isEmpty }
 
     init(manifest: AthkarManifest) {
         let ordered = manifest.packs.sorted { $0.sort < $1.sort }
@@ -56,7 +60,9 @@ struct AthkarHubCatalog {
 
         daily = readable.filter { $0.kind == .reader && isDaily($0) }
         countable = readable.filter { $0.kind == .reader && !isDaily($0) }
-        duaa = readable.filter { $0.kind == .list }
+        duaa = readable.filter { $0.kind == .list || $0.kind == .book }
+        worship = readable.filter { $0.group == .worship }
+        seasons = readable.filter { $0.group == .seasons }
     }
 }
 
@@ -86,6 +92,17 @@ enum AthkarPackIcon {
         case "ease_duaa":           return "wind"
         case "qunoot":              return "moon.circle.fill"
         case "khatm_quran":         return "checkmark.seal.fill"
+        case "hisn_almuslim":       return "shield.fill"
+        case "umrah":               return "figure.walk.circle.fill"
+        case "hajj":                return "building.columns.fill"
+        case "ramadan":             return "moon.stars.fill"
+        case "friday":              return "sun.max.fill"
+        case "duha":                return "sunrise.fill"
+        case "sunan_rawatib":       return "rosette"
+        case "duaa_and_dhikr":      return "hands.and.sparkles.fill"
+        case "duaa_journey":        return "airplane.circle.fill"
+        case "prohibited_times":    return "clock.badge.exclamationmark.fill"
+        case "islamic_quiz":        return "questionmark.circle.fill"
         default:                    return "book.fill"
         }
     }

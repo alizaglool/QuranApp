@@ -90,7 +90,17 @@ final class AthkarHubViewModel: MainViewModel {
                              title: AppLocalizedKeys.athkarHubDuaaTitle.value,
                              subtitle: AppLocalizedKeys.athkarHubDuaaSubtitle.value,
                              layout: .list,
-                             packs: catalog.duaa)
+                             packs: catalog.duaa),
+            AthkarHubSection(id: .worship,
+                             title: AppLocalizedKeys.athkarHubWorshipTitle.value,
+                             subtitle: AppLocalizedKeys.athkarHubWorshipSubtitle.value,
+                             layout: .list,
+                             packs: catalog.worship),
+            AthkarHubSection(id: .seasons,
+                             title: AppLocalizedKeys.athkarHubSeasonsTitle.value,
+                             subtitle: AppLocalizedKeys.athkarHubSeasonsSubtitle.value,
+                             layout: .list,
+                             packs: catalog.seasons)
         ].filter { !$0.isEmpty }
     }
 

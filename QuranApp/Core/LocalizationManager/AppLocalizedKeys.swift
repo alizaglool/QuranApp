@@ -63,6 +63,10 @@ enum AppLocalizedKeys: String {
     case athkarHubCountSubtitle
     case athkarHubDuaaTitle
     case athkarHubDuaaSubtitle
+    case athkarHubWorshipTitle
+    case athkarHubWorshipSubtitle
+    case athkarHubSeasonsTitle
+    case athkarHubSeasonsSubtitle
     case athkarDownloadAll
     case athkarDuaaCount
 
