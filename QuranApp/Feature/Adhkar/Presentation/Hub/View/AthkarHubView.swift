@@ -11,6 +11,7 @@ import Core
 struct AthkarHubView: View {
 
     @StateObject private var viewModel: AthkarHubViewModel
+    @State private var isShowingManasikSteps: Bool = false
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -29,6 +30,10 @@ struct AthkarHubView: View {
             AthkarAudioPromptSheet(pack: pack) { viewModel.openReaderWithoutAudio() }
                 .presentationDetents([.height(380)])
                 .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $isShowingManasikSteps) {
+            UmrahJourneySummaryView()
+                .environment(\.layoutDirection, .rightToLeft)
         }
     }
 }
@@ -170,6 +175,18 @@ extension AthkarHubView {
                 viewModel.downloadAll(in: section)
             }
             .padding(.horizontal, .big)
+
+            if section.id == .seasons {
+                AthkarTimeBanner(
+                    banner: AthkarHubBanner(
+                        badge: "الحج · العمرة",
+                        title: AppLocalizedKeys.ritesHomeTile.value,
+                        icon: "signpost.right.fill",
+                        packKey: "manasik"
+                    )
+                ) { isShowingManasikSteps = true }
+                .padding(.horizontal, .big)
+            }
 
             switch section.layout {
             case .grid: grid(for: section)
