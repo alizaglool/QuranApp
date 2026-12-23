@@ -68,21 +68,29 @@ private extension PrayerScheduleWidgetView {
     }
 
     func heroPill(_ slot: PrayerWidgetSlot) -> some View {
-        HStack(spacing: 0) {
-            Text(slot.title)
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(PrayerWidgetPalette.title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+        VStack(spacing: 6) {
+            HStack(spacing: 0) {
+                Text(slot.title)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(PrayerWidgetPalette.nextPrayer)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
 
-            Spacer(minLength: 8)
+                Spacer(minLength: 8)
 
-            Text(slot.date, style: .timer)
-                .font(.system(size: 22, weight: .semibold).monospacedDigit())
-                .foregroundStyle(PrayerWidgetPalette.title)
-                .multilineTextAlignment(.trailing)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                Text(slot.date, style: .timer)
+                    .font(.system(size: 22, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(PrayerWidgetPalette.nextPrayer)
+                    .multilineTextAlignment(.trailing)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+
+            if let current = entry.currentSlot {
+                ProgressView(timerInterval: current.date...slot.date, countsDown: false)
+                    .progressViewStyle(.linear)
+                    .tint(PrayerWidgetPalette.nextPrayer)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
@@ -158,19 +166,19 @@ private extension PrayerScheduleWidgetView {
         return HStack(spacing: 8) {
             Image(systemName: slot.iconName)
                 .font(.system(size: 13, weight: .regular))
-                .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
+                .foregroundStyle(next ? PrayerWidgetPalette.nextPrayer : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
                 .frame(width: 18)
 
             Text(slot.title)
                 .font(.system(size: 15, weight: next ? .semibold : .regular))
-                .foregroundStyle(next ? PrayerWidgetPalette.accent : (past ? PrayerWidgetPalette.caption : PrayerWidgetPalette.title))
+                .foregroundStyle(next ? PrayerWidgetPalette.nextPrayer : (past ? PrayerWidgetPalette.caption : PrayerWidgetPalette.title))
                 .lineLimit(1)
 
             Spacer(minLength: 6)
 
             Text(slot.timeText)
                 .font(.system(size: 15, weight: next ? .semibold : .regular).monospacedDigit())
-                .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
+                .foregroundStyle(next ? PrayerWidgetPalette.nextPrayer : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
                 .lineLimit(1)
         }
         .padding(.horizontal, 10)
@@ -187,7 +195,7 @@ private extension PrayerScheduleWidgetView {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
                     .fill(PrayerWidgetPalette.highlight)
                 RoundedRectangle(cornerRadius: 2, style: .continuous)
-                    .fill(PrayerWidgetPalette.accent)
+                    .fill(PrayerWidgetPalette.nextPrayer)
                     .frame(width: 3)
                     .padding(.vertical, 4)
                     .padding(.leading, 1)
@@ -204,13 +212,13 @@ private extension PrayerScheduleWidgetView {
     func slotWeight(_ slot: PrayerWidgetSlot) -> Font.Weight { isNext(slot) ? .semibold : .regular }
 
     func slotNameColor(_ slot: PrayerWidgetSlot) -> Color {
-        if isNext(slot) { return PrayerWidgetPalette.title }
+        if isNext(slot) { return PrayerWidgetPalette.nextPrayer }
         if isPast(slot) { return PrayerWidgetPalette.caption.opacity(0.55) }
-        return PrayerWidgetPalette.caption
+        return PrayerWidgetPalette.title
     }
 
     func slotTimeColor(_ slot: PrayerWidgetSlot) -> Color {
-        if isNext(slot) { return PrayerWidgetPalette.title }
+        if isNext(slot) { return PrayerWidgetPalette.nextPrayer }
         return PrayerWidgetPalette.caption.opacity(isPast(slot) ? 0.55 : 1)
     }
 }

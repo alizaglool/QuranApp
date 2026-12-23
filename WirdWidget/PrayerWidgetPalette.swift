@@ -10,6 +10,7 @@ import SwiftUI
 enum PrayerWidgetPalette {
 
     static let accent = Color("Primary Color")
+    static let nextPrayer = Color.red
     static let title = Color.primary
     static let caption = Color.secondary
     static let separator = Color.primary.opacity(0.08)
