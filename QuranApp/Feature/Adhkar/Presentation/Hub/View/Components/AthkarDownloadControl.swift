@@ -17,7 +17,7 @@ struct AthkarDownloadControl: View {
     var body: some View {
         switch state {
         case .notDownloaded:
-            button { idle(symbol: "arrow.down", size: 13) }
+            button { idle(symbol: "icloud.and.arrow.down", size: 14) }
 
         case let .downloading(progress):
             button {

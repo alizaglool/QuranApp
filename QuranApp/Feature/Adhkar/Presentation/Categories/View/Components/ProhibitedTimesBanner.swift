@@ -40,7 +40,7 @@ struct ProhibitedTimesBanner: View {
 
             Spacer(minLength: 8)
 
-            Image(systemName: "chevron.backward")
+            Image(systemName: "chevron.forward")
                 .font(.system(size: 14, weight: .medium))
                 .customForeground(.onSurfaceVariant)
         }

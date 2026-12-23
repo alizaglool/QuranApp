@@ -32,7 +32,7 @@ struct SpecialCategoryBanner: View {
 
             Spacer()
 
-            Image(systemName: "chevron.backward")
+            Image(systemName: "chevron.forward")
                 .font(.system(size: 14, weight: .medium))
                 .customForeground(.onSurfaceVariant)
         }
