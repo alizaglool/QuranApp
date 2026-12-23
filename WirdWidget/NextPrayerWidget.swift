@@ -176,29 +176,21 @@ private extension NextPrayerWidgetView {
     // MARK: Medium — Hero Pill
 
     func heroPill(_ slot: PrayerWidgetSlot) -> some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 0) {
-                Text(slot.title)
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(PrayerWidgetPalette.nextPrayer)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+        HStack(spacing: 0) {
+            Text(slot.date, style: .timer)
+                .font(.system(size: 22, weight: .semibold).monospacedDigit())
+                .foregroundStyle(PrayerWidgetPalette.title)
+                .multilineTextAlignment(.leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
 
-                Spacer(minLength: 8)
+            Spacer(minLength: 8)
 
-                Text(slot.date, style: .timer)
-                    .font(.system(size: 22, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(PrayerWidgetPalette.nextPrayer)
-                    .multilineTextAlignment(.trailing)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-            }
-
-            if let current = entry.currentSlot {
-                ProgressView(timerInterval: current.date...slot.date, countsDown: false)
-                    .progressViewStyle(.linear)
-                    .tint(PrayerWidgetPalette.nextPrayer)
-            }
+            Text(slot.title)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(PrayerWidgetPalette.title)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
