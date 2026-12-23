@@ -79,7 +79,7 @@ private extension PrayerScheduleWidgetView {
 
             Text(slot.date, style: .timer)
                 .font(.system(size: 22, weight: .semibold).monospacedDigit())
-                .foregroundStyle(PrayerWidgetPalette.accent)
+                .foregroundStyle(PrayerWidgetPalette.title)
                 .multilineTextAlignment(.trailing)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -204,12 +204,13 @@ private extension PrayerScheduleWidgetView {
     func slotWeight(_ slot: PrayerWidgetSlot) -> Font.Weight { isNext(slot) ? .semibold : .regular }
 
     func slotNameColor(_ slot: PrayerWidgetSlot) -> Color {
-        if isNext(slot) { return PrayerWidgetPalette.accent }
+        if isNext(slot) { return PrayerWidgetPalette.title }
         if isPast(slot) { return PrayerWidgetPalette.caption.opacity(0.55) }
-        return PrayerWidgetPalette.title
+        return PrayerWidgetPalette.caption
     }
 
     func slotTimeColor(_ slot: PrayerWidgetSlot) -> Color {
-        isNext(slot) ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(isPast(slot) ? 0.55 : 1)
+        if isNext(slot) { return PrayerWidgetPalette.title }
+        return PrayerWidgetPalette.caption.opacity(isPast(slot) ? 0.55 : 1)
     }
 }
