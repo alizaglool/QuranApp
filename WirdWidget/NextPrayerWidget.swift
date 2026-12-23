@@ -177,14 +177,6 @@ private extension NextPrayerWidgetView {
 
     func heroPill(_ slot: PrayerWidgetSlot) -> some View {
         HStack(spacing: 8) {
-            Text(slot.date, style: .timer)
-                .font(.system(size: 26, weight: .bold, design: .rounded).monospacedDigit())
-                .foregroundStyle(PrayerWidgetPalette.title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-
-            Spacer(minLength: 4)
-
             Text(slot.title)
                 .font(.system(size: 26, weight: .bold, design: .rounded))
                 .foregroundStyle(PrayerWidgetPalette.title)
@@ -196,6 +188,14 @@ private extension NextPrayerWidgetView {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(Color.primary.opacity(0.18))
                 )
+
+            Spacer(minLength: 4)
+
+            Text(slot.date, style: .timer)
+                .font(.system(size: 26, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(PrayerWidgetPalette.title)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
