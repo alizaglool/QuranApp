@@ -40,45 +40,115 @@ struct PrayerScheduleWidgetView: View {
 
 private extension PrayerScheduleWidgetView {
 
+    var isLarge: Bool { family == .systemLarge }
+
     @ViewBuilder
     var content: some View {
         if entry.scheduleSlots.isEmpty {
             PrayerWidgetUnavailableView(message: entry.snapshot.labels.unavailableMessage,
                                         family: family)
+        } else if isLarge {
+            largeContent
         } else {
-            VStack(alignment: .leading, spacing: isLarge ? 8 : 5) {
-                header
-
-                ForEach(entry.scheduleSlots) { slot in
-                    row(slot)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            mediumContent
         }
     }
 
-    var isLarge: Bool { family == .systemLarge }
+    // MARK: Medium — heroPill + two-column grid
 
-    var header: some View {
-        HStack(spacing: 6) {
-            Text(entry.snapshot.labels.scheduleTitle)
-                .font(.system(size: isLarge ? 15 : 12, weight: .semibold))
-                .foregroundStyle(PrayerWidgetPalette.title)
-                .lineLimit(1)
-
-            Spacer(minLength: 4)
-
-            Text(locationOrDate)
-                .font(.system(size: isLarge ? 12 : 10, weight: .regular))
-                .foregroundStyle(PrayerWidgetPalette.caption)
-                .lineLimit(1)
+    var mediumContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let next = entry.nextSlot {
+                heroPill(next)
+            }
+            scheduleGrid
         }
-        .padding(.bottom, isLarge ? 2 : 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .accessibilityElement(children: .combine)
     }
 
-    var locationOrDate: String {
-        entry.snapshot.locationTitle.isEmpty ? entry.hijriDateText : entry.snapshot.locationTitle
+    func heroPill(_ slot: PrayerWidgetSlot) -> some View {
+        HStack(spacing: 0) {
+            Text(slot.title)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(PrayerWidgetPalette.title)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+
+            Spacer(minLength: 8)
+
+            Text(slot.date, style: .timer)
+                .font(.system(size: 22, weight: .semibold).monospacedDigit())
+                .foregroundStyle(PrayerWidgetPalette.accent)
+                .multilineTextAlignment(.trailing)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 13, style: .continuous)
+                .fill(.fill.secondary)
+        )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(slot.title) \(entry.remainingText)")
+    }
+
+    @ViewBuilder
+    var scheduleGrid: some View {
+        let slots = entry.scheduleSlots
+        if !slots.isEmpty {
+            let mid = (slots.count + 1) / 2
+            HStack(alignment: .top, spacing: 0) {
+                scheduleColumn(Array(slots.prefix(mid)))
+
+                Rectangle()
+                    .fill(PrayerWidgetPalette.separator)
+                    .frame(width: 1)
+                    .padding(.vertical, 1)
+                    .padding(.horizontal, 6)
+
+                scheduleColumn(Array(slots.suffix(slots.count - mid)))
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    func scheduleColumn(_ slots: [PrayerWidgetSlot]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(slots) { slot in
+                HStack(spacing: 4) {
+                    Text(slot.title)
+                        .font(.system(size: 11, weight: slotWeight(slot)))
+                        .foregroundStyle(slotNameColor(slot))
+                        .lineLimit(1)
+
+                    Spacer(minLength: 2)
+
+                    Text(slot.timeText)
+                        .font(.system(size: 11, weight: slotWeight(slot)).monospacedDigit())
+                        .foregroundStyle(slotTimeColor(slot))
+                        .lineLimit(1)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: Large — heroPill + list rows
+
+    var largeContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let next = entry.nextSlot {
+                heroPill(next)
+            }
+
+            ForEach(entry.scheduleSlots) { slot in
+                row(slot)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     func row(_ slot: PrayerWidgetSlot) -> some View {
@@ -87,24 +157,24 @@ private extension PrayerScheduleWidgetView {
 
         return HStack(spacing: 8) {
             Image(systemName: slot.iconName)
-                .font(.system(size: isLarge ? 13 : 11, weight: .regular))
+                .font(.system(size: 13, weight: .regular))
                 .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
-                .frame(width: isLarge ? 18 : 15)
+                .frame(width: 18)
 
             Text(slot.title)
-                .font(.system(size: isLarge ? 15 : 12, weight: next ? .semibold : .regular))
-                .foregroundStyle(past ? PrayerWidgetPalette.caption : PrayerWidgetPalette.title)
+                .font(.system(size: 15, weight: next ? .semibold : .regular))
+                .foregroundStyle(next ? PrayerWidgetPalette.accent : (past ? PrayerWidgetPalette.caption : PrayerWidgetPalette.title))
                 .lineLimit(1)
 
             Spacer(minLength: 6)
 
             Text(slot.timeText)
-                .font(.system(size: isLarge ? 15 : 12, weight: next ? .semibold : .regular).monospacedDigit())
+                .font(.system(size: 15, weight: next ? .semibold : .regular).monospacedDigit())
                 .foregroundStyle(next ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(past ? 0.5 : 1))
                 .lineLimit(1)
         }
-        .padding(.horizontal, isLarge ? 10 : 7)
-        .padding(.vertical, isLarge ? 6 : 3)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
         .background(rowBackground(slot))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(slot.title) \(slot.timeText)")
@@ -127,11 +197,19 @@ private extension PrayerScheduleWidgetView {
         }
     }
 
-    func isNext(_ slot: PrayerWidgetSlot) -> Bool {
-        slot.id == entry.nextSlot?.id
+    // MARK: - Helpers
+
+    func isNext(_ slot: PrayerWidgetSlot) -> Bool { slot.id == entry.nextSlot?.id }
+    func isPast(_ slot: PrayerWidgetSlot) -> Bool { slot.date < entry.date }
+    func slotWeight(_ slot: PrayerWidgetSlot) -> Font.Weight { isNext(slot) ? .semibold : .regular }
+
+    func slotNameColor(_ slot: PrayerWidgetSlot) -> Color {
+        if isNext(slot) { return PrayerWidgetPalette.accent }
+        if isPast(slot) { return PrayerWidgetPalette.caption.opacity(0.55) }
+        return PrayerWidgetPalette.title
     }
 
-    func isPast(_ slot: PrayerWidgetSlot) -> Bool {
-        slot.date < entry.date
+    func slotTimeColor(_ slot: PrayerWidgetSlot) -> Color {
+        isNext(slot) ? PrayerWidgetPalette.accent : PrayerWidgetPalette.caption.opacity(isPast(slot) ? 0.55 : 1)
     }
 }
