@@ -39,6 +39,7 @@ private extension PrayerTimesView {
                         errorCard
                     } else {
                         compassSection
+                        dateStrip
                         scheduleSection
                         otherTimesSection
                         prayedSummaryRow
@@ -184,6 +185,42 @@ private extension PrayerTimesView {
 // MARK: - Dates
 
 private extension PrayerTimesView {
+
+    var dateStrip: some View {
+        Button(action: viewModel.onHijriCalendarTapped) {
+            HStack(spacing: .xSm) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(viewModel.gregorianDateText)
+                        .customStyle(.caption1, .onSurfaceVariant)
+                        .lineLimit(1)
+
+                    Text(viewModel.hijriDateText)
+                        .customStyle(.subheadline, .onSurface)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "calendar")
+                    .font(.system(size: 16, weight: .medium))
+                    .customForeground(.primary)
+                    .frame(width: 32, height: 32)
+                    .background(ColorStyle.primary.color.opacity(0.08))
+                    .clipShape(Circle())
+            }
+            .padding(.horizontal, .md)
+            .padding(.vertical, .sm)
+            .frame(maxWidth: .infinity)
+            .background(ColorStyle.surfaceContainerLow.color)
+            .customCornerRadius(.cornerLg)
+            .overlay(
+                RoundedRectangle(cornerRadius: .cornerLg, style: .continuous)
+                    .stroke(Color.cardBorder, lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
 
     var dateBlock: some View {
         VStack(spacing: 2) {

@@ -142,6 +142,10 @@ extension PrayerTimesViewModel {
         coordinator?.coordinateToLocationPicker()
     }
 
+    func onHijriCalendarTapped() {
+        coordinator?.coordinateToHijriCalendar()
+    }
+
     func onRetryTapped() {
         hasFailedToLoadPrayerTimes = false
         prayerTimesStore.reloadAfterSelectedLocationChange()

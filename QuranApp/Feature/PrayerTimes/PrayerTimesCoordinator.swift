@@ -11,6 +11,7 @@ import SwiftUI
 
 protocol PrayerTimesCoordinating: AnyObject {
     func coordinateToLocationPicker()
+    func coordinateToHijriCalendar()
     func coordinateBack()
 }
 
@@ -30,6 +31,14 @@ class PrayerTimesCoordinator: MainCoordinator, PrayerTimesCoordinating {
 
     func coordinateToLocationPicker() {
         push(LocationPickerView(coordinator: self))
+    }
+
+    func coordinateToHijriCalendar() {
+        let coordinator = HijriCalendarCoordinator(
+            navigationController: navigationController,
+            tabBarController: tabBarController
+        )
+        coordinator.start()
     }
 
     func coordinateBack() {
