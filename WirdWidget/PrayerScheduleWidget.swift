@@ -92,10 +92,18 @@ private extension PrayerScheduleWidgetView {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(.fill.secondary)
-        )
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(.fill.secondary)
+                if let current = entry.currentSlot {
+                    ProgressView(timerInterval: current.date...slot.date, countsDown: false)
+                        .progressViewStyle(PillFillProgressStyle())
+                        .labelsHidden()
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+            }
+        }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(slot.title) \(entry.remainingText)")
     }
@@ -158,7 +166,6 @@ private extension PrayerScheduleWidgetView {
 
     func row(_ slot: PrayerWidgetSlot) -> some View {
         let next = isNext(slot)
-        let past = isPast(slot)
 
         return HStack(spacing: 8) {
             Image(systemName: slot.iconName)

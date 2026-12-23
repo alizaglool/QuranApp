@@ -200,10 +200,18 @@ private extension NextPrayerWidgetView {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(.fill.secondary)
-        )
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(.fill.secondary)
+                if let current = entry.currentSlot {
+                    ProgressView(timerInterval: current.date...slot.date, countsDown: false)
+                        .progressViewStyle(PillFillProgressStyle())
+                        .labelsHidden()
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+            }
+        }
     }
 
     // MARK: Medium — Schedule Grid
