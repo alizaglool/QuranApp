@@ -78,13 +78,19 @@ private extension PrayerScheduleWidgetView {
             Spacer(minLength: 4)
 
             Text(slot.title)
-                .font(.system(size: 24, weight: .bold))
+                .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(PrayerWidgetPalette.title)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(
+                    RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        .fill(Color.primary.opacity(0.15))
+                )
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -119,14 +125,14 @@ private extension PrayerScheduleWidgetView {
             ForEach(slots) { slot in
                 HStack(spacing: 4) {
                     Text(slot.title)
-                        .font(.system(size: 11, weight: slotWeight(slot)))
+                        .font(.system(size: 13, weight: slotWeight(slot)))
                         .foregroundStyle(slotNameColor(slot))
                         .lineLimit(1)
 
                     Spacer(minLength: 2)
 
                     Text(slot.timeText)
-                        .font(.system(size: 11, weight: slotWeight(slot)).monospacedDigit())
+                        .font(.system(size: 13, weight: slotWeight(slot)).monospacedDigit())
                         .foregroundStyle(slotTimeColor(slot))
                         .lineLimit(1)
                 }
