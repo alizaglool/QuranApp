@@ -10,9 +10,9 @@ import Core
 
 struct VerseImageCardContent {
 
+    let surahName: String
     let verseText: String
     let verseEndGlyph: String?
-    let reference: String
     let brandName: String
     let layoutDirection: LayoutDirection
 }
@@ -24,14 +24,9 @@ struct VerseImageCard: View {
     static let imageWidth: CGFloat = 390
     static let renderScale: CGFloat = 3
 
-    private static let outerPadding: CGFloat = 20
-    private static let cornerRadius: CGFloat = 28
-
-    private var surfaceWidth: CGFloat {
-        Self.imageWidth - Self.outerPadding * 2
-    }
-
-    private var primaryTint: Color { ColorStyle.primary.color }
+    private static let cardPadding: CGFloat = 24
+    private static let ornamentColor = Color(red: 0.60, green: 0.44, blue: 0.26)
+    private static let cardBackground = Color(red: 0.98, green: 0.96, blue: 0.92)
 
     private var verseLine: String {
         guard let glyph = content.verseEndGlyph else { return content.verseText }
@@ -50,101 +45,102 @@ struct VerseImageCard: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            topDecoration
-                .padding(.top, 28)
-                .padding(.horizontal, 36)
-                .padding(.bottom, 22)
+            surahBanner
+                .padding(.top, 32)
+                .padding(.horizontal, Self.cardPadding)
 
             Text(verseLine)
-                .customStyle(.quranPage(size: verseFontSize), .quranText)
+                .customStyle(.quranPage(size: verseFontSize), .onSurface)
                 .multilineTextAlignment(.center)
                 .lineSpacing(verseFontSize * 0.55)
                 .fixedSize(horizontal: false, vertical: true)
                 .environment(\.layoutDirection, .rightToLeft)
-                .padding(.horizontal, 22)
-
-            Spacer().frame(height: 22)
+                .padding(.horizontal, 28)
+                .padding(.top, 24)
+                .padding(.bottom, 32)
 
             divider
 
-            Spacer().frame(height: 14)
-
             footer
-                .padding(.bottom, 24)
+                .padding(.top, 16)
+                .padding(.bottom, 28)
         }
-        .frame(width: surfaceWidth)
-        .background(surface)
-        .padding(Self.outerPadding)
-        .background(Color.background)
-        .environment(\.layoutDirection, content.layoutDirection)
+        .frame(width: Self.imageWidth)
+        .background(Self.cardBackground)
+        .environment(\.colorScheme, .light)
     }
 
-    // MARK: - Top Decoration
+    // MARK: - Surah Banner
 
-    private var topDecoration: some View {
-        HStack(spacing: 8) {
-            decorationLine(reversed: false)
-            decorationDiamond
-            decorationLine(reversed: true)
+    private var surahBanner: some View {
+        Text(content.surahName)
+            .customStyle(.quranTitle(size: 28), .onSurface)
+            .multilineTextAlignment(.center)
+            .environment(\.layoutDirection, .rightToLeft)
+            .padding(.horizontal, 36)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity)
+            .overlay(bannerBorders)
+            .overlay(bannerDiamonds)
+    }
+
+    private var bannerBorders: some View {
+        ZStack {
+            Rectangle()
+                .strokeBorder(Self.ornamentColor.opacity(0.55), lineWidth: 1.5)
+            Rectangle()
+                .strokeBorder(Self.ornamentColor.opacity(0.3), lineWidth: 1)
+                .padding(5)
         }
     }
 
-    private func decorationLine(reversed: Bool) -> some View {
-        Rectangle()
-            .fill(
-                LinearGradient(
-                    colors: reversed
-                        ? [primaryTint.opacity(0.35), .clear]
-                        : [.clear, primaryTint.opacity(0.35)],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
-            .frame(height: 1)
+    private var bannerDiamonds: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack {
+                diamond(size: 10, opacity: 0.72).position(x: 0,   y: 0)
+                diamond(size: 10, opacity: 0.72).position(x: w,   y: 0)
+                diamond(size: 10, opacity: 0.72).position(x: 0,   y: h)
+                diamond(size: 10, opacity: 0.72).position(x: w,   y: h)
+                diamond(size:  7, opacity: 0.50).position(x: w/2, y: 0)
+                diamond(size:  7, opacity: 0.50).position(x: w/2, y: h)
+            }
+        }
     }
 
-    private var decorationDiamond: some View {
+    private func diamond(size: CGFloat, opacity: Double) -> some View {
         Image(systemName: "diamond.fill")
-            .font(.system(size: 7))
-            .foregroundColor(primaryTint.opacity(0.6))
+            .font(.system(size: size))
+            .foregroundColor(Self.ornamentColor.opacity(opacity))
     }
 
     // MARK: - Divider
 
     private var divider: some View {
-        Rectangle()
-            .fill(primaryTint.opacity(0.12))
+        Self.ornamentColor.opacity(0.2)
             .frame(height: 1)
-            .padding(.horizontal, 28)
+            .padding(.horizontal, 32)
     }
 
     // MARK: - Footer
 
     private var footer: some View {
-        HStack(spacing: 0) {
-            Spacer()
+        VStack(spacing: 6) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Self.ornamentColor.opacity(0.1))
+                    .frame(width: 36, height: 36)
 
-            VStack(spacing: 4) {
-                Text(content.reference)
-                    .customStyle(.kitab(size: 15, bold: true), .primary)
-                    .multilineTextAlignment(.center)
-
-                Text(content.brandName)
-                    .customStyle(.kitab(size: 11), .onSurfaceVariant)
+                Image(systemName: "moon.stars.fill")
+                    .font(.system(size: 16))
+                    .foregroundColor(Self.ornamentColor.opacity(0.75))
             }
 
-            Spacer()
+            Text(content.brandName.uppercased())
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.5)
+                .foregroundColor(Self.ornamentColor.opacity(0.6))
         }
-    }
-
-    // MARK: - Surface
-
-    private var surface: some View {
-        RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
-            .fill(Color.surfaceContainerLow)
-            .overlay(
-                RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
-                    .strokeBorder(primaryTint.opacity(0.13), lineWidth: 1)
-            )
     }
 }

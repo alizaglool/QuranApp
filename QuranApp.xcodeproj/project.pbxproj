@@ -79,7 +79,6 @@
 		BB11DD22EE33FF441234AB03 /* QuranSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11DD22EE33FF441234AB02 /* QuranSearchView.swift */; };
 		C02A46A0AEB540958993D85E /* PlaylistCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FED3C3DC74548109FC714CC /* PlaylistCardView.swift */; };
 		C0F17EACEE744BD3A358C736 /* SheikhSortPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3199B144D70B4139A9CDB6D6 /* SheikhSortPickerView.swift */; };
-		C85002D52DBC36CA00FB4CE6 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = C85002D42DBC36CA00FB4CE6 /* Alamofire */; };
 		C88166C02DB662BA00EDECB8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C88166BF2DB662BA00EDECB8 /* AppDelegate.swift */; };
 		C88166C22DB662BA00EDECB8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C88166C12DB662BA00EDECB8 /* SceneDelegate.swift */; };
 		C88166C92DB662BC00EDECB8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C88166C82DB662BC00EDECB8 /* Assets.xcassets */; };
@@ -107,16 +106,6 @@
 		F800B83E2DB682FE0035501A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F800B8372DB682FE0035501A /* Main.storyboard */; };
 		F800B84B2DB6833C0035501A /* UserDefaultsManager+Extenions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8482DB6833C0035501A /* UserDefaultsManager+Extenions.swift */; };
 		F800B84C2DB6833C0035501A /* Image+Images.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8472DB6833C0035501A /* Image+Images.swift */; };
-		F800B86F2DBA5FD00035501A /* EndPoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8672DBA5FD00035501A /* EndPoints.swift */; };
-		F800B8702DBA5FD00035501A /* Encodable+extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B86C2DBA5FD00035501A /* Encodable+extension.swift */; };
-		F800B8712DBA5FD00035501A /* Header.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8692DBA5FD00035501A /* Header.swift */; };
-		F800B8732DBA5FD00035501A /* TargetType.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B86A2DBA5FD00035501A /* TargetType.swift */; };
-		F800B8742DBA5FD00035501A /* ErrorMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8682DBA5FD00035501A /* ErrorMessage.swift */; };
-		F800B87E2DBA6E7A0035501A /* StatueCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B87D2DBA6E6E0035501A /* StatueCode.swift */; };
-		F800B8802DBA6E8D0035501A /* APIResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B87F2DBA6E8D0035501A /* APIResponse.swift */; };
-		F800B8822DBA6EA60035501A /* DomainWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8812DBA6EA60035501A /* DomainWrapper.swift */; };
-		F800B8842DBA6EF50035501A /* ImageRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8832DBA6EF50035501A /* ImageRequest.swift */; };
-		F800B8862DBA6F1B0035501A /* BaseAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8852DBA6F1B0035501A /* BaseAPI.swift */; };
 		F800B8A02DBD716C0035501A /* String+Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B89F2DBD716C0035501A /* String+Validation.swift */; };
 		F800B8A82DBF6C980035501A /* DeviceTokenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F800B8A72DBF6C980035501A /* DeviceTokenManager.swift */; };
 		F82FA2D22FC1DF9800E60E39 /* AdhkarReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82FA2CF2FC1DF9800E60E39 /* AdhkarReadingView.swift */; };
@@ -596,16 +585,6 @@
 		F800B8392DB682FE0035501A /* LaunchScreen.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = LaunchScreen.strings; path = ar.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
 		F800B8472DB6833C0035501A /* Image+Images.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Image+Images.swift"; sourceTree = "<group>"; };
 		F800B8482DB6833C0035501A /* UserDefaultsManager+Extenions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaultsManager+Extenions.swift"; sourceTree = "<group>"; };
-		F800B8672DBA5FD00035501A /* EndPoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndPoints.swift; sourceTree = "<group>"; };
-		F800B8682DBA5FD00035501A /* ErrorMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorMessage.swift; sourceTree = "<group>"; };
-		F800B8692DBA5FD00035501A /* Header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Header.swift; sourceTree = "<group>"; };
-		F800B86A2DBA5FD00035501A /* TargetType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetType.swift; sourceTree = "<group>"; };
-		F800B86C2DBA5FD00035501A /* Encodable+extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Encodable+extension.swift"; sourceTree = "<group>"; };
-		F800B87D2DBA6E6E0035501A /* StatueCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatueCode.swift; sourceTree = "<group>"; };
-		F800B87F2DBA6E8D0035501A /* APIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIResponse.swift; sourceTree = "<group>"; };
-		F800B8812DBA6EA60035501A /* DomainWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainWrapper.swift; sourceTree = "<group>"; };
-		F800B8832DBA6EF50035501A /* ImageRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageRequest.swift; sourceTree = "<group>"; };
-		F800B8852DBA6F1B0035501A /* BaseAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseAPI.swift; sourceTree = "<group>"; };
 		F800B89F2DBD716C0035501A /* String+Validation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Validation.swift"; sourceTree = "<group>"; };
 		F800B8A72DBF6C980035501A /* DeviceTokenManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceTokenManager.swift; sourceTree = "<group>"; };
 		F808A68C98A9446AA043E310 /* SheikhListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheikhListView.swift; sourceTree = "<group>"; };
@@ -968,7 +947,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C85002D52DBC36CA00FB4CE6 /* Alamofire in Frameworks */,
 				E91210AF2E1E6230007EE3E0 /* Core in Frameworks */,
 				FE2A3B4C5D6E7F8901234ABE /* YouTubePlayerKit in Frameworks */,
 				7A1E0D000000000000000003 /* TajweedFormer in Frameworks */,
@@ -1384,7 +1362,6 @@
 			children = (
 				F843B1A52DF06337005F6CCC /* LocalizationManager */,
 				F800B8A92DBF758E0035501A /* Storage */,
-				F800B86E2DBA5FD00035501A /* Networking */,
 				F800B83B2DB682FE0035501A /* Common */,
 				F800B8492DB6833C0035501A /* Extensions */,
 				F800B3622DB681920035501A /* Presentation */,
@@ -1428,39 +1405,6 @@
 				C88166C12DB662BA00EDECB8 /* SceneDelegate.swift */,
 			);
 			path = Delegation;
-			sourceTree = "<group>";
-		};
-		F800B86B2DBA5FD00035501A /* Base */ = {
-			isa = PBXGroup;
-			children = (
-				F800B8852DBA6F1B0035501A /* BaseAPI.swift */,
-				F800B8832DBA6EF50035501A /* ImageRequest.swift */,
-				F800B8812DBA6EA60035501A /* DomainWrapper.swift */,
-				F800B87F2DBA6E8D0035501A /* APIResponse.swift */,
-				F800B87D2DBA6E6E0035501A /* StatueCode.swift */,
-				F800B8672DBA5FD00035501A /* EndPoints.swift */,
-				F800B8682DBA5FD00035501A /* ErrorMessage.swift */,
-				F800B8692DBA5FD00035501A /* Header.swift */,
-				F800B86A2DBA5FD00035501A /* TargetType.swift */,
-			);
-			path = Base;
-			sourceTree = "<group>";
-		};
-		F800B86D2DBA5FD00035501A /* Extension */ = {
-			isa = PBXGroup;
-			children = (
-				F800B86C2DBA5FD00035501A /* Encodable+extension.swift */,
-			);
-			path = Extension;
-			sourceTree = "<group>";
-		};
-		F800B86E2DBA5FD00035501A /* Networking */ = {
-			isa = PBXGroup;
-			children = (
-				F800B86B2DBA5FD00035501A /* Base */,
-				F800B86D2DBA5FD00035501A /* Extension */,
-			);
-			path = Networking;
 			sourceTree = "<group>";
 		};
 		F800B8A92DBF758E0035501A /* Storage */ = {
@@ -3291,7 +3235,6 @@
 			);
 			name = QuranApp;
 			packageProductDependencies = (
-				C85002D42DBC36CA00FB4CE6 /* Alamofire */,
 				E91210AE2E1E6230007EE3E0 /* Core */,
 				FE2A3B4C5D6E7F8901234ABD /* YouTubePlayerKit */,
 				7A1E0D000000000000000002 /* TajweedFormer */,
@@ -3352,7 +3295,6 @@
 			);
 			mainGroup = C88166B32DB662BA00EDECB8;
 			packageReferences = (
-				C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				FE2A3B4C5D6E7F8901234ABC /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */,
 				7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */,
 			);
@@ -3602,7 +3544,6 @@
 				F800B3122DB67DDA0035501A /* TabBarController.swift in Sources */,
 				FAC200112FC7A00000C20011 /* StatusBarStyleControllers.swift in Sources */,
 				F800B3152DB67DDA0035501A /* TabBarItem+Tabs.swift in Sources */,
-				F800B86F2DBA5FD00035501A /* EndPoints.swift in Sources */,
 				FAC200012FC7A00000C20001 /* ClockWindow.swift in Sources */,
 				FAC200022FC7A00000C20002 /* DayPrayerTimes.swift in Sources */,
 				F8CF00022FD7000600EF2006 /* PrayerClockFormatter.swift in Sources */,
@@ -3654,15 +3595,10 @@
 				F9AA00032F71800000AA0003 /* MyAdhkarView.swift in Sources */,
 				F9AA00062F71800000AA0006 /* TasbihCounterView.swift in Sources */,
 				F9AA00082F71800000AA0008 /* LovedOnesDhikrView.swift in Sources */,
-				F800B8702DBA5FD00035501A /* Encodable+extension.swift in Sources */,
-				F800B8712DBA5FD00035501A /* Header.swift in Sources */,
 				F8B651F12F853B3E00C4C7EC /* LongPressLocationView.swift in Sources */,
 				F8SD0001AABBCC00001234AB /* ScrollDirectionAnimationView.swift in Sources */,
-				F800B8732DBA5FD00035501A /* TargetType.swift in Sources */,
-				F800B8742DBA5FD00035501A /* ErrorMessage.swift in Sources */,
 				F800B8A02DBD716C0035501A /* String+Validation.swift in Sources */,
 				F8BDD0382F73F8AF008EFC38 /* PrayerTimesAPIResponse.swift in Sources */,
-				F800B8822DBA6EA60035501A /* DomainWrapper.swift in Sources */,
 				F800B3192DB67FB40035501A /* AppCoordinator.swift in Sources */,
 				F8BEB9B32F71744C009F1094 /* SurahEntity.swift in Sources */,
 				F8BEB9C82F71789E009F1094 /* HomeView.swift in Sources */,
@@ -3693,7 +3629,6 @@
 				F8BEB9BA2F717485009F1094 /* QuranTextResponse.swift in Sources */,
 				F8BEB9CA2F717912009F1094 /* SurahRow.swift in Sources */,
 				F8BEB9BD2F7174A0009F1094 /* QuranServiceError.swift in Sources */,
-				F800B87E2DBA6E7A0035501A /* StatueCode.swift in Sources */,
 				F8C15A3D2FD03D09009143E2 /* AppDirectionModifier.swift in Sources */,
 				F8A1CECD2DF9E53B0012E23B /* UIView+Extension.swift in Sources */,
 				F8BEB9C42F717879009F1094 /* HomeCoordinator.swift in Sources */,
@@ -3716,7 +3651,6 @@
 				F8BEB9B72F717468009F1094 /* LastReadEntity.swift in Sources */,
 				F8BEB9B52F71745A009F1094 /* AyahEntity.swift in Sources */,
 				F88D4B9C2F7E8F880025939D /* AdhkarProgress.swift in Sources */,
-				F800B8802DBA6E8D0035501A /* APIResponse.swift in Sources */,
 				F8B854BF2FCA324E007666A5 /* TafsirDatabase.swift in Sources */,
 				F88DD9172F75407E0025939D /* QuranCoordinating.swift in Sources */,
 				F8B854D12FCAFD5A007666A5 /* TafsirService.swift in Sources */,
@@ -3760,8 +3694,6 @@
 				A1B2C3D4E5F6A7B8C9D0E1F4 /* AllBookmarksViewModel.swift in Sources */,
 				BB11DD22EE33FF441234AB01 /* QuranSearchService.swift in Sources */,
 				BB11DD22EE33FF441234AB03 /* QuranSearchView.swift in Sources */,
-				F800B8842DBA6EF50035501A /* ImageRequest.swift in Sources */,
-				F800B8862DBA6F1B0035501A /* BaseAPI.swift in Sources */,
 				F8B854A72FC9AC80007666A5 /* VersePickerSheet.swift in Sources */,
 				AA22CC33DD44EE551234ABCF /* PlayToSheetView.swift in Sources */,
 				F88DD9152F7540610025939D /* QuranPagerView.swift in Sources */,
@@ -4255,14 +4187,6 @@
 				version = 4.1.0;
 			};
 		};
-		C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.10.2;
-			};
-		};
 		FE2A3B4C5D6E7F8901234ABC /* XCRemoteSwiftPackageReference "YouTubePlayerKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SvenTiigi/YouTubePlayerKit";
@@ -4278,11 +4202,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 7A1E0D000000000000000001 /* XCRemoteSwiftPackageReference "tajweedformer-apple" */;
 			productName = TajweedFormer;
-		};
-		C85002D42DBC36CA00FB4CE6 /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C85002D32DBC36CA00FB4CE6 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
 		};
 		E91210AE2E1E6230007EE3E0 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;

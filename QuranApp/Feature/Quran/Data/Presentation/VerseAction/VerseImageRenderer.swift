@@ -36,8 +36,7 @@ enum VerseImageRenderer {
                                         verseNumber: verseNumber)
         else { return nil }
 
-        let renderer = ImageRenderer(content: VerseImageCard(content: content)
-            .environment(\.colorScheme, colorScheme))
+        let renderer = ImageRenderer(content: VerseImageCard(content: content))
 
         renderer.scale = VerseImageCard.renderScale
         renderer.isOpaque = true
@@ -57,15 +56,12 @@ enum VerseImageRenderer {
         let language = LocalizationManager.shared.currentLanguage
 
         return VerseImageCardContent(
+            surahName: surahName,
             verseText: verseText,
             verseEndGlyph: QuranTextService.verseEndGlyph(for: verseNumber),
-            reference: "\(surahName): \(localizedNumber(verseNumber, language: language))",
             brandName: AppLocalizedKeys.appName.value,
             layoutDirection: language.direction)
     }
 
-    private static func localizedNumber(_ value: Int,
-                                        language: LocalizationManager.Language) -> String {
-        language == .Arabic ? value.arabicNumerals : "\(value)"
-    }
+
 }

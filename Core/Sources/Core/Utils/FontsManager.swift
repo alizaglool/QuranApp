@@ -37,17 +37,18 @@ public struct FontsManager {
     }
 
     private static func register(bundle: Bundle, fileName: String) {
-        guard let url = bundle.url(forResource: fileName, withExtension: "ttf") else {
-            // File not yet in bundle — skip silently (no crash).
-            return
-        }
+        guard let url = bundle.url(forResource: fileName, withExtension: "ttf") else { return }
         guard
             let provider = CGDataProvider(url: url as CFURL),
-            let cgFont  = CGFont(provider)
+            let cgFont  = CGFont(provider),
+            let cfName  = cgFont.postScriptName
         else { return }
+
+        let psName = cfName as String
+        let probe  = CTFontCreateWithName(psName as CFString, 12, nil)
+        guard (CTFontCopyPostScriptName(probe) as String) != psName else { return }
 
         var error: Unmanaged<CFError>?
         CTFontManagerRegisterGraphicsFont(cgFont, &error)
-        // Ignore CFError — duplicate registration is harmless.
     }
 }
